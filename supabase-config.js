@@ -1,7 +1,6 @@
 // YUSUF83 Ads Supabase browser configuration.
-// Add your Project URL and Publishable (anon) key here after setting up Supabase.
-// NEVER put the service_role key or database password in this file.
+// This is the public publishable key; never put a secret/service_role key here.
 window.YUSUF83_SUPABASE = {
-  url: "YOUR_SUPABASE_PROJECT_URL",
-  anonKey: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
+  url: "https://yibyxhikvmiqlshrlhfz.supabase.co",
+  anonKey: "sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms"
 };

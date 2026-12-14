@@ -7,27 +7,6 @@
   <meta name="description" content="YUSUF83 Ads — Your World of Advertising. Discover local and worldwide listings.">
   <title>YUSUF83 Ads — Your World of Advertising</title>
   <link rel="stylesheet" href="styles.css?v=5">
-  <script>
-    window.addEventListener("error", function(e) {
-      const box=document.getElementById("debugNotice");
-      if(box){box.hidden=false;box.textContent="App error: "+(e.message||"Unknown JavaScript error")+" ("+(e.filename||"")+")";}
-    });
-    window.addEventListener("unhandledrejection", function(e) {
-      const box=document.getElementById("debugNotice");
-      if(box){box.hidden=false;box.textContent="App connection error: "+(e.reason?.message||String(e.reason||"Unknown error"));}
-    });
-    document.addEventListener("DOMContentLoaded", function(){
-      setTimeout(function(){
-        if(!window.Y83_APP_READY){
-          const box=document.getElementById("debugNotice");
-          if(box){box.hidden=false;box.textContent="The website script did not finish loading. Please refresh this page and send this message to support.";}
-        }
-      },1200);
-    });
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
-  <script id="y83AppScript" src="app.js?v=6" defer onerror="var b=document.getElementById('debugNotice');if(b){b.hidden=false;b.textContent='Could not load app.js. Check the published website files or browser connection.'}"></script>
 </head>
 <body>
   <header class="topbar">
@@ -70,6 +49,9 @@
 
   <dialog id="postDialog" class="modal"><form id="adForm" method="dialog"><button type="button" class="close-btn" id="closeDialog" aria-label="Close">×</button><span class="eyebrow">REACH MORE PEOPLE</span><h2>Post an advertisement</h2><p class="modal-note">Your advertisement will be sent for review. It becomes visible to everyone after Admin approval.</p><label>Ad title<input name="title" required maxlength="70" placeholder="What are you advertising?"></label><label>Category<select name="category" required><option value="">Choose a category</option><option>Jobs</option><option>Electronics</option><option>Vehicles</option><option>Real Estate</option><option>Services</option><option>Fashion</option><option>Education</option><option>Business</option><option>Community</option><option>For Sale</option></select></label><div class="form-split"><label>Price<input name="price" placeholder="e.g. 250000"></label><label>Currency<select name="currency"><option>NGN ₦</option><option>USD $</option><option>GBP £</option><option>EUR €</option><option>GHS GH₵</option></select></label></div><label>Country<input name="country" placeholder="e.g. Nigeria"></label><label>Description<textarea name="description" rows="3" required maxlength="500" placeholder="Tell people about your item or service..."></textarea></label><button class="primary-btn submit-btn" type="submit">Submit advertisement</button></form></dialog>
   <dialog id="loginDialog" class="modal small-modal"><form id="authForm"><button type="button" class="close-btn" id="closeLogin" aria-label="Close">×</button><span class="eyebrow">YUSUF83 ADS ACCOUNT</span><h2 id="authTitle">Log in</h2><p class="modal-note" id="authMessage">Log in or create an account to post advertisements.</p><label id="nameField" hidden>Your name<input name="display_name" maxlength="60" autocomplete="name"></label><label>Email address<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><label>Password<input name="password" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></label><button class="primary-btn submit-btn" id="authSubmit" type="submit">Log in</button><button class="text-btn" id="authToggle" type="button">Create a new account</button></form></dialog>
-  <div id="debugNotice" hidden style="margin:12px;padding:12px;border:2px solid #b45309;background:#fff7ed;color:#7c2d12;border-radius:8px;font:14px sans-serif;overflow-wrap:anywhere"></div>\n  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="debugNotice" hidden style="margin:12px;padding:12px;border:2px solid #b45309;background:#fff7ed;color:#7c2d12;border-radius:8px;font:14px sans-serif;overflow-wrap:anywhere"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="supabase-config.js?v=2"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

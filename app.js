@@ -75,10 +75,11 @@
   $("authForm").addEventListener("submit",async e=>{
     e.preventDefault();const button=$("authSubmit");button.disabled=true;button.textContent="Please wait…";
     try{
-      const db=await loadSupabase(), fd=new FormData(e.currentTarget), email=String(fd.get("email")||"").trim(), password=String(fd.get("password")||"");
-      const result=signup?await db.auth.signUp({email,password,options:{data:{display_name:String(fd.get("display_name")||"")}}}):await db.auth.signInWithPassword({email,password});
+      const db=await loadSupabase(), fd=new FormData(e.currentTarget), phone=String(fd.get("phone")||"").trim().replace(/[\\s()-]/g,""), password=String(fd.get("password")||"");
+      if(!/^\\+[1-9]\\d{7,14}$/.test(phone)) throw new Error("Enter your phone number with country code, e.g. +2348012345678.");
+      const result=signup?await db.auth.signUp({phone,password,options:{data:{display_name:String(fd.get("display_name")||""),phone}}}):await db.auth.signInWithPassword({phone,password});
       if(result.error) throw result.error;
-      if(signup&&!result.data.session){$("loginDialog").close();toast("Account created. Check your email to confirm, then log in.");}
+      if(signup&&!result.data.session){$("loginDialog").close();toast("Account created, but phone confirmation is enabled. Ask the project owner to turn off Confirm phone in Supabase Auth, or complete phone verification.");}
       else{user=result.data.user;updateUser();$("loginDialog").close();toast(signup?"Account created successfully.":"You are logged in.");}
     }catch(err){toast(err.message||"Login failed. Please try again.");}
     finally{button.disabled=false;button.textContent=signup?"Create account":"Log in";}

@@ -54,7 +54,7 @@ form.addEventListener('submit',async e=>{
   if(error)throw error;
   if(!data.session){statusBox.textContent='Your account has been created. Verify your phone by SMS, then sign in and submit your advertiser application. The application is not submitted until verification is complete.';}
   else{
-   const {error:appError}=await db.from('account_applications').upsert({user_id:data.user.id,account_type:'advertiser',applicant_name:document.getElementById('fullName').value.trim(),business_name:account_type==='business'?business_name:null,country:country.name,status:'pending'},{onConflict:'user_id,account_type'});
+   const {error:appError}=await db.from('account_applications').insert({user_id:data.user.id,account_type:'advertiser',applicant_name:document.getElementById('fullName').value.trim(),business_name:account_type==='business'?business_name:null,country:country.name,status:'pending'});
    if(appError)throw appError;
    statusBox.textContent='Your advertiser account and application have been created. Application status: Pending administrator review.';
    form.reset();iti.setCountry('ng');biz.hidden=true;

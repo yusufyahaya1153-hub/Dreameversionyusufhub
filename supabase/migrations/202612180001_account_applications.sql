@@ -28,12 +28,12 @@ create policy "Applicants read own applications" on public.account_applications 
 drop policy if exists "Applicants submit own applications" on public.account_applications;
 create policy "Applicants submit own applications" on public.account_applications for insert to authenticated with check (user_id=(select auth.uid()) and status='pending' and reviewed_by is null and reviewed_at is null and review_note is null);
 drop policy if exists "Admins review applications" on public.account_applications;
-create policy "Admins review applications" on public.account_applications for select to authenticated using (public.is_admin());
+create policy "Admins review applications" on public.account_applications for select to authenticated using (public.is_manager_or_admin());
 create or replace function public.admin_review_account_application(p_application_id uuid,p_decision text,p_review_note text default null)
 returns public.account_applications language plpgsql security definer set search_path = '' as $$
 declare v_application public.account_applications;
 begin
- if not public.is_admin() then raise exception 'Administrator access required'; end if;
+ if not public.is_manager_or_admin() then raise exception 'Manager or admin access required'; end if;
  if p_decision not in ('approved','rejected') then raise exception 'Decision must be approved or rejected'; end if;
  select * into v_application from public.account_applications where id=p_application_id for update;
  if not found then raise exception 'Application not found'; end if;

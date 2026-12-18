@@ -52,7 +52,7 @@ form.addEventListener('submit',async e=>{
   if(account_type==='business'&&!business_name)throw Error('Enter your company name.');
   const {data,error}=await db.auth.signUp({phone,password:document.getElementById('password').value,options:{data:{display_name:document.getElementById('fullName').value.trim(),account_type,business_name:account_type==='business'?business_name:null,phone_country_code:country.dialCode?'+'+country.dialCode:null}}});
   if(error)throw error;
-  if(!data.session){statusBox.textContent='Your account has been created. Verify your phone by SMS, then sign in and submit your advertiser application. The application is not submitted until verification is complete.';}
+  if(!data.session){statusBox.innerHTML='Your account has been created. Verify your phone by SMS, then <a href="advertiser-application.html">sign in and complete your advertiser application</a>.';}
   else{
    const {error:appError}=await db.from('account_applications').insert({user_id:data.user.id,account_type:'advertiser',applicant_name:document.getElementById('fullName').value.trim(),business_name:account_type==='business'?business_name:null,country:country.name,status:'pending'});
    if(appError)throw appError;

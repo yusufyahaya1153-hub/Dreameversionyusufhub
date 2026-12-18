@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--ink:#101828;--muted:#667085;--blue:#315efb;--blue-dark:#2348d8;--line:#e7ebf2;--paper:#f6f8fc;--navy:#0b1730;--shadow:0 18px 55px rgba(16,24,40,.08)}
+:root{--ink:#101828;--muted:#667085;--blue:#315efb;--blue-dark:#2348d8;--cyan:#63d9e8;--teal:var(--blue);--gold:var(--cyan);--line:#e7ebf2;--paper:#f6f8fc;--navy:#0b1730;--shadow:0 18px 55px rgba(16,24,40,.08)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:#fff;line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
@@ -47,46 +47,3 @@ body{margin:0;font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-seri
 @media(max-width:850px){.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.site-header{align-items:flex-start;flex-direction:column;padding:16px 20px}.site-nav{gap:10px 16px}.page-hero{padding:48px 22px 34px}.page-content{padding:34px 20px 65px}.site-footer nav{margin-left:0}.cookie-banner{align-items:flex-start;flex-direction:column}.cookie-actions{width:100%}.cookie-actions button{flex:1}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-
-
-/* YUSUF83 Ads — shared navy / teal / gold theme inspired by the reference site */
-:root{
- --ink:#18354c;--muted:#64788a;--blue:#1d4ed8;--blue-dark:#1749b4;
- --navy:#102a43;--navy-deep:#071a2d;--teal:#0f766e;--gold:#d6a84f;
- --line:#dce6ef;--paper:#f4f7fb;--shadow:0 12px 32px rgba(16,42,67,.08);
-}
-html,body{background:var(--paper);color:var(--ink)}
-body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-:where(h1,h2,h3,h4){color:var(--navy);letter-spacing:-.025em}
-:where(p,li){color:var(--muted)}
-.site-header{background:var(--navy);color:#fff;border-bottom:1px solid #24445d;box-shadow:0 6px 24px rgba(16,42,67,.10)}
-.site-brand,.site-nav a{color:#fff!important}
-.site-brand b{color:#a7f3d0}
-.site-nav a:hover{color:#a7f3d0!important}
-.page-hero{background:radial-gradient(circle at 85% 10%,rgba(191,219,254,.24),transparent 32%),linear-gradient(115deg,#102a43,#163e5b 65%,#0f766e);color:#fff}
-.page-hero h1,.page-hero h2{color:#fff}
-.page-hero p{color:#d4e0eb}
-.eyebrow{color:#a7f3d0}
-:where(.page-content article,.info-card,.step,.registration-card,.account-type,.grid article,.card,.panel,.box,.form){
- border-color:var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(16,42,67,.055);
-}
-:where(.page-content article,.info-card,.step,.registration-card,.account-type,.grid article,.card,.panel,.box,.form){background:#fff}
-:where(.page-content article>b,.grid article>b){background:#edf8f6;color:var(--teal)}
-:where(.btn,.button,button[type=submit],input[type=submit]){border-radius:10px;font-weight:800}
-:where(.btn.primary,.primary,button[type=submit],input[type=submit]){background:var(--teal);border-color:var(--teal);color:#fff}
-:where(.btn.primary:hover,.primary:hover,button[type=submit]:hover,input[type=submit]:hover){background:#0b625c;border-color:#0b625c}
-:where(.btn.outline,.outline){background:#fff;color:var(--navy);border-color:#cbd8e4}
-:where(input:not([type=checkbox]):not([type=radio]):not([type=submit]),select,textarea){border-color:#cbd8e4;border-radius:9px;color:var(--ink)}
-:where(input,select,textarea):focus{outline:3px solid rgba(15,118,110,.15);border-color:var(--teal)}
-:where(th){background:#edf3f8;color:var(--navy)}
-:where(.badge,.tag,.pill,.stage-label){border-radius:999px}
-.stage-label{background:#fff5dc;color:#805500}
-.site-footer,footer{background:var(--navy);color:#d2deea;border-top:0}
-.site-footer a,footer a{color:#a7f3d0}
-.site-footer small,footer small{color:#b9c8d6}
-:where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid rgba(15,118,110,.5);outline-offset:3px}
-@media(max-width:760px){
- .site-header{background:var(--navy)}
- .site-nav{background:var(--navy)}
- .site-nav a{color:#fff!important}
-}

@@ -10,3 +10,21 @@
 .portal-card b{margin-top:auto;color:var(--blue);font-size:12px}
 .manager-portal{background:#f8f8ff;border-color:#d9d7ff}
 @media(max-width:700px){.portal-grid{grid-template-columns:1fr}.portal-card{min-height:170px}}
+
+
+/* YUSUF83 Ads shared brand palette */
+:root{--blue:#0f766e;--ink:#18354c;--muted:#64788a;--line:#dce6ef;--paper:#f4f7fb;--navy:#102a43;--gold:#d6a84f}
+body{background:var(--paper);color:var(--ink)}
+.topbar{background:var(--navy);color:#fff;border-color:#24445d}
+.topbar .brand,.topbar .nav-links a,.topbar .header-actions a{color:#fff}
+.topbar .brand small{color:#d4e0eb}
+.topbar .brand b{color:#a7f3d0}
+.topbar .brand-mark{background:var(--teal,#0f766e)}
+.nav-links a:hover,footer a:hover{color:#a7f3d0}
+footer{background:var(--navy);color:#d2deea}
+footer a{color:#a7f3d0}
+:where(.card,.panel,.box,.registration-card,.account-type){border-color:var(--line);box-shadow:0 8px 26px rgba(16,42,67,.055)}
+:where(button,.btn,.cta,input[type=submit]){background:#0f766e;border-color:#0f766e;color:#fff}
+:where(button,.btn,.cta,input[type=submit]):hover{background:#0b625c}
+:where(input,select,textarea){border-color:#cbd8e4}
+:where(input,select,textarea):focus{outline:3px solid rgba(15,118,110,.15);border-color:#0f766e}

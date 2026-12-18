@@ -44,8 +44,7 @@ Deno.serve(async (req: Request) => {
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  const turnstileSecret = Deno.env.get("TURNSTILE_SECRET_KEY");
-  if (!supabaseUrl || !serviceKey || !turnstileSecret) {
+  if (!supabaseUrl || !serviceKey) {
     return json({ error: "Campaign submission is being securely configured. Please try again later." }, 503);
   }
 
@@ -59,37 +58,16 @@ Deno.serve(async (req: Request) => {
     return json({ error: "Invalid form submission." }, 400);
   }
 
-  const captchaToken = clean(body.captcha_token, 4096);
-  if (!captchaToken) return json({ error: "Complete the anti-spam verification first." }, 400);
+  // Lightweight anti-spam protection: hidden honeypot plus server-side IP rate limiting.
+  // The frontend should include an off-screen, non-user-facing company_website_confirm field.
+  if (clean(body.company_website_confirm, 200)) {
+    return json({ error: "Invalid campaign request." }, 400);
+  }
 
   const ip = req.headers.get("cf-connecting-ip") ||
     req.headers.get("x-real-ip") ||
     (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
   if (!ip) return json({ error: "Unable to verify this request. Please retry from your browser." }, 400);
-
-  const captchaData = new FormData();
-  captchaData.set("secret", turnstileSecret);
-  captchaData.set("response", captchaToken);
-  captchaData.set("remoteip", ip);
-  let captchaResult: { success?: boolean; hostname?: string; action?: string };
-  try {
-    const verifyResponse = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-      method: "POST",
-      body: captchaData,
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!verifyResponse.ok) throw new Error("captcha verification unavailable");
-    captchaResult = await verifyResponse.json();
-  } catch {
-    return json({ error: "Anti-spam verification is temporarily unavailable. Please retry." }, 503);
-  }
-  if (
-    captchaResult.success !== true ||
-    captchaResult.hostname !== "yusufyahaya1153-hub.github.io" ||
-    captchaResult.action !== "advertiser_submit"
-  ) {
-    return json({ error: "Anti-spam verification failed. Please complete it again." }, 400);
-  }
 
   const businessName = clean(body.business_name, 120);
   const contactPerson = clean(body.contact_person, 120);

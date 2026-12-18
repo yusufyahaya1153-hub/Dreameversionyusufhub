@@ -66,7 +66,7 @@ create table if not exists private.advertiser_rate_limits (
 revoke all on table private.advertiser_rate_limits from public, anon, authenticated;
 grant select, insert, update on table private.advertiser_rate_limits to service_role;
 
-create or replace function public.consume_advertiser_rate_limit(
+create or replace function private.consume_advertiser_rate_limit(
   p_fingerprint text, p_limit integer default 3, p_window_seconds integer default 3600
 ) returns boolean language plpgsql set search_path = '' as $$
 declare v_window_start timestamptz; v_count integer;
@@ -83,5 +83,5 @@ begin
   returning request_count into v_count;
   return v_count <= p_limit;
 end; $$;
-revoke all on function public.consume_advertiser_rate_limit(text, integer, integer) from public, anon, authenticated;
-grant execute on function public.consume_advertiser_rate_limit(text, integer, integer) to service_role;
+revoke all on function private.consume_advertiser_rate_limit(text, integer, integer) from public, anon, authenticated;
+grant execute on function private.consume_advertiser_rate_limit(text, integer, integer) to service_role;

@@ -18,7 +18,7 @@ drop policy if exists "Members update own profile" on public.profiles;
 create policy "Members update own nonprivileged profile fields" on public.profiles
 for update to authenticated
 using (id = (select auth.uid()))
-with check (id = (select auth.uid()) and role = (select p.role from public.profiles p where p.id = (select auth.uid())));
+with check (id = (select auth.uid()) and role = 'user');
 
 create or replace function public.is_manager_or_admin()
 returns boolean language sql stable security definer set search_path = ''

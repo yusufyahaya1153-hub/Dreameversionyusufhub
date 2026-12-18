@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Prepare an advertising campaign request for YUSUF83 Ads. No account is required.">
+<meta name="theme-color" content="#0b1730">
+<title>Submit an Advertising Request | YUSUF83 Ads</title>
+<link rel="stylesheet" href="legal.css">
+<style>
+.form-wrap{max-width:820px;margin:auto}.form-card{border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,34px);background:#fff;box-shadow:var(--shadow)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-field{display:flex;flex-direction:column;gap:7px;margin:0 0 17px}.form-field.full{grid-column:1/-1}.form-field label{font-weight:700;font-size:14px;color:var(--navy)}.form-field input,.form-field select,.form-field textarea{width:100%;padding:13px 14px;border:1px solid #d8deea;border-radius:10px;font:inherit;color:var(--ink);background:#fff}.form-field textarea{min-height:125px;resize:vertical}.form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:3px solid #315efb22;border-color:var(--blue)}.hint{font-size:12px;color:var(--muted)}.submit-disabled{width:100%;border:0;border-radius:10px;padding:14px;background:#aab6d1;color:white;font-weight:800;font-size:15px;cursor:not-allowed}.privacy-note{font-size:13px;color:var(--muted);margin-top:14px}@media(max-width:620px){.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="site-header"><a class="site-brand" href="index.html">YUSUF83 <b>Ads</b></a><nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="advertise.html">Advertisers</a><a href="individual-advertising.html">Individuals</a><a href="contact.html">Contact</a></nav></header>
+<section class="page-hero"><span class="eyebrow">ADVERTISER REQUEST</span><h1>Tell us about your campaign.</h1><p>Companies and individuals will be able to send an advertising request without creating an account. Every request will be reviewed by the YUSUF83 Ads team before any advert is accepted or published.</p></section>
+<main class="page-content form-wrap">
+<div class="notice"><strong>Form preview:</strong> We are building the secure submission and manager-review connection. This preview does not send or store your information yet. Do not enter real contact details until the form is officially opened.</div>
+<form class="form-card" id="advertiserForm">
+<h2 style="margin-top:0">Campaign information</h2>
+<div class="form-grid">
+<div class="form-field"><label for="advertiserType">I am advertising as *</label><select id="advertiserType" required><option value="">Choose one</option><option value="company">Company / Organisation</option><option value="individual">Individual</option></select></div>
+<div class="form-field"><label for="advertiserName">Company or full name *</label><input id="advertiserName" maxlength="120" required placeholder="Your business or name"></div>
+<div class="form-field"><label for="campaignTitle">Campaign title *</label><input id="campaignTitle" maxlength="120" required placeholder="What are you promoting?"></div>
+<div class="form-field"><label for="category">Advertising category *</label><select id="category" required><option value="">Choose a category</option><option>Business</option><option>Education</option><option>Electronics</option><option>Fashion</option><option>Food</option><option>Real Estate</option><option>Services</option><option>Technology</option><option>Other</option></select></div>
+<div class="form-field full"><label for="description">Describe the product, service or event *</label><textarea id="description" maxlength="2000" required placeholder="Explain what you want people to know."></textarea><span class="hint">Maximum 2,000 characters. Avoid unsupported or misleading claims.</span></div>
+<div class="form-field"><label for="targetLocation">Target location *</label><input id="targetLocation" maxlength="120" required placeholder="e.g. Nigeria, Kaduna"></div>
+<div class="form-field"><label for="budget">Estimated campaign budget (optional)</label><select id="budget"><option value="">Not decided yet</option><option>Below ₦10,000</option><option>₦10,000 – ₦49,999</option><option>₦50,000 – ₦99,999</option><option>₦100,000 – ₦499,999</option><option>₦500,000 or more</option></select></div>
+<div class="form-field"><label for="contactMethod">Preferred contact method *</label><select id="contactMethod" required><option value="">Choose one</option><option value="email">Email</option><option value="phone">Phone / WhatsApp</option></select></div>
+<div class="form-field"><label for="contactValue">Contact detail *</label><input id="contactValue" maxlength="160" required placeholder="Email address or phone number"><span class="hint">One contact method only. No account or password is needed.</span></div>
+<div class="form-field full"><label for="website">Website or landing page (optional)</label><input id="website" type="url" maxlength="300" placeholder="https://example.com"></div>
+</div>
+<button class="submit-disabled" type="button" disabled>Submissions opening after security testing</button>
+<p class="privacy-note">When submissions open, requests will enter a pending-review queue. Sending a request will not guarantee approval, publication, audience reach or sales. No payment is due at this preview stage.</p>
+</form>
+<div class="page-actions"><a class="button-link secondary" href="advertise.html">← Back to advertiser information</a></div>
+</main>
+<footer class="site-footer"><strong>YUSUF83 Ads</strong><nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav><small>© <span class="year"></span> YUSUF83 Ads. All rights reserved.</small></footer>
+<script>document.querySelector('.year').textContent=new Date().getFullYear();const method=document.getElementById('contactMethod'),contact=document.getElementById('contactValue');method.addEventListener('change',()=>{contact.type=method.value==='email'?'email':'tel';contact.placeholder=method.value==='email'?'name@example.com':method.value==='phone'?'+234 800 000 0000':'Email address or phone number';});</script>
+</body></html>

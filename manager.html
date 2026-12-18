@@ -6,12 +6,22 @@
 <title>Manager Dashboard | YUSUF83 Ads</title>
 <link rel="stylesheet" href="legal.css">
 <style>
-.dashboard{max-width:1120px;margin:35px auto;padding:0 20px 70px}.panel{border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0;background:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.stat{background:#f7f7ff;border-radius:12px;padding:16px}.stat b{display:block;font-size:24px;color:var(--blue)}.stat span,.tag{font-size:12px;color:var(--muted)}.field{display:block;width:100%;max-width:440px;padding:12px;border:1px solid var(--line);border-radius:8px;margin:8px 0}.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer;margin:5px}.btn.secondary{background:#e9eaff;color:#2424a8}.btn:disabled{opacity:.55;cursor:wait}.ad-row{border-top:1px solid var(--line);padding:15px 0}.ad-row h3{margin:4px 0}.status{padding:12px 14px;border-radius:10px;background:#fff8e6;color:#765400}.status.good{background:#eaf8ef;color:#17643a}.status.error{background:#fff0f0;color:#9b2424}.muted{color:var(--muted);font-size:13px}
+.dashboard{max-width:1120px;margin:35px auto;padding:0 20px 70px}
+.brand-mark{width:38px;height:38px;vertical-align:middle;border-radius:10px;margin-right:8px}
+.ad-showcase{max-width:1120px;margin:22px auto 0;padding:0 20px;overflow:hidden}
+.ad-showcase-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ad-showcase-head h2{font-size:18px;margin:0;color:#14234b}
+.ad-track{display:flex;gap:14px;width:max-content;animation:adMarquee 55s linear infinite}
+.ad-showcase:hover .ad-track,.ad-showcase:focus-within .ad-track{animation-play-state:paused}
+.ad-tile{width:260px;flex:0 0 260px;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px #14234b18}
+.ad-tile img{display:block;width:100%;height:auto;aspect-ratio:12/7;object-fit:cover}
+@keyframes adMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ad-track{animation:none;flex-wrap:wrap;width:auto}.ad-tile{width:calc(50% - 8px);flex-basis:calc(50% - 8px)}}.panel{border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0;background:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.stat{background:#f7f7ff;border-radius:12px;padding:16px}.stat b{display:block;font-size:24px;color:var(--blue)}.stat span,.tag{font-size:12px;color:var(--muted)}.field{display:block;width:100%;max-width:440px;padding:12px;border:1px solid var(--line);border-radius:8px;margin:8px 0}.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer;margin:5px}.btn.secondary{background:#e9eaff;color:#2424a8}.btn:disabled{opacity:.55;cursor:wait}.ad-row{border-top:1px solid var(--line);padding:15px 0}.ad-row h3{margin:4px 0}.status{padding:12px 14px;border-radius:10px;background:#fff8e6;color:#765400}.status.good{background:#eaf8ef;color:#17643a}.status.error{background:#fff0f0;color:#9b2424}.muted{color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
-<header class="site-header"><a class="site-brand" href="index.html">YUSUF83 <b>Ads</b></a><nav class="site-nav"><a href="index.html">Public site</a><a href="advertise.html">Advertise</a></nav></header>
-<section class="page-hero"><span class="eyebrow">RESTRICTED AREA</span><h1>Manager Dashboard</h1><p>Review existing advertisements and monitor their moderation status.</p></section>
+<header class="site-header"><a class="site-brand" href="index.html"><img class="brand-mark" src="assets/yusuf83-icon.svg" alt="">YUSUF83 <b>Ads</b></a><nav class="site-nav"><a href="index.html">Public site</a><a href="advertise.html">Advertise</a></nav></header>
+<section class="ad-showcase" aria-label="Featured advertising examples"><div class="ad-showcase-head"><h2>Featured Advertisements</h2><span class="muted">10 creative examples · moving showcase</span></div><div class="ad-track"><span class="eyebrow">RESTRICTED AREA</span><h1>Manager Dashboard</h1><p>Review existing advertisements and monitor their moderation status.</p></section>
 <main class="dashboard">
 <section id="loginPanel" class="panel"><h2>Administrator sign in</h2><p>Sign in with the existing administrator account. Public advertiser accounts are not required.</p>
 <form id="loginForm"><label>Email address or phone number<input class="field" name="identity" type="text" autocomplete="username" required placeholder="Admin email or +234…"></label><label>Password<input class="field" name="password" type="password" autocomplete="current-password" required minlength="8"></label><button class="btn" type="submit">Sign in</button></form><p id="loginStatus" role="status" aria-live="polite"></p></section>

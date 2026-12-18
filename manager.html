@@ -1,14 +1,139 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manager Dashboard | YUSUF83 Ads</title><link rel="stylesheet" href="legal.css"><style>
-.dashboard{max-width:1120px;margin:35px auto;padding:0 20px 70px}.panel{border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0;background:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.stat{background:#f7f7ff;border-radius:12px;padding:16px}.stat b{display:block;font-size:24px;color:var(--blue)}.stat span{font-size:12px;color:var(--muted)}.field{display:block;width:100%;max-width:420px;padding:12px;border:1px solid var(--line);border-radius:8px;margin:8px 0}.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer;margin:5px}.btn.secondary{background:#e9eaff;color:#2424a8}.ad-row{border-top:1px solid var(--line);padding:15px 0}.ad-row h3{margin:4px 0}.tag{font-size:11px;color:#62697b}.error{color:#a12d2d}.notice{max-width:800px}
-</style></head><body><header class="site-header"><a class="site-brand" href="index.html">YUSUF83 <b>Ads</b></a><nav class="site-nav"><a href="index.html">Public site</a><a href="individual-advertising.html">Advertise</a></nav></header><section class="page-hero"><span class="eyebrow">RESTRICTED AREA</span><h1>Manager Dashboard</h1><p>Review submissions, monitor payment status and view advertising performance.</p></section><main class="dashboard"><section id="loginPanel" class="panel"><h2>Manager sign in</h2><p>Use the phone number and password for an account already assigned the manager or admin role.</p><form id="loginForm"><label>Phone number in international format<input class="field" name="phone" type="tel" placeholder="+2348012345678" required pattern="\+[1-9][0-9]{7,14}"></label><label>Password<input class="field" name="password" type="password" required minlength="8"></label><button class="btn" type="submit">Sign in</button></form><p id="loginStatus" role="status"></p></section><section id="dashPanel" hidden><div class="panel"><button class="btn secondary" id="refreshBtn">Refresh dashboard</button><button class="btn secondary" id="logoutBtn">Log out</button><p id="welcome"></p><div class="grid" id="stats"></div></div><div class="panel"><h2>Account applications</h2><p>Review advertiser and publisher registrations. Publisher ad tags remain disabled until their delivery tools are released.</p><div id="accountApplications">Loading applications…</div></div><div class="panel"><h2>Pending advertisements</h2><div id="pendingAds">Loading…</div></div><div class="panel"><h2>Approved — awaiting payment</h2><div id="awaitingAds">Payment must be confirmed by the Paystack webhook before publication.</div></div><div class="panel"><h2>Published advertisements</h2><div id="publishedAds"></div></div></section><p id="dashboardStatus" role="status"></p></main><footer class="site-footer"><strong>YUSUF83 Ads</strong><small>© <span class="year"></span> YUSUF83 Ads</small></footer>
-<script src="supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-document.querySelector('.year').textContent=new Date().getFullYear();const cfg=window.YUSUF83_SUPABASE,db=window.supabase.createClient(cfg.url,cfg.anonKey),$=id=>document.getElementById(id);let current=null;const say=(id,msg)=>$(id).textContent=msg;const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));async function verify(){const {data:{user}}=await db.auth.getUser();if(!user){$('loginPanel').hidden=false;$('dashPanel').hidden=true;return;}const {data:profile,error}=await db.from('profiles').select('display_name,role').eq('id',user.id).single();if(error)throw error;if(!['manager','admin'].includes(profile.role)){await db.auth.signOut();throw Error('Access denied. This account has no manager/admin role. Ask the administrator to assign the role.');}current=user;$('loginPanel').hidden=true;$('dashPanel').hidden=false;say('welcome','Signed in as '+(profile.display_name||user.phone)+' — '+profile.role);await loadAccountApplications();await loadDashboard();}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Manager Workspace | YUSUF83 Ads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="legal.css">
+<style>
+:root{--dash-bg:#f4f7fc;--dash-ink:#14213d;--dash-muted:#718096;--dash-line:#e5eaf2;--dash-blue:#315efb;--dash-navy:#101d38}
+body{background:var(--dash-bg);color:var(--dash-ink)}
+.site-header{position:sticky;top:0;z-index:20;box-shadow:0 3px 18px #172b4d0a}
+.manager-shell{max-width:1440px;margin:auto;padding:32px clamp(16px,3vw,42px) 70px}
+.manager-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:12px 0 28px}
+.manager-heading h1{font:800 clamp(30px,4vw,42px)/1.1 Manrope,sans-serif;letter-spacing:-1.5px;margin:7px 0;color:var(--dash-navy)}
+.manager-heading p{margin:0;color:var(--dash-muted)}
+.kicker{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:800;color:var(--dash-blue)}
+.manager-actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border-radius:10px;padding:11px 15px;margin:0;font-weight:700}
+.btn.secondary{background:#edf2ff;color:#2748b8}.btn.secondary:hover{background:#dfe8ff}
+.btn.danger{background:#fff0f0;color:#a52d36}.btn.danger:hover{background:#ffe1e1}
+.btn:disabled{opacity:.55;cursor:wait}
+.workspace-grid{display:grid;grid-template-columns:1fr;gap:20px}
+.panel{padding:22px;margin:0;border-radius:17px!important;box-shadow:0 8px 30px #14213d08!important}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:17px}
+.panel-head h2{font:800 19px Manrope,sans-serif;color:var(--dash-navy);margin:0}
+.panel-head p{font-size:13px;color:var(--dash-muted);margin:5px 0 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.stat{padding:17px;border:1px solid var(--dash-line);border-radius:14px;background:linear-gradient(145deg,#fff,#f9fbff);min-width:0}
+.stat span{display:block;color:var(--dash-muted);font-size:12px;font-weight:700}
+.stat b{display:block;margin-top:9px;font:800 clamp(22px,2.4vw,29px) Manrope,sans-serif;letter-spacing:-.8px;color:var(--dash-navy);overflow-wrap:anywhere}
+.stat small{font-size:11px;color:#98a2b3}
+.panel-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.search{flex:1;min-width:180px;max-width:380px;padding:11px 13px;border:1px solid var(--dash-line);border-radius:10px;font:inherit;background:#fff}
+.search:focus{outline:0;border-color:var(--dash-blue);box-shadow:0 0 0 3px #315efb18}
+.count-pill,.status-pill{display:inline-flex;align-items:center;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:800;background:#eef2f8;color:#536176}
+.status-pill.pending{background:#fff5dc;color:#966600}.status-pill.approved{background:#e8f8ef;color:#167345}.status-pill.rejected{background:#fff0f0;color:#a52d36}.status-pill.paid{background:#e8f8ef;color:#167345}
+.record-list{display:grid;gap:11px}
+.record{border:1px solid var(--dash-line);border-radius:13px;padding:17px;background:#fff}
+.record-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.record h3{font:750 15px Manrope,sans-serif;margin:0;color:var(--dash-navy);overflow-wrap:anywhere}
+.record p{font-size:13px;color:#64748b;margin:8px 0;line-height:1.65;overflow-wrap:anywhere}
+.record-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:#8792a5}
+.record-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.record-actions .btn{font-size:12px;padding:9px 12px}
+.empty-state{padding:26px;text-align:center;border:1px dashed #cfd8e6;border-radius:13px;color:var(--dash-muted);font-size:13px;background:#fbfcff}
+.notice{max-width:none;margin:0 0 18px}
+#dashboardStatus{margin:16px 0;padding:10px 13px;border-radius:10px;color:#526078;font-size:13px;white-space:pre-wrap}
+#loginPanel{max-width:540px;margin:38px auto;padding:30px}
+#loginPanel h2{font:800 24px Manrope,sans-serif;color:var(--dash-navy);margin-top:0}
+#loginForm label{display:block;font-size:13px;font-weight:700;color:#344054;margin:14px 0}
+#loginForm .field{max-width:none;margin-top:6px}
+#loginStatus{font-size:13px;color:#a52d36;white-space:pre-wrap}
+.footer-note{font-size:11px;color:#98a2b3}
+@media(max-width:950px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.manager-heading{align-items:flex-start;flex-direction:column}.stats-grid{grid-template-columns:1fr 1fr}.panel{padding:16px}.record-top{flex-direction:column}.manager-shell{padding-top:22px}}
+</style>
+</head>
+<body>
+<header class="site-header"><a class="site-brand" href="index.html">YUSUF83 <b>Ads</b></a><nav class="site-nav" aria-label="Main navigation"><a href="index.html">Public website</a><a href="advertise.html">Advertisers</a><a href="publisher.html">Publishers</a></nav></header>
+<main class="manager-shell">
+<section id="loginPanel" class="panel">
+<span class="kicker">SECURE WORKSPACE</span><h2>Manager sign in</h2><p>Sign in with an account that has already been assigned the manager or admin role.</p>
+<form id="loginForm"><label>Phone number<input class="field" name="phone" type="tel" autocomplete="username" placeholder="+2348012345678" required pattern="\+[1-9][0-9]{7,14}"></label><label>Password<input class="field" name="password" type="password" autocomplete="current-password" required minlength="8"></label><button class="btn" type="submit">Sign in securely →</button></form><p id="loginStatus" role="status" aria-live="polite"></p>
+</section>
+<section id="dashPanel" hidden>
+<div class="manager-heading"><div><span class="kicker">YUSUF83 ADS / OPERATIONS</span><h1>Manager workspace</h1><p id="welcome">Manage account reviews, advertising submissions and platform activity.</p></div><div class="manager-actions"><button class="btn secondary" id="refreshBtn">↻ Refresh data</button><button class="btn danger" id="logoutBtn">Log out</button></div></div>
+<div class="notice"><strong>Review & payment controls:</strong> Approval is not payment confirmation. An advertisement can be published only after a trusted Paystack server-side verification confirms payment. Do not manually mark payments as paid.</div>
+<section class="panel" aria-labelledby="overviewTitle"><div class="panel-head"><div><h2 id="overviewTitle">Platform overview</h2><p>Live totals returned by the manager dashboard service.</p></div><span class="count-pill">OVERVIEW</span></div><div class="stats-grid" id="stats"><div class="empty-state">Loading platform metrics…</div></div></section>
+<div class="workspace-grid" style="margin-top:20px">
+<section class="panel" aria-labelledby="applicationsTitle"><div class="panel-head"><div><h2 id="applicationsTitle">Account applications</h2><p>Review advertiser and publisher account requests.</p></div><span class="count-pill" id="applicationCount">PENDING</span></div><div class="panel-toolbar"><input class="search" id="applicationSearch" type="search" placeholder="Search applicant, business or country…" aria-label="Search account applications"></div><div id="accountApplications" class="record-list" aria-live="polite">Loading applications…</div></section>
+<section class="panel" aria-labelledby="pendingTitle"><div class="panel-head"><div><h2 id="pendingTitle">Advertisement review queue</h2><p>Review submitted advertisements before they can proceed to payment.</p></div><span class="count-pill" id="pendingCount">PENDING</span></div><div class="panel-toolbar"><input class="search" id="adSearch" type="search" placeholder="Search title, description or location…" aria-label="Search pending advertisements"></div><div id="pendingAds" class="record-list" aria-live="polite">Loading advertisements…</div></section>
+<section class="panel"><div class="panel-head"><div><h2>Approved · awaiting payment</h2><p>Approval is recorded separately from verified payment.</p></div><span class="count-pill">PAYMENT QUEUE</span></div><div id="awaitingAds" class="record-list">Loading payment queue…</div></section>
+<section class="panel"><div class="panel-head"><div><h2>Published advertisements</h2><p>Only approved advertisements with verified payment appear here.</p></div><span class="count-pill">PUBLISHED</span></div><div id="publishedAds" class="record-list">Loading published ads…</div></section>
+</div>
+<p id="dashboardStatus" role="status" aria-live="polite"></p><p class="footer-note">Access is restricted and actions are recorded by the platform. If a review fails, refresh and check the account permissions before retrying.</p>
+</section>
+</main>
+<footer class="site-footer"><strong>YUSUF83 Ads</strong><small>© <span class="year"></span> YUSUF83 Ads · Restricted manager area</small></footer>
+<script src="supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+document.querySelector('.year').textContent=new Date().getFullYear();
+const cfg=window.YUSUF83_SUPABASE,db=window.supabase.createClient(cfg.url,cfg.anonKey),$=id=>document.getElementById(id);
+let current=null,applicationRows=[],pendingRows=[];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const say=(id,msg)=>$(id).textContent=msg;
+const empty=msg=>'<div class="empty-state">'+esc(msg)+'</div>';
+const safeWebsite=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:null}catch{return null}};
+function renderApplications(){
+ const q=$('applicationSearch').value.trim().toLowerCase();
+ const rows=applicationRows.filter(a=>[a.applicant_name,a.business_name,a.account_type,a.country].join(' ').toLowerCase().includes(q));
+ $('applicationCount').textContent=applicationRows.length+' pending';
+ $('accountApplications').innerHTML=rows.length?rows.map(a=>{
+  const url=safeWebsite(a.website_url);
+  return '<article class="record" data-application="'+esc(a.id)+'"><div class="record-top"><h3>'+esc(a.applicant_name)+'</h3><span class="status-pill pending">'+esc(a.account_type)+'</span></div><p>'+esc(a.business_name||'Individual applicant')+' · '+esc(a.country||'Country not provided')+'</p>'+(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open submitted website ↗</a></p>':'')+(a.website_description?'<p>'+esc(a.website_description)+'</p>':'')+'<div class="record-meta"><span>Submitted '+esc(new Date(a.created_at).toLocaleString())+'</span></div><div class="record-actions"><button class="btn" data-app-decision="approved">Approve application</button><button class="btn danger" data-app-decision="rejected">Reject</button></div></article>';
+ }).join(''):empty(q?'No matching applications.':'No pending account applications.');
+}
+function renderPendingAds(){
+ const q=$('adSearch').value.trim().toLowerCase();
+ const rows=pendingRows.filter(a=>[a.title,a.description,a.country,a.city].join(' ').toLowerCase().includes(q));
+ $('pendingCount').textContent=pendingRows.length+' pending';
+ $('pendingAds').innerHTML=rows.length?rows.map(ad=>'<article class="record" data-ad="'+esc(ad.id)+'"><div class="record-top"><h3>'+esc(ad.title)+'</h3><span class="status-pill pending">Awaiting review</span></div><p>'+esc(ad.description||'No description provided.')+'</p><div class="record-meta"><span>'+esc([ad.city,ad.country].filter(Boolean).join(', ')||'Location not specified')+'</span><span>Submitted '+esc(new Date(ad.created_at).toLocaleDateString())+'</span></div><div class="record-actions"><button class="btn" data-decision="approved">Approve · request payment</button><button class="btn danger" data-decision="rejected">Reject submission</button></div></article>').join(''):empty(q?'No matching advertisements.':'No pending advertisements.');
+}
+async function verify(){
+ const {data:{user},error:authError}=await db.auth.getUser();if(authError)throw authError;
+ if(!user){$('loginPanel').hidden=false;$('dashPanel').hidden=true;return;}
+ const {data:profile,error}=await db.from('profiles').select('display_name,role').eq('id',user.id).single();
+ if(error)throw error;
+ if(!['manager','admin'].includes(profile.role)){await db.auth.signOut();throw Error('Access denied. This account has no manager/admin role.');}
+ current=user;$('loginPanel').hidden=true;$('dashPanel').hidden=false;
+ say('welcome','Signed in as '+(profile.display_name||user.phone||'Manager')+' · '+profile.role);
+ await loadAccountApplications();await loadDashboard();
+}
 async function loadAccountApplications(){
  const {data:apps,error}=await db.from('account_applications').select('id,account_type,applicant_name,business_name,website_url,website_description,country,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(100);
- if(error)throw error;
- $('accountApplications').innerHTML=apps.length?apps.map(a=>'<article class="ad-row" data-application="'+esc(a.id)+'"><h3>'+esc(a.applicant_name)+' — '+esc(a.account_type)+'</h3><p>'+esc(a.business_name||'')+' · '+esc(a.country||'')+'</p>'+(a.website_url?'<p><a href="'+esc(a.website_url)+'" target="_blank" rel="noopener noreferrer">'+esc(a.website_url)+'</a></p>':'')+(a.website_description?'<p>'+esc(a.website_description)+'</p>':'')+'<div><button class="btn" data-app-decision="approved">Approve</button><button class="btn secondary" data-app-decision="rejected">Reject</button></div></article>').join(''):'No pending account applications.';
+ if(error)throw error;applicationRows=apps||[];renderApplications();
 }
-async function loadDashboard(){say('dashboardStatus','Loading dashboard…');const {data:stats,error:statErr}=await db.rpc('manager_dashboard_stats');if(statErr)throw statErr;const labels=[['Pending ads','pending_ads'],['Approved / unpaid','approved_awaiting_payment'],['Published ads','published_ads'],['Successful payments','paid_payments'],['Gross revenue (NGN)','gross_revenue_kobo'],['Ad views','total_ad_views'],['Views (30 days)','views_last_30_days']];$('stats').innerHTML=labels.map(([label,key])=>'<div class="stat"><b>'+esc(key==='gross_revenue_kobo'?'₦'+(Number(stats[key]||0)/100).toLocaleString():Number(stats[key]||0).toLocaleString())+'</b><span>'+label+'</span></div>').join('');const {data:ads,error}=await db.from('ads').select('id,title,description,country,city,price,currency,status,payment_status,created_at,user_id').eq('status','pending').order('created_at',{ascending:true}).limit(100);if(error)throw error;$('pendingAds').innerHTML=ads.length?ads.map(ad=>'<article class="ad-row" data-ad="'+esc(ad.id)+'"><h3>'+esc(ad.title)+'</h3><p>'+esc(ad.description)+'</p><span class="tag">'+esc([ad.city,ad.country].filter(Boolean).join(', '))+' · '+esc(ad.status)+'</span><div><button class="btn" data-decision="approved">Approve — request payment</button><button class="btn secondary" data-decision="rejected">Reject</button></div></article>').join(''):'No pending ads.';const {data:approved,error:approvedErr}=await db.from('ads').select('title,payment_status,created_at').eq('status','approved').neq('payment_status','paid').limit(100);if(approvedErr)throw approvedErr;$('awaitingAds').innerHTML=approved?.length?approved.map(a=>'<p>'+esc(a.title)+' — <strong>'+esc(a.payment_status)+'</strong></p>').join(''):'No ads awaiting payment.';const {data:published,error:pubErr}=await db.from('ads').select('title,created_at').eq('status','approved').eq('payment_status','paid').limit(100);if(pubErr)throw pubErr;$('publishedAds').innerHTML=published?.length?published.map(a=>'<p>'+esc(a.title)+' — Published</p>').join(''):'No paid ads published yet.';say('dashboardStatus','Dashboard updated.');}
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget);try{const {error}=await db.auth.signInWithPassword({phone:String(f.get('phone')).trim(),password:String(f.get('password'))});if(error)throw error;await verify();}catch(err){say('loginStatus',err.message);}});$('refreshBtn').addEventListener('click',async()=>{try{await loadAccountApplications();await loadDashboard();}catch(e){say('dashboardStatus',e.message);}});$('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();current=null;$('dashPanel').hidden=true;$('loginPanel').hidden=false;});$('accountApplications').addEventListener('click',async e=>{const btn=e.target.closest('[data-app-decision]');if(!btn)return;const row=btn.closest('[data-application]');btn.disabled=true;try{const {error}=await db.rpc('admin_review_account_application',{p_application_id:row.dataset.application,p_decision:btn.dataset.appDecision,p_review_note:null});if(error)throw error;await loadAccountApplications();}catch(err){say('dashboardStatus',err.message);btn.disabled=false;}});
-$('pendingAds').addEventListener('click',async e=>{const btn=e.target.closest('[data-decision]');if(!btn)return;const row=btn.closest('[data-ad]');btn.disabled=true;try{const {error}=await db.rpc('manager_review_ad',{p_ad_id:row.dataset.ad,p_decision:btn.dataset.decision,p_rejection_reason:null});if(error)throw error;await loadDashboard();}catch(err){say('dashboardStatus',err.message);btn.disabled=false;}});db.auth.getSession().then(({data})=>{if(data.session)verify().catch(e=>say('dashboardStatus',e.message));});
-</script><script src="legal.js"></script></body></html>
+async function loadDashboard(){
+ say('dashboardStatus','Refreshing platform data…');
+ const {data:stats,error:statErr}=await db.rpc('manager_dashboard_stats');if(statErr)throw statErr;
+ const labels=[['Pending ads','pending_ads',''],['Approved / unpaid','approved_awaiting_payment',''],['Published ads','published_ads',''],['Successful payments','paid_payments',''],['Gross revenue','gross_revenue_kobo','NGN'],['Total ad views','total_ad_views',''],['Views · last 30 days','views_last_30_days','']];
+ $('stats').innerHTML=labels.map(([label,key,unit])=>{const n=Number(stats[key]||0);const value=unit==='NGN'?'₦'+(n/100).toLocaleString(undefined,{maximumFractionDigits:2}):n.toLocaleString();return '<div class="stat"><span>'+esc(label)+'</span><b>'+esc(value)+'</b>'+(unit==='NGN'?'<small>NGN · amounts reported in kobo by payment records</small>':'')+'</div>';}).join('');
+ const {data:ads,error}=await db.from('ads').select('id,title,description,country,city,status,payment_status,created_at,user_id').eq('status','pending').order('created_at',{ascending:true}).limit(100);if(error)throw error;
+ pendingRows=ads||[];renderPendingAds();
+ const {data:approved,error:approvedErr}=await db.from('ads').select('id,title,payment_status,created_at').eq('status','approved').neq('payment_status','paid').order('created_at',{ascending:true}).limit(100);if(approvedErr)throw approvedErr;
+ $('awaitingAds').innerHTML=approved?.length?approved.map(a=>'<article class="record"><div class="record-top"><h3>'+esc(a.title)+'</h3><span class="status-pill pending">'+esc(a.payment_status||'unpaid')+'</span></div><div class="record-meta"><span>Approved · awaiting verified payment</span><span>'+esc(new Date(a.created_at).toLocaleDateString())+'</span></div></article>').join(''):empty('No advertisements awaiting payment.');
+ const {data:published,error:pubErr}=await db.from('ads').select('id,title,created_at').eq('status','approved').eq('payment_status','paid').order('created_at',{ascending:false}).limit(100);if(pubErr)throw pubErr;
+ $('publishedAds').innerHTML=published?.length?published.map(a=>'<article class="record"><div class="record-top"><h3>'+esc(a.title)+'</h3><span class="status-pill paid">Paid · published</span></div><div class="record-meta"><span>'+esc(new Date(a.created_at).toLocaleDateString())+'</span></div></article>').join(''):empty('No paid advertisements published yet.');
+ say('dashboardStatus','Dashboard updated successfully.');
+}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget);say('loginStatus','Signing in…');try{const {error}=await db.auth.signInWithPassword({phone:String(f.get('phone')).trim(),password:String(f.get('password'))});if(error)throw error;await verify();}catch(err){say('loginStatus',err.message);}});
+$('refreshBtn').addEventListener('click',async()=>{const b=$('refreshBtn');b.disabled=true;try{await loadAccountApplications();await loadDashboard();}catch(e){say('dashboardStatus',e.message);}finally{b.disabled=false;}});
+$('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();current=null;$('dashPanel').hidden=true;$('loginPanel').hidden=false;});
+$('applicationSearch').addEventListener('input',renderApplications);$('adSearch').addEventListener('input',renderPendingAds);
+$('accountApplications').addEventListener('click',async e=>{const btn=e.target.closest('[data-app-decision]');if(!btn)return;const row=btn.closest('[data-application]');btn.disabled=true;try{const {error}=await db.rpc('admin_review_account_application',{p_application_id:row.dataset.application,p_decision:btn.dataset.appDecision,p_review_note:null});if(error)throw error;await loadAccountApplications();say('dashboardStatus','Application review saved.');}catch(err){say('dashboardStatus',err.message);btn.disabled=false;}});
+$('pendingAds').addEventListener('click',async e=>{const btn=e.target.closest('[data-decision]');if(!btn)return;const row=btn.closest('[data-ad]');btn.disabled=true;try{const {error}=await db.rpc('manager_review_ad',{p_ad_id:row.dataset.ad,p_decision:btn.dataset.decision,p_rejection_reason:null});if(error)throw error;await loadDashboard();}catch(err){say('dashboardStatus',err.message);btn.disabled=false;}});
+db.auth.getSession().then(({data,error})=>{if(error){say('dashboardStatus',error.message);return;}if(data.session)verify().catch(e=>say('dashboardStatus',e.message));});
+</script><script src="legal.js"></script>
+</body></html>

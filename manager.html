@@ -17,6 +17,16 @@
 .ad-tile img{display:block;width:100%;height:auto;aspect-ratio:12/7;object-fit:cover}
 @keyframes adMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.ad-track{animation:none;flex-wrap:wrap;width:auto}.ad-tile{width:calc(50% - 8px);flex-basis:calc(50% - 8px)}}.panel{border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0;background:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.stat{background:#f7f7ff;border-radius:12px;padding:16px}.stat b{display:block;font-size:24px;color:var(--blue)}.stat span,.tag{font-size:12px;color:var(--muted)}.field{display:block;width:100%;max-width:440px;padding:12px;border:1px solid var(--line);border-radius:8px;margin:8px 0}.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer;margin:5px}.btn.secondary{background:#e9eaff;color:#2424a8}.btn:disabled{opacity:.55;cursor:wait}.ad-row{border-top:1px solid var(--line);padding:15px 0}.ad-row h3{margin:4px 0}.status{padding:12px 14px;border-radius:10px;background:#fff8e6;color:#765400}.status.good{background:#eaf8ef;color:#17643a}.status.error{background:#fff0f0;color:#9b2424}.muted{color:var(--muted);font-size:13px}
+.dashboard{max-width:1180px}.panel{padding:clamp(18px,3vw,28px);box-shadow:0 12px 30px rgba(16,42,67,.07)}
+#dashPanel>.panel:first-child{background:linear-gradient(130deg,#102a43,#16465d);color:#fff;border:0!important}
+#dashPanel>.panel:first-child #welcome{color:#d6e7ef;margin:14px 0}
+#stats .stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+#stats .stat b{color:#fff;font-size:30px}#stats .stat span{color:#d5e7ed;font-weight:600}
+.panel h2{font-size:clamp(19px,2.5vw,24px);margin:0 0 12px}.btn{background:var(--teal);border-radius:10px;padding:11px 16px}.btn:hover{background:#0b625c}.btn.secondary{background:#e7f3f2;color:var(--navy)}
+.field{max-width:100%;background:#fff}.ad-row{padding:20px 0;border-bottom:1px solid var(--line)}.ad-row:last-child{border-bottom:0}.ad-row h3{font-size:18px;color:var(--navy)}.ad-row p{margin:8px 0;color:#526b7d}.tag{display:inline-block;background:#edf5f7;color:#456274;padding:5px 9px;border-radius:999px;font-weight:700}
+.status{border:1px solid #f0d99b;background:#fff8e6;color:#765400}.queue-toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:14px 0}.queue-toolbar .field{max-width:420px;margin:0}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#dashboardStatus{padding:12px 14px;border-radius:10px;color:var(--navy);font-weight:600}
+@media(max-width:600px){.ad-showcase-head{align-items:flex-start;flex-direction:column}.ad-tile{width:220px;flex-basis:220px}.dashboard{margin-top:20px}.btn{margin:4px 2px}}
 </style>
 </head>
 <body>
@@ -32,7 +42,7 @@
 <section id="dashPanel" hidden>
 <div class="panel"><button class="btn secondary" id="refreshBtn" type="button">Refresh dashboard</button><button class="btn secondary" id="logoutBtn" type="button">Log out</button><p id="welcome"></p><div class="grid" id="stats"></div></div>
 <div class="panel"><h2>Guest advertiser submissions</h2><p class="status">Not open yet. The guest submission form is still a preview. We will connect this queue after the secure submission endpoint and manager-only database access are ready.</p></div>
-<div class="panel"><h2>Pending advertisements</h2><div id="pendingAds">Loading…</div></div>
+<div class="panel"><div class="section-heading"><h2>Pending advertisements</h2><span class="tag">Review queue</span></div><div class="queue-toolbar"><input class="field" id="pendingSearch" type="search" placeholder="Search by title, location or description" aria-label="Search pending advertisements"><span class="muted">Oldest submissions appear first</span></div><div id="pendingAds">Loading…</div></div>
 <div class="panel"><h2>Recently approved</h2><div id="approvedAds"></div></div>
 <div class="panel"><h2>Recently rejected</h2><div id="rejectedAds"></div></div>
 </section>
@@ -55,6 +65,12 @@ async function verify(){
  say('welcome','Signed in as '+(profile.display_name||user.email||user.phone||'Administrator')+' — admin');
  await loadDashboard();
 }
+function renderPendingAds(){
+ const term=String($('pendingSearch')?.value||'').trim().toLowerCase();
+ const pending=window.pendingAdsCache||[];
+ const filtered=pending.filter(ad=>[ad.title,ad.description,ad.city,ad.country].join(' ').toLowerCase().includes(term));
+ $('pendingAds').innerHTML=filtered.length?filtered.map(ad=>'<article class="ad-row"><h3>'+esc(ad.title)+'</h3><p>'+esc(ad.description)+'</p><span class="tag">'+esc([ad.city,ad.country].filter(Boolean).join(', ')||'Location not provided')+' · '+esc(ad.promotion||'standard')+' · '+esc(new Date(ad.created_at).toLocaleString())+'</span><p class="muted">Review controls will be enabled after the secure manager-only review service is connected.</p></article>').join(''):'<p class="muted">'+(pending.length?'No matching advertisements.':'No advertisements are waiting for review.')+'</p>';
+}
 async function loadDashboard(){
  say('dashboardStatus','Loading dashboard…');
  const {data:allAds,error}=await db.from('ads').select('id,status,created_at');
@@ -65,7 +81,7 @@ async function loadDashboard(){
  $('stats').innerHTML=cards.map(([label,value])=>'<div class="stat"><b>'+Number(value).toLocaleString()+'</b><span>'+label+'</span></div>').join('');
  const {data:pending,error:pendingError}=await db.from('ads').select('id,title,description,country,city,promotion,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(100);
  if(pendingError)throw pendingError;
- $('pendingAds').innerHTML=pending.length?pending.map(ad=>'<article class="ad-row" data-ad="'+esc(ad.id)+'"><h3>'+esc(ad.title)+'</h3><p>'+esc(ad.description)+'</p><span class="tag">'+esc([ad.city,ad.country].filter(Boolean).join(', ')||'Location not provided')+' · '+esc(ad.promotion||'standard')+' · '+esc(new Date(ad.created_at).toLocaleString())+'</span><div><button class="btn" data-decision="approved" type="button">Approve</button><button class="btn secondary" data-decision="rejected" type="button">Reject</button></div></article>').join(''):'<p>No advertisements are waiting for review.</p>';
+ window.pendingAdsCache=pending;renderPendingAds();
  for(const [status,target] of [['approved','approvedAds'],['rejected','rejectedAds']]){
   const {data,error}=await db.from('ads').select('title,city,country,created_at').eq('status',status).order('created_at',{ascending:false}).limit(10);
   if(error)throw error;
@@ -84,6 +100,8 @@ $('loginForm').addEventListener('submit',async e=>{
 });
 $('refreshBtn').addEventListener('click',()=>loadDashboard().catch(e=>say('dashboardStatus',e.message)));
 $('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();$('dashPanel').hidden=true;$('loginPanel').hidden=false;say('loginStatus','You have signed out.');});
+$('pendingSearch').addEventListener('input',renderPendingAds);
+/* Direct browser-side status updates are intentionally disabled until a server-side manager review endpoint is deployed. */
 $('pendingAds').addEventListener('click',async e=>{
  const btn=e.target.closest('[data-decision]');if(!btn)return;
  const row=btn.closest('[data-ad]');if(!row)return;

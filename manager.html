@@ -17,7 +17,7 @@
 .ad-tile img{display:block;width:100%;height:auto;aspect-ratio:12/7;object-fit:cover}
 @keyframes adMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.ad-track{animation:none;flex-wrap:wrap;width:auto}.ad-tile{width:calc(50% - 8px);flex-basis:calc(50% - 8px)}}.panel{border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0;background:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.stat{background:#f7f7ff;border-radius:12px;padding:16px}.stat b{display:block;font-size:24px;color:var(--blue)}.stat span,.tag{font-size:12px;color:var(--muted)}.field{display:block;width:100%;max-width:440px;padding:12px;border:1px solid var(--line);border-radius:8px;margin:8px 0}.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer;margin:5px}.btn.secondary{background:#e9eaff;color:#2424a8}.btn:disabled{opacity:.55;cursor:wait}.ad-row{border-top:1px solid var(--line);padding:15px 0}.ad-row h3{margin:4px 0}.status{padding:12px 14px;border-radius:10px;background:#fff8e6;color:#765400}.status.good{background:#eaf8ef;color:#17643a}.status.error{background:#fff0f0;color:#9b2424}.muted{color:var(--muted);font-size:13px}
-.dashboard{max-width:1180px}.panel{padding:clamp(18px,3vw,28px);box-shadow:0 12px 30px rgba(16,42,67,.07)}
+.preview-banner{border-left:5px solid var(--gold);background:#f7fbfc}.dashboard{max-width:1180px}.panel{padding:clamp(18px,3vw,28px);box-shadow:0 12px 30px rgba(16,42,67,.07)}
 #dashPanel>.panel:first-child{background:linear-gradient(130deg,#102a43,#16465d);color:#fff;border:0!important}
 #dashPanel>.panel:first-child #welcome{color:#d6e7ef;margin:14px 0}
 #stats .stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
@@ -37,88 +37,15 @@
 </section>
 <section class="page-hero"><span class="eyebrow">RESTRICTED AREA</span><h1>Manager Dashboard</h1><p>Review existing advertisements and monitor their moderation status.</p></section>
 <main class="dashboard">
-<section id="loginPanel" class="panel"><h2>Administrator sign in</h2><p>Sign in with the existing administrator account. Public advertiser accounts are not required.</p>
-<form id="loginForm"><label>Email address or phone number<input class="field" name="identity" type="text" autocomplete="username" required placeholder="Admin email or +234…"></label><label>Password<input class="field" name="password" type="password" autocomplete="current-password" required minlength="8"></label><button class="btn" type="submit">Sign in</button></form><p id="loginStatus" role="status" aria-live="polite"></p></section>
-<section id="dashPanel" hidden>
-<div class="panel"><button class="btn secondary" id="refreshBtn" type="button">Refresh dashboard</button><button class="btn secondary" id="logoutBtn" type="button">Log out</button><p id="welcome"></p><div class="grid" id="stats"></div></div>
-<div class="panel"><h2>Guest advertiser submissions</h2><p class="status">Not open yet. The guest submission form is still a preview. We will connect this queue after the secure submission endpoint and manager-only database access are ready.</p></div>
-<div class="panel"><div class="section-heading"><h2>Pending advertisements</h2><span class="tag">Review queue</span></div><div class="queue-toolbar"><input class="field" id="pendingSearch" type="search" placeholder="Search by title, location or description" aria-label="Search pending advertisements"><span class="muted">Oldest submissions appear first</span></div><div id="pendingAds">Loading…</div></div>
-<div class="panel"><h2>Recently approved</h2><div id="approvedAds"></div></div>
-<div class="panel"><h2>Recently rejected</h2><div id="rejectedAds"></div></div>
+<section class="panel preview-banner"><h2>Manager workspace — preview</h2><p>This dashboard layout is now visible while we finish the platform. No email, password or phone-number sign-in is required in this preview.</p><p class="status">Preview mode: live advertiser records and approval/rejection actions remain disabled until the secure manager access system is completed.</p></section>
+<section id="dashPanel">
+<div class="panel"><div class="section-heading"><div><h2>Overview</h2><p class="muted">Live statistics will appear here after secure access is completed.</p></div><span class="tag">Setup in progress</span></div><div class="grid" id="stats"><div class="stat"><b>—</b><span>Total advertisements</span></div><div class="stat"><b>—</b><span>Pending review</span></div><div class="stat"><b>—</b><span>Approved</span></div><div class="stat"><b>—</b><span>Rejected</span></div></div></div>
+<div class="panel"><h2>Guest advertiser submissions</h2><p class="status">Coming next: receive advertisements from businesses and individuals without requiring them to create an account.</p></div>
+<div class="panel"><div class="section-heading"><h2>Pending advertisements</h2><span class="tag">Review queue</span></div><div class="queue-toolbar"><input class="field" type="search" placeholder="Search will be enabled when the live queue is connected" aria-label="Pending advertisement search" disabled><span class="muted">Submissions will appear here</span></div><div class="ad-row"><h3>No live submissions connected yet</h3><p>We will connect this section to the protected database after the manager access system is ready.</p><div class="review-actions"><button class="btn" type="button" disabled>Approve</button><button class="btn secondary" type="button" disabled>Reject</button></div></div></div>
+<div class="panel"><h2>Recently approved</h2><p class="muted">Approved campaigns will appear here.</p></div>
+<div class="panel"><h2>Recently rejected</h2><p class="muted">Rejected campaigns will appear here.</p></div>
 </section>
-<p id="dashboardStatus" role="status" aria-live="polite"></p>
 </main>
 <footer class="site-footer"><strong>YUSUF83 Ads</strong><small>© <span class="year"></span> YUSUF83 Ads</small></footer>
-<script src="supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-document.querySelector('.year').textContent=new Date().getFullYear();
-const cfg=window.YUSUF83_SUPABASE,db=window.supabase.createClient(cfg.url,cfg.anonKey),$=id=>document.getElementById(id);
-const say=(id,msg)=>$(id).textContent=msg;
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function verify(){
- const {data:{user},error:userError}=await db.auth.getUser();if(userError)throw userError;
- if(!user){$('loginPanel').hidden=false;$('dashPanel').hidden=true;return;}
- const {data:profile,error}=await db.from('profiles').select('display_name,role').eq('id',user.id).single();
- if(error)throw error;
- if(profile.role!=='admin'){await db.auth.signOut();throw Error('Access denied. This dashboard is restricted to an administrator account.');}
- $('loginPanel').hidden=true;$('dashPanel').hidden=false;
- say('welcome','Signed in as '+(profile.display_name||user.email||user.phone||'Administrator')+' — admin');
- await loadDashboard();
-}
-function renderPendingAds(){
- const term=String($('pendingSearch')?.value||'').trim().toLowerCase();
- const pending=window.pendingAdsCache||[];
- const filtered=pending.filter(ad=>[ad.title,ad.description,ad.city,ad.country].join(' ').toLowerCase().includes(term));
- $('pendingAds').innerHTML=filtered.length?filtered.map(ad=>'<article class="ad-row" data-ad="'+esc(ad.id)+'"><h3>'+esc(ad.title)+'</h3><p>'+esc(ad.description)+'</p><span class="tag">'+esc([ad.city,ad.country].filter(Boolean).join(', ')||'Location not provided')+' · '+esc(ad.promotion||'standard')+' · '+esc(new Date(ad.created_at).toLocaleString())+'</span><div class="review-actions"><button class="btn" data-decision="approved" type="button">Approve</button><button class="btn secondary" data-decision="rejected" type="button">Reject</button></div></article>').join(''):'<p class="muted">'+(pending.length?'No matching advertisements.':'No advertisements are waiting for review.')+'</p>';
-}
-async function loadDashboard(){
- say('dashboardStatus','Loading dashboard…');
- const {data:allAds,error}=await db.from('ads').select('id,status,created_at');
- if(error)throw error;
- const counts={total:allAds.length,pending:0,approved:0,rejected:0};
- allAds.forEach(ad=>{if(Object.hasOwn(counts,ad.status))counts[ad.status]++;});
- const cards=[['All listings',counts.total],['Pending review',counts.pending],['Approved',counts.approved],['Rejected',counts.rejected]];
- $('stats').innerHTML=cards.map(([label,value])=>'<div class="stat"><b>'+Number(value).toLocaleString()+'</b><span>'+label+'</span></div>').join('');
- const {data:pending,error:pendingError}=await db.from('ads').select('id,title,description,country,city,promotion,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(100);
- if(pendingError)throw pendingError;
- window.pendingAdsCache=pending;renderPendingAds();
- for(const [status,target] of [['approved','approvedAds'],['rejected','rejectedAds']]){
-  const {data,error}=await db.from('ads').select('title,city,country,created_at').eq('status',status).order('created_at',{ascending:false}).limit(10);
-  if(error)throw error;
-  $(target).innerHTML=data.length?data.map(ad=>'<p>'+esc(ad.title)+' <span class="tag">— '+esc([ad.city,ad.country].filter(Boolean).join(', ')||'No location')+'</span></p>').join(''):'<p class="muted">No '+status+' listings yet.</p>';
- }
- say('dashboardStatus','Dashboard updated successfully.');
-}
-$('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();say('loginStatus','Signing in…');
- const f=new FormData(e.currentTarget),identity=String(f.get('identity')).trim(),password=String(f.get('password'));
- try{
-  const credentials=identity.includes('@')?{email:identity,password}:{phone:identity,password};
-  const {error}=await db.auth.signInWithPassword(credentials);if(error)throw error;
-  await verify();
- }catch(err){say('loginStatus',err.message);}
-});
-$('refreshBtn').addEventListener('click',()=>loadDashboard().catch(e=>say('dashboardStatus',e.message)));
-$('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();$('dashPanel').hidden=true;$('loginPanel').hidden=false;say('loginStatus','You have signed out.');});
-$('pendingSearch').addEventListener('input',renderPendingAds);
-$('pendingAds').addEventListener('click',async e=>{
- const btn=e.target.closest('[data-decision]');if(!btn)return;
- const row=btn.closest('[data-ad]');if(!row)return;
- const decision=btn.dataset.decision;
- if(!window.confirm('Confirm '+decision+' for "'+row.querySelector('h3').textContent+'"?'))return;
- row.querySelectorAll('button').forEach(b=>b.disabled=true);
- say('dashboardStatus','Sending review securely…');
- try{
-  const {data,error}=await db.functions.invoke('manager-review-ad',{body:{ad_id:row.dataset.ad,decision}});
-  if(error)throw error;
-  if(!data?.ok)throw Error(data?.error||'The review could not be saved.');
-  say('dashboardStatus','Advertisement '+decision+' successfully.');
-  await loadDashboard();
- }catch(err){
-  say('dashboardStatus',err.message||'Review failed. Please refresh and try again.');
-  row.querySelectorAll('button').forEach(b=>b.disabled=false);
- }
-});
-db.auth.getSession().then(({data,error})=>{if(error){say('loginStatus',error.message);return;}if(data.session)verify().catch(e=>say('dashboardStatus',e.message));});
-</script><script src="legal.js"></script>
+<script>document.querySelector(".year").textContent=new Date().getFullYear();</script><script src="legal.js"></script>
 </body></html>

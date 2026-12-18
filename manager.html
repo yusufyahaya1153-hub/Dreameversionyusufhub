@@ -105,16 +105,11 @@ $('pendingAds').addEventListener('click',async e=>{
  const btn=e.target.closest('[data-decision]');if(!btn)return;
  const row=btn.closest('[data-ad]');if(!row)return;
  const decision=btn.dataset.decision;
- let reason='';
- if(decision==='rejected'){
-  reason=window.prompt('Please enter the reason for rejecting this advertisement (at least 5 characters):')||'';
-  if(reason.trim().length<5){say('dashboardStatus','A rejection reason of at least 5 characters is required.');return;}
- }
  if(!window.confirm('Confirm '+decision+' for "'+row.querySelector('h3').textContent+'"?'))return;
  row.querySelectorAll('button').forEach(b=>b.disabled=true);
  say('dashboardStatus','Sending review securely…');
  try{
-  const {data,error}=await db.functions.invoke('manager-review-ad',{body:{ad_id:row.dataset.ad,decision,rejection_reason:reason}});
+  const {data,error}=await db.functions.invoke('manager-review-ad',{body:{ad_id:row.dataset.ad,decision}});
   if(error)throw error;
   if(!data?.ok)throw Error(data?.error||'The review could not be saved.');
   say('dashboardStatus','Advertisement '+decision+' successfully.');

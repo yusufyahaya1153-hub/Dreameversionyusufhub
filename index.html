@@ -8,16 +8,21 @@
 <link rel="stylesheet" href="network.css">
 <style>
 .brand-mark{width:38px;height:38px;vertical-align:middle;border-radius:10px;margin-right:8px}
-.ad-showcase{padding:22px clamp(20px,7vw,108px) 8px;overflow:hidden;background:#fff}
-.ad-showcase-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.ad-showcase{padding:22px clamp(16px,5vw,76px) 18px;overflow:hidden;background:#f5f8fc}
+.ad-showcase-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .ad-showcase-head h2{font-size:18px;margin:0;color:#14234b}
 .ad-showcase-head span{font-size:12px;color:#667085}
-.ad-track{display:flex;gap:14px;width:max-content;animation:adMarquee 55s linear infinite}
+.ad-track{display:flex;gap:14px;width:max-content;animation:adMarquee 48s linear infinite}
 .ad-showcase:hover .ad-track,.ad-showcase:focus-within .ad-track{animation-play-state:paused}
-.ad-tile{width:260px;flex:0 0 260px;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px #14234b18}
-.ad-tile img{display:block;width:100%;height:auto;aspect-ratio:12/7;object-fit:cover}
+.ad-tile{position:relative;width:300px;height:176px;flex:0 0 300px;border-radius:16px;overflow:hidden;background:#dce6f2;box-shadow:0 8px 24px #14234b18}
+.ad-tile img{display:block;width:100%;height:100%;object-fit:cover}
+.ad-tile:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#071b35d9)}
+.ad-caption{position:absolute;z-index:1;left:16px;right:14px;bottom:14px;color:#fff}
+.ad-caption small{display:inline-block;font-size:9px;letter-spacing:1.5px;font-weight:800;opacity:.9;margin-bottom:5px}
+.ad-caption strong{display:block;font-size:20px;line-height:1.1}
+.ad-caption span{font-size:11px;opacity:.9}
 @keyframes adMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(max-width:680px){.ad-showcase{padding:18px 20px 4px}.ad-tile{width:220px;flex-basis:220px}}
+@media(max-width:680px){.ad-showcase{padding:17px 14px 14px}.ad-tile{width:255px;height:160px;flex-basis:255px}.ad-caption strong{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.ad-track{animation:none;flex-wrap:wrap;width:auto}.ad-tile{width:calc(50% - 8px);flex-basis:calc(50% - 8px)}}
 </style>
 </head>
@@ -29,29 +34,29 @@
   </nav>
   <a class="cta" href="advertise.html">Advertise with us <span aria-hidden="true">↗</span></a>
 </header>
-<section class="ad-showcase" aria-label="Featured advertising examples">
-  <div class="ad-showcase-head"><h2>Featured Advertisements</h2><span>10 creative examples · moving showcase</span></div>
+<section class="ad-showcase" aria-label="Featured advertisements">
+  <div class="ad-showcase-head"><h2>Featured Advertisements</h2><span>Discover brands and services</span></div>
   <div class="ad-track">
-    <div class="ad-tile"><img src="assets/ads/smartphones.svg" alt="Smartphones advertising example" loading="lazy"></div>
-    <div class="ad-tile"><img src="assets/ads/sneakers.svg" alt="Sneakers advertising example" loading="lazy"></div>
-    <div class="ad-tile"><img src="assets/ads/fashion.svg" alt="Fashion advertising example" loading="lazy"></div>
-    <div class="ad-tile"><img src="assets/ads/food.svg" alt="Food advertising example" loading="lazy"></div>
-    <div class="ad-tile"><img src="assets/ads/real-estate.svg" alt="Real estate advertising example" loading="lazy"></div>
-    <div class="ad-tile"><img src="assets/ads/education.svg" alt="Education advertising example" loading="lazy"></div>
-    <div class="ad-tile"><img src="assets/ads/travel.svg" alt="Travel advertising example" loading="lazy"></div>
-    <div class="ad-tile"><img src="assets/ads/mobile-banking.svg" alt="Mobile banking advertising example" loading="lazy"></div>
-    <div class="ad-tile"><img src="assets/ads/automotive.svg" alt="Automotive advertising example" loading="lazy"></div>
-    <div class="ad-tile"><img src="assets/ads/health.svg" alt="Health advertising example" loading="lazy"></div>
-    <div class="ad-tile"><img src="assets/ads/smartphones.svg" alt="Smartphones advertising example" loading="lazy"></div>
-    <div class="ad-tile"><img src="assets/ads/sneakers.svg" alt="Sneakers advertising example" loading="lazy"></div>
-    <div class="ad-tile"><img src="assets/ads/fashion.svg" alt="Fashion advertising example" loading="lazy"></div>
-    <div class="ad-tile"><img src="assets/ads/food.svg" alt="Food advertising example" loading="lazy"></div>
-    <div class="ad-tile"><img src="assets/ads/real-estate.svg" alt="Real estate advertising example" loading="lazy"></div>
-    <div class="ad-tile"><img src="assets/ads/education.svg" alt="Education advertising example" loading="lazy"></div>
-    <div class="ad-tile"><img src="assets/ads/travel.svg" alt="Travel advertising example" loading="lazy"></div>
-    <div class="ad-tile"><img src="assets/ads/mobile-banking.svg" alt="Mobile banking advertising example" loading="lazy"></div>
-    <div class="ad-tile"><img src="assets/ads/automotive.svg" alt="Automotive advertising example" loading="lazy"></div>
-    <div class="ad-tile"><img src="assets/ads/health.svg" alt="Health advertising example" loading="lazy"></div>
+    <div class="ad-tile"><img src="https://images.unsplash.com/photo-151170制?auto=format&fit=crop&w=900&q=85" alt="SMART TECHNOLOGY advertisement" loading="eager"><div class="ad-caption"><small>YUSUF83 ADS • FEATURED</small><strong>SMART TECHNOLOGY</strong><span>Discover what’s next</span></div></div>
+    <div class="ad-tile"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85" alt="SPORT & STYLE advertisement" loading="eager"><div class="ad-caption"><small>YUSUF83 ADS • FEATURED</small><strong>SPORT & STYLE</strong><span>Move with confidence</span></div></div>
+    <div class="ad-tile"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85" alt="FASHION advertisement" loading="eager"><div class="ad-caption"><small>YUSUF83 ADS • FEATURED</small><strong>FASHION</strong><span>Find your signature look</span></div></div>
+    <div class="ad-tile"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85" alt="FOOD & RESTAURANTS advertisement" loading="eager"><div class="ad-caption"><small>YUSUF83 ADS • FEATURED</small><strong>FOOD & RESTAURANTS</strong><span>Something delicious awaits</span></div></div>
+    <div class="ad-tile"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=85" alt="REAL ESTATE advertisement" loading="eager"><div class="ad-caption"><small>YUSUF83 ADS • FEATURED</small><strong>REAL ESTATE</strong><span>Find a place to call home</span></div></div>
+    <div class="ad-tile"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="EDUCATION advertisement" loading="eager"><div class="ad-caption"><small>YUSUF83 ADS • FEATURED</small><strong>EDUCATION</strong><span>Learn skills for tomorrow</span></div></div>
+    <div class="ad-tile"><img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=900&q=85" alt="TRAVEL advertisement" loading="eager"><div class="ad-caption"><small>YUSUF83 ADS • FEATURED</small><strong>TRAVEL</strong><span>Explore new destinations</span></div></div>
+    <div class="ad-tile"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=85" alt="DIGITAL SERVICES advertisement" loading="eager"><div class="ad-caption"><small>YUSUF83 ADS • FEATURED</small><strong>DIGITAL SERVICES</strong><span>Simple solutions for daily life</span></div></div>
+    <div class="ad-tile"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85" alt="AUTOMOTIVE advertisement" loading="eager"><div class="ad-caption"><small>YUSUF83 ADS • FEATURED</small><strong>AUTOMOTIVE</strong><span>Drive your next journey</span></div></div>
+    <div class="ad-tile"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85" alt="HEALTH & WELLNESS advertisement" loading="eager"><div class="ad-caption"><small>YUSUF83 ADS • FEATURED</small><strong>HEALTH & WELLNESS</strong><span>Make wellbeing a priority</span></div></div>
+    <div class="ad-tile"><img src="https://images.unsplash.com/photo-151170制?auto=format&fit=crop&w=900&q=85" alt="SMART TECHNOLOGY advertisement" loading="eager"><div class="ad-caption"><small>YUSUF83 ADS • FEATURED</small><strong>SMART TECHNOLOGY</strong><span>Discover what’s next</span></div></div>
+    <div class="ad-tile"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85" alt="SPORT & STYLE advertisement" loading="eager"><div class="ad-caption"><small>YUSUF83 ADS • FEATURED</small><strong>SPORT & STYLE</strong><span>Move with confidence</span></div></div>
+    <div class="ad-tile"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85" alt="FASHION advertisement" loading="eager"><div class="ad-caption"><small>YUSUF83 ADS • FEATURED</small><strong>FASHION</strong><span>Find your signature look</span></div></div>
+    <div class="ad-tile"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85" alt="FOOD & RESTAURANTS advertisement" loading="eager"><div class="ad-caption"><small>YUSUF83 ADS • FEATURED</small><strong>FOOD & RESTAURANTS</strong><span>Something delicious awaits</span></div></div>
+    <div class="ad-tile"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=85" alt="REAL ESTATE advertisement" loading="eager"><div class="ad-caption"><small>YUSUF83 ADS • FEATURED</small><strong>REAL ESTATE</strong><span>Find a place to call home</span></div></div>
+    <div class="ad-tile"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="EDUCATION advertisement" loading="eager"><div class="ad-caption"><small>YUSUF83 ADS • FEATURED</small><strong>EDUCATION</strong><span>Learn skills for tomorrow</span></div></div>
+    <div class="ad-tile"><img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=900&q=85" alt="TRAVEL advertisement" loading="eager"><div class="ad-caption"><small>YUSUF83 ADS • FEATURED</small><strong>TRAVEL</strong><span>Explore new destinations</span></div></div>
+    <div class="ad-tile"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=85" alt="DIGITAL SERVICES advertisement" loading="eager"><div class="ad-caption"><small>YUSUF83 ADS • FEATURED</small><strong>DIGITAL SERVICES</strong><span>Simple solutions for daily life</span></div></div>
+    <div class="ad-tile"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85" alt="AUTOMOTIVE advertisement" loading="eager"><div class="ad-caption"><small>YUSUF83 ADS • FEATURED</small><strong>AUTOMOTIVE</strong><span>Drive your next journey</span></div></div>
+    <div class="ad-tile"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85" alt="HEALTH & WELLNESS advertisement" loading="eager"><div class="ad-caption"><small>YUSUF83 ADS • FEATURED</small><strong>HEALTH & WELLNESS</strong><span>Make wellbeing a priority</span></div></div>
   </div>
 </section>
 <main>

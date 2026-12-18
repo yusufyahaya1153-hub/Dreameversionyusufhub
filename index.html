@@ -6,15 +6,54 @@
 <meta name="theme-color" content="#0b1730">
 <title>YUSUF83 Ads | Your World of Advertising</title>
 <link rel="stylesheet" href="network.css">
+<style>
+.brand-mark{width:38px;height:38px;vertical-align:middle;border-radius:10px;margin-right:8px}
+.ad-showcase{padding:22px clamp(20px,7vw,108px) 8px;overflow:hidden;background:#fff}
+.ad-showcase-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.ad-showcase-head h2{font-size:18px;margin:0;color:#14234b}
+.ad-showcase-head span{font-size:12px;color:#667085}
+.ad-track{display:flex;gap:14px;width:max-content;animation:adMarquee 55s linear infinite}
+.ad-showcase:hover .ad-track,.ad-showcase:focus-within .ad-track{animation-play-state:paused}
+.ad-tile{width:260px;flex:0 0 260px;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px #14234b18}
+.ad-tile img{display:block;width:100%;height:auto;aspect-ratio:12/7;object-fit:cover}
+@keyframes adMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:680px){.ad-showcase{padding:18px 20px 4px}.ad-tile{width:220px;flex-basis:220px}}
+@media(prefers-reduced-motion:reduce){.ad-track{animation:none;flex-wrap:wrap;width:auto}.ad-tile{width:calc(50% - 8px);flex-basis:calc(50% - 8px)}}
+</style>
 </head>
 <body>
 <header>
-  <a class="logo" href="index.html" aria-label="YUSUF83 Ads home"><b>Y</b> YUSUF83 <i>Ads</i></a>
+  <a class="logo" href="index.html" aria-label="YUSUF83 Ads home"><img class="brand-mark" src="assets/yusuf83-icon.svg" alt=""> YUSUF83 <i>Ads</i></a>
   <nav aria-label="Main navigation">
     <a href="#platform">Platform</a><a href="#advertisers">For advertisers</a><a href="#publishers">For publishers</a><a href="about.html">About</a>
   </nav>
   <a class="cta" href="advertise.html">Advertise with us <span aria-hidden="true">↗</span></a>
 </header>
+<section class="ad-showcase" aria-label="Featured advertising examples">
+  <div class="ad-showcase-head"><h2>Featured Advertisements</h2><span>10 creative examples · moving showcase</span></div>
+  <div class="ad-track">
+    <div class="ad-tile"><img src="assets/ads/smartphones.svg" alt="Smartphones advertising example" loading="lazy"></div>
+    <div class="ad-tile"><img src="assets/ads/sneakers.svg" alt="Sneakers advertising example" loading="lazy"></div>
+    <div class="ad-tile"><img src="assets/ads/fashion.svg" alt="Fashion advertising example" loading="lazy"></div>
+    <div class="ad-tile"><img src="assets/ads/food.svg" alt="Food advertising example" loading="lazy"></div>
+    <div class="ad-tile"><img src="assets/ads/real-estate.svg" alt="Real estate advertising example" loading="lazy"></div>
+    <div class="ad-tile"><img src="assets/ads/education.svg" alt="Education advertising example" loading="lazy"></div>
+    <div class="ad-tile"><img src="assets/ads/travel.svg" alt="Travel advertising example" loading="lazy"></div>
+    <div class="ad-tile"><img src="assets/ads/mobile-banking.svg" alt="Mobile banking advertising example" loading="lazy"></div>
+    <div class="ad-tile"><img src="assets/ads/automotive.svg" alt="Automotive advertising example" loading="lazy"></div>
+    <div class="ad-tile"><img src="assets/ads/health.svg" alt="Health advertising example" loading="lazy"></div>
+    <div class="ad-tile"><img src="assets/ads/smartphones.svg" alt="Smartphones advertising example" loading="lazy"></div>
+    <div class="ad-tile"><img src="assets/ads/sneakers.svg" alt="Sneakers advertising example" loading="lazy"></div>
+    <div class="ad-tile"><img src="assets/ads/fashion.svg" alt="Fashion advertising example" loading="lazy"></div>
+    <div class="ad-tile"><img src="assets/ads/food.svg" alt="Food advertising example" loading="lazy"></div>
+    <div class="ad-tile"><img src="assets/ads/real-estate.svg" alt="Real estate advertising example" loading="lazy"></div>
+    <div class="ad-tile"><img src="assets/ads/education.svg" alt="Education advertising example" loading="lazy"></div>
+    <div class="ad-tile"><img src="assets/ads/travel.svg" alt="Travel advertising example" loading="lazy"></div>
+    <div class="ad-tile"><img src="assets/ads/mobile-banking.svg" alt="Mobile banking advertising example" loading="lazy"></div>
+    <div class="ad-tile"><img src="assets/ads/automotive.svg" alt="Automotive advertising example" loading="lazy"></div>
+    <div class="ad-tile"><img src="assets/ads/health.svg" alt="Health advertising example" loading="lazy"></div>
+  </div>
+</section>
 <main>
   <section class="hero">
     <div>

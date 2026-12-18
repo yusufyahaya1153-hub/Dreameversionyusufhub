@@ -22,12 +22,16 @@ with check (id = (select auth.uid()) and role = (select p.role from public.profi
 
 create or replace function public.is_manager_or_admin()
 returns boolean language sql stable security definer set search_path = ''
-as $$
+as $
   select exists (
     select 1 from public.profiles
     where id = (select auth.uid()) and role in ('manager','admin')
   );
-$$;
+$;
+revoke all on function public.is_manager_or_admin() from public;
+-- The anon role needs to evaluate the public-ad visibility policy; for anon users
+-- auth.uid() is NULL, so this helper can only return false.
+grant execute on function public.is_manager_or_admin() to anon, authenticated, service_role;
 
 -- Payment state is deliberately separate from moderation state.
 alter table public.ads
@@ -132,7 +136,9 @@ begin
   returning * into v_ad;
   return v_ad;
 end;
-$$;
+$;
+revoke all on function public.manager_review_ad(uuid,text,text) from public, anon;
+grant execute on function public.manager_review_ad(uuid,text,text) to authenticated;
 
 -- This function is reserved for the trusted Paystack webhook Edge Function.
 -- It is not executable by anon/authenticated clients.

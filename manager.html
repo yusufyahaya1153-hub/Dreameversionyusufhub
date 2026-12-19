@@ -141,6 +141,41 @@
 #loginButton{min-height:48px!important;touch-action:manipulation!important}
 .password-entry{display:flex;align-items:center;gap:8px}.password-entry .field{flex:1;min-width:0}
 </style>
+
+<style id="y83-mobile-login-size">
+/* Restore a comfortably sized administrator sign-in card on phones and desktop. */
+#loginPanel{
+  width:min(100%,760px)!important;
+  max-width:760px!important;
+  box-sizing:border-box!important;
+  padding:clamp(24px,4vw,36px)!important;
+  margin:28px auto!important;
+}
+#loginPanel h2{font-size:clamp(23px,3vw,28px)!important;line-height:1.25}
+#loginPanel>p{font-size:15px!important;line-height:1.6}
+#dashboardStatus{font-size:14px!important;line-height:1.55}
+#loginForm{width:100%;max-width:100%}
+#loginForm label{display:block;font-size:16px!important;font-weight:700;margin:18px 0 8px!important}
+#loginForm .field,#managerEmail,#managerPassword{
+  display:block;width:100%!important;max-width:100%!important;
+  min-height:54px!important;padding:14px 15px!important;
+  box-sizing:border-box!important;font-size:17px!important;line-height:1.4!important;
+  border-radius:10px!important;
+}
+.password-entry{display:flex;width:100%;max-width:100%!important;align-items:center;gap:10px}
+.password-entry .field{flex:1 1 auto;min-width:0}
+#togglePassword{min-height:48px!important;padding:11px 16px!important;font-size:15px!important}
+#loginButton{min-height:52px!important;padding:13px 22px!important;font-size:16px!important;margin-top:14px!important}
+@media(max-width:600px){
+  .dashboard{padding-left:16px!important;padding-right:16px!important}
+  #loginPanel{width:100%!important;margin:20px auto!important;padding:22px 20px!important}
+  #loginPanel h2{font-size:23px!important}
+  #loginForm label{font-size:16px!important}
+  #loginForm .field,#managerEmail,#managerPassword{min-height:56px!important;font-size:17px!important}
+  #loginButton{width:100%;min-height:54px!important}
+}
+</style>
+
 </head>
 <body>
 <header class="site-header"><a class="site-brand" href="index.html" aria-label="YUSUF83 Ads home"><img class="brand-mark" src="assets/yusuf83-icon.svg" alt="YUSUF83 Ads"></a><nav class="site-nav"><a href="index.html">Public site</a><a href="advertise.html">Advertise</a><a href="advertiser-portal.html">Advertiser Portal</a></nav><div class="dashboard-preferences" aria-label="Dashboard preferences"><label for="themeSelect">Theme</label><select id="themeSelect" aria-label="Choose theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select><label for="languageSelect">Language</label><select id="languageSelect" aria-label="Choose dashboard language"><option value="en">English</option><option value="ha">Hausa</option><option value="fr">Français</option><option value="ar">العربية</option><option value="es">Español</option><option value="pt">Português</option><option value="sw">Kiswahili</option><option value="hi">हिन्दी</option><option value="zh">中文</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="el">Ελληνικά</option><option value="he">עברית</option><option value="fa">فارسی</option><option value="ur">اردو</option><option value="bn">বাংলা</option><option value="pa">ਪੰਜਾਬੀ</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="fil">Filipino</option><option value="am">አማርኛ</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="zu">isiZulu</option><option value="xh">isiXhosa</option><option value="af">Afrikaans</option><option value="so">Soomaali</option><option value="rw">Kinyarwanda</option><option value="ne">नेपाली</option><option value="si">සිංහල</option><option value="km">ខ្មែរ</option><option value="lo">ລາວ</option><option value="my">မြန်မာ</option><option value="ps">پښتو</option><option value="ku">Kurdî</option><option value="az">Azərbaycan dili</option><option value="ka">ქართული</option><option value="hy">Հայերեն</option><option value="sr">Српски</option><option value="hr">Hrvatski</option><option value="cs">Čeština</option><option value="sk">Slovenčina</option><option value="hu">Magyar</option><option value="ro">Română</option><option value="bg">Български</option><option value="et">Eesti</option><option value="lv">Latviešu</option><option value="lt">Lietuvių</option><option value="is">Íslenska</option><option value="ga">Gaeilge</option><option value="cy">Cymraeg</option><option value="eu">Euskara</option><option value="ca">Català</option><option value="gl">Galego</option><option value="sq">Shqip</option><option value="mk">Македонски</option><option value="bs">Bosanski</option><option value="sl">Slovenščina</option><option value="mg">Malagasy</option><option value="ny">Chichewa</option><option value="sn">ChiShona</option><option value="st">Sesotho</option><option value="tn">Setswana</option><option value="wo">Wolof</option><option value="kk">Қазақша</option><option value="uz">O‘zbek</option><option value="mn">Монгол</option><option value="la">Latina</option></select></div></header>

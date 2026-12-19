@@ -335,6 +335,11 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
           <div><small>PLATFORM FOCUS</small><b>Advertising Technology</b></div>
         </div>
         <div class="executive-card-foot"><span>OUR PRINCIPLE</span><b>Ideas meet audiences.</b><span class="executive-foot-note">Guided by clarity, integrity and innovation</span></div>
+        <a class="manager-whatsapp" href="https://wa.me/2349139131153" target="_blank" rel="noopener noreferrer" aria-label="Chat with the manager on WhatsApp">
+          <span class="manager-whatsapp-icon" aria-hidden="true">◉</span>
+          <span><small>CONTACT THE MANAGER</small><b>WhatsApp · 0913 913 1153</b></span>
+          <span class="manager-whatsapp-arrow" aria-hidden="true">↗</span>
+        </a>
       </article>
     </div>
   </section>
@@ -514,4 +519,17 @@ footer small,.site-footer small{color:#cbd5e1!important;border-color:#334a66}
  .manager-avatar{width:220px!important;height:220px!important;flex-basis:220px!important}
  .manager-avatar img{width:136px!important;height:136px!important;flex-basis:136px!important}
 }
+
+/* Compact animated WhatsApp contact for the founder profile */
+.manager-whatsapp{display:flex;align-items:center;gap:11px;width:max-content;max-width:100%;margin:18px auto 0;padding:9px 14px;border:1px solid #cfe8d8;border-radius:999px;background:#f1faf4;color:#176b45!important;text-decoration:none!important;box-shadow:0 5px 16px rgba(23,107,69,.08);transition:transform .2s ease,box-shadow .2s ease}
+.manager-whatsapp:hover,.manager-whatsapp:focus-visible{transform:translateY(-2px);box-shadow:0 8px 20px rgba(23,107,69,.16);outline:2px solid #25d366;outline-offset:3px}
+.manager-whatsapp-icon{display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border-radius:50%;background:#25d366;color:#fff;font-size:17px;animation:y83-wa-pulse 2.2s ease-in-out infinite}
+.manager-whatsapp span:nth-child(2){display:flex;flex-direction:column;gap:2px;text-align:left}
+.manager-whatsapp small{font-size:8px!important;letter-spacing:1.2px;font-weight:800;color:#47745a!important}
+.manager-whatsapp b{font-size:12px;color:#176b45}
+.manager-whatsapp-arrow{font-size:16px;font-weight:800}
+@keyframes y83-wa-pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.28)}50%{box-shadow:0 0 0 6px rgba(37,211,102,0)}}
+@media(prefers-reduced-motion:reduce){.manager-whatsapp-icon{animation:none}.manager-whatsapp{transition:none}}
+@media(max-width:420px){.manager-whatsapp{gap:8px;padding:8px 11px}.manager-whatsapp b{font-size:11px}}
+
 </style>

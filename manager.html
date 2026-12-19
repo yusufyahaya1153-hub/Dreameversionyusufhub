@@ -53,15 +53,136 @@
 </section>
 <section class="page-hero"><span class="eyebrow">RESTRICTED AREA</span><h1>Manager Dashboard</h1><p>Review existing advertisements and monitor their moderation status.</p></section>
 <main class="dashboard">
-<section class="panel preview-banner"><h2>Manager workspace — preview</h2><p>This dashboard layout is now visible while we finish the platform. No email, password or phone-number sign-in is required in this preview.</p><p class="status">Preview mode: live advertiser records and approval/rejection actions remain disabled until the secure manager access system is completed.</p></section>
-<section id="dashPanel">
-<div class="panel"><div class="section-heading"><div><h2>Overview</h2><p class="muted">Live statistics will appear here after secure access is completed.</p></div><span class="tag">Setup in progress</span></div><div class="grid" id="stats"><div class="stat"><b>—</b><span>Total advertisements</span></div><div class="stat"><b>—</b><span>Pending review</span></div><div class="stat"><b>—</b><span>Approved</span></div><div class="stat"><b>—</b><span>Rejected</span></div></div></div>
-<div class="panel"><h2>Guest advertiser submissions</h2><p class="status">Coming next: receive advertisements from businesses and individuals without requiring them to create an account.</p></div>
-<div class="panel"><div class="section-heading"><h2>Pending advertisements</h2><span class="tag">Review queue</span></div><div class="queue-toolbar"><input class="field" type="search" placeholder="Search will be enabled when the live queue is connected" aria-label="Pending advertisement search" disabled><span class="muted">Submissions will appear here</span></div><div class="ad-row"><h3>No live submissions connected yet</h3><p>We will connect this section to the protected database after the manager access system is ready.</p><div class="review-actions"><button class="btn" type="button" disabled>Approve</button><button class="btn secondary" type="button" disabled>Reject</button></div></div></div>
-<div class="panel"><h2>Recently approved</h2><p class="muted">Approved campaigns will appear here.</p></div>
-<div class="panel"><h2>Recently rejected</h2><p class="muted">Rejected campaigns will appear here.</p></div>
+<section class="panel" id="loginPanel">
+  <h2>Secure Manager Sign-in</h2>
+  <p class="muted">Only an account assigned the administrator role can access campaign records and management actions.</p>
+  <div id="dashboardStatus" class="status" role="status" aria-live="polite">Sign in with your authorized manager email and password.</div>
+  <form id="loginForm" autocomplete="on">
+    <label for="managerEmail">Email address</label><input class="field" id="managerEmail" type="email" autocomplete="username" required>
+    <label for="managerPassword">Password</label><input class="field" id="managerPassword" type="password" autocomplete="current-password" required>
+    <button class="btn" id="loginButton" type="submit">Sign in securely</button>
+  </form>
+</section>
+<section id="dashPanel" hidden>
+  <section class="panel">
+    <div class="section-heading"><div><h2>Manager Overview</h2><p class="muted" id="welcome">Secure session active.</p></div><div><button class="btn secondary" id="refreshButton" type="button">Refresh queue</button><button class="btn secondary" id="logoutButton" type="button">Sign out</button></div></div>
+    <div class="grid" id="stats">
+      <div class="stat"><b id="totalCount">0</b><span>Total requests</span></div>
+      <div class="stat"><b id="pendingCount">0</b><span>Pending review</span></div>
+      <div class="stat"><b id="approvedCount">0</b><span>Approved</span></div>
+      <div class="stat"><b id="publishedCount">0</b><span>Published</span></div>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="section-heading"><h2>Advertiser submissions</h2><span class="tag" id="queueCount">0 records</span></div>
+    <div class="queue-toolbar">
+      <input class="field" id="searchInput" type="search" placeholder="Search business, contact or tracking ID" aria-label="Search submissions">
+      <select class="field" id="statusFilter" aria-label="Filter by status"><option value="all">All statuses</option><option>pending</option><option>approved</option><option>rejected</option><option>changes_requested</option><option>awaiting_payment</option><option>paid</option><option>published</option><option>scheduled</option><option>paused</option><option>completed</option></select>
+    </div>
+    <div id="submissionList"><p class="muted">Sign in to load the protected submissions queue.</p></div>
+  </section>
 </section>
 </main>
+<style>
+#loginPanel{max-width:620px;margin:24px auto}#loginForm label{display:block;font-weight:700;margin-top:12px;color:var(--navy)}#loginForm .field{box-sizing:border-box}
+#dashPanel[hidden]{display:none}#dashPanel .panel:first-child{background:linear-gradient(125deg,#17306b,#315efb 78%);color:#fff;border:0}
+#dashPanel .panel:first-child h2{color:#fff}#dashPanel .panel:first-child .muted{color:#e0e8ff}
+#stats .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}#stats .stat b{color:#fff}#stats .stat span{color:#e0e8ff}
+.campaign-card{border-top:1px solid var(--line);padding:20px 0}.campaign-card h3{margin:4px 0 8px;color:var(--navy)}.campaign-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:12px 0}.campaign-meta div{background:#f6f8ff;padding:10px;border-radius:9px;overflow-wrap:anywhere}.campaign-meta strong{display:block;font-size:11px;color:#66758b;text-transform:uppercase;margin-bottom:3px}.campaign-details{white-space:pre-wrap;overflow-wrap:anywhere}.action-box{background:#f7f9ff;border:1px solid #e2e8fa;padding:14px;border-radius:12px;margin-top:14px}.action-box h4{margin:0 0 8px}.action-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.action-grid .field{box-sizing:border-box;margin:4px 0}.campaign-card a{overflow-wrap:anywhere}.tag.status-tag{background:#eaf0ff;color:#2447a8}.empty-state{padding:25px;text-align:center;color:var(--muted)}
+</style>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm";
+const SUPABASE_URL = "https://yibyxhikvmiqlshrlhfz.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms";
+const FUNCTION_URL = SUPABASE_URL + "/functions/v1/manage-advertiser-submissions";
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $ = (id) => document.getElementById(id);
+const statusBox=$("dashboardStatus"), loginPanel=$("loginPanel"), dashPanel=$("dashPanel");
+let submissions=[];
+function message(text,kind="status"){statusBox.className=kind;statusBox.textContent=text;}
+function safe(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function money(value,currency){return value==null?"Not quoted":safe(currency||"NGN")+" "+Number(value).toLocaleString();}
+async function managerRequest(payload){
+ const {data:{session}}=await supabase.auth.getSession();
+ if(!session?.access_token) throw new Error("Your session has expired. Please sign in again.");
+ const response=await fetch(FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify(payload)});
+ let result={};try{result=await response.json()}catch{}
+ if(!response.ok||!result.ok) throw new Error(result.error||"The manager request could not be completed.");
+ return result;
+}
+function stats(){
+ $("totalCount").textContent=submissions.length;
+ $("pendingCount").textContent=submissions.filter(x=>x.status==="pending").length;
+ $("approvedCount").textContent=submissions.filter(x=>["approved","awaiting_payment","paid","published","scheduled","paused","completed"].includes(x.status)).length;
+ $("publishedCount").textContent=submissions.filter(x=>x.status==="published").length;
+ $("queueCount").textContent=submissions.length+" records";
+}
+function actionPanel(item){
+ const id=safe(item.id), note='<label>Manager note</label><textarea class="field" data-note rows="2" placeholder="Optional note for the record"></textarea>';
+ let html='<div class="action-box"><h4>Manager actions</h4>'+note;
+ if(item.status==="pending"){
+  html+='<div class="review-actions"><button class="btn" data-action="review" data-decision="approved" data-id="'+id+'">Approve</button><button class="btn secondary" data-action="review" data-decision="rejected" data-id="'+id+'">Reject</button><button class="btn secondary" data-action="review" data-decision="changes_requested" data-id="'+id+'">Request changes</button></div>';
+ }
+ if(item.status==="approved"){
+  html+='<div class="action-grid"><input class="field" data-price type="number" min="0" step="0.01" placeholder="Quoted price"><select class="field" data-currency><option>NGN</option><option>USD</option><option>GBP</option><option>EUR</option></select><textarea class="field" data-instructions rows="3" placeholder="Official payment instructions (at least 10 characters)"></textarea></div><button class="btn" data-action="quote" data-id="'+id+'">Send price & payment instructions</button>';
+ }
+ if(item.status==="awaiting_payment"){
+  html+='<input class="field" data-reference placeholder="Verified payment reference"><button class="btn" data-action="verify_payment" data-id="'+id+'">Confirm payment received</button>';
+ }
+ if(item.status==="paid"){
+  html+='<button class="btn" data-action="publish" data-id="'+id+'">Publish campaign</button><div class="action-grid"><label>Start <input class="field" data-start type="datetime-local"></label><label>End <input class="field" data-end type="datetime-local"></label></div><button class="btn secondary" data-action="schedule" data-id="'+id+'">Schedule campaign</button>';
+ }
+ if(item.status==="published") html+='<button class="btn secondary" data-action="pause" data-id="'+id+'">Pause campaign</button>';
+ if(["published","paused"].includes(item.status)) html+='<button class="btn secondary" data-action="complete" data-id="'+id+'">Mark completed</button>';
+ if(!["pending","approved","awaiting_payment","paid","published","paused"].includes(item.status)) html+='<p class="muted">No further actions are available for this status.</p>';
+ return html+'</div>';
+}
+function render(){
+ const term=$("searchInput").value.trim().toLowerCase(), filter=$("statusFilter").value;
+ const rows=submissions.filter(x=>(filter==="all"||x.status===filter)&&[x.business_name,x.contact_person,x.country,x.phone_whatsapp,x.id,x.status].some(v=>String(v||"").toLowerCase().includes(term)));
+ if(!rows.length){$("submissionList").innerHTML='<div class="empty-state">No matching advertiser submissions.</div>';return;}
+ $("submissionList").innerHTML=rows.map(x=>'<article class="campaign-card"><div class="section-heading"><div><h3>'+safe(x.business_name)+'</h3><span class="tag status-tag">'+safe(x.status)+'</span></div><span class="muted">'+safe(new Date(x.created_at).toLocaleString())+'</span></div><div class="campaign-meta"><div><strong>Contact</strong>'+safe(x.contact_person)+'</div><div><strong>Country / Phone</strong>'+safe(x.country)+' · '+safe(x.phone_whatsapp)+'</div><div><strong>Ad type / Duration</strong>'+safe(x.ad_type)+' · '+safe(x.duration)+'</div><div><strong>Advertiser budget</strong>'+safe(x.budget)+'</div><div><strong>Manager quote</strong>'+money(x.quoted_price,x.currency)+'</div><div><strong>Payment reference</strong>'+safe(x.payment_reference||"Not recorded")+'</div><div><strong>Impressions / Clicks</strong>'+safe(x.impressions??0)+' / '+safe(x.clicks??0)+'</div></div><p><strong>Campaign details</strong></p><p class="campaign-details">'+safe(x.campaign_details)+'</p>'+(x.website_url?'<p><strong>Website:</strong> <a href="'+safe(x.website_url)+'" target="_blank" rel="noopener noreferrer">'+safe(x.website_url)+'</a></p>':'')+(x.destination_url?'<p><strong>Destination:</strong> <a href="'+safe(x.destination_url)+'" target="_blank" rel="noopener noreferrer">'+safe(x.destination_url)+'</a></p>':'')+(x.banner_image_url?'<p><a href="'+safe(x.banner_image_url)+'" target="_blank" rel="noopener noreferrer">View submitted banner image</a></p>':'')+(x.manager_note?'<p><strong>Previous manager note:</strong> '+safe(x.manager_note)+'</p>':'')+actionPanel(x)+'</article>').join("");
+}
+async function loadQueue(){
+ message("Loading protected advertiser submissions…");
+ try{const result=await managerRequest({action:"list"});submissions=result.submissions||[];stats();render();message("Live submissions loaded securely.","good");}
+ catch(e){message(e.message,"error");if(/administrator access|required|invalid or expired/i.test(e.message)){await supabase.auth.signOut();dashPanel.hidden=true;loginPanel.hidden=false;}}
+}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();$("loginButton").disabled=true;message("Checking manager credentials…");
+ try{
+  const {data,error}=await supabase.auth.signInWithPassword({email:$("managerEmail").value.trim(),password:$("managerPassword").value});
+  if(error) throw error;
+  if(!data.session) throw new Error("Sign-in did not return a valid session.");
+  const result=await managerRequest({action:"list"});
+  submissions=result.submissions||[];loginPanel.hidden=true;dashPanel.hidden=false;
+  $("welcome").textContent="Signed in as "+(data.user.email||"authorized manager");
+  stats();render();message("Manager access verified. Live queue connected.","good");
+ }catch(err){await supabase.auth.signOut();message(err.message||"Sign-in failed. Check your credentials and administrator access.","error");}
+ finally{$("loginButton").disabled=false;}
+});
+$("refreshButton").addEventListener("click",loadQueue);
+$("logoutButton").addEventListener("click",async()=>{await supabase.auth.signOut();submissions=[];dashPanel.hidden=true;loginPanel.hidden=false;$("submissionList").innerHTML="";message("You have signed out securely.");});
+$("searchInput").addEventListener("input",render);$("statusFilter").addEventListener("change",render);
+$("submissionList").addEventListener("click",async e=>{
+ const btn=e.target.closest("button[data-action]");if(!btn)return;
+ const id=btn.dataset.id, item=submissions.find(x=>x.id===id);if(!item)return;
+ const card=btn.closest(".campaign-card"), payload={action:btn.dataset.action,submission_id:id,manager_note:card.querySelector("[data-note]")?.value||""};
+ if(payload.action==="review")payload.decision=btn.dataset.decision;
+ if(payload.action==="quote"){payload.quoted_price=card.querySelector("[data-price]")?.value;payload.currency=card.querySelector("[data-currency]")?.value;payload.payment_instructions=card.querySelector("[data-instructions]")?.value;}
+ if(payload.action==="verify_payment")payload.payment_reference=card.querySelector("[data-reference]")?.value||"";
+ if(payload.action==="schedule"){payload.scheduled_start=card.querySelector("[data-start]")?.value;payload.scheduled_end=card.querySelector("[data-end]")?.value;}
+ const labels={review:"Save review decision",quote:"Save price and payment instructions",verify_payment:"Confirm payment",publish:"Publish this campaign",schedule:"Schedule this campaign",pause:"Pause this campaign",complete:"Mark this campaign completed"};
+ if(!confirm((labels[payload.action]||"Continue")+"?"))return;
+ btn.disabled=true;message("Saving campaign update…");
+ try{await managerRequest(payload);await loadQueue();message("Campaign updated successfully.","good");}
+ catch(err){message(err.message,"error");btn.disabled=false;}
+});
+supabase.auth.getSession().then(async({data})=>{
+ if(data.session){try{const result=await managerRequest({action:"list"});submissions=result.submissions||[];loginPanel.hidden=true;dashPanel.hidden=false;$("welcome").textContent="Restored secure manager session.";stats();render();message("Live submissions loaded securely.","good");}catch(e){await supabase.auth.signOut();message(e.message,"error");}}
+});
+document.querySelector(".year").textContent=new Date().getFullYear();
+</script>
 <footer class="site-footer"><strong>YUSUF83 Ads</strong><small>© <span class="year"></span> YUSUF83 Ads</small></footer>
 <script>document.querySelector(".year").textContent=new Date().getFullYear();</script><script src="legal.js"></script>
 </body></html>

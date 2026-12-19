@@ -324,7 +324,7 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
     <div class="visual manager-profile-visual" aria-label="YUSUF83 Ads founder profile">
       <article class="manager-profile-card executive-card">
         <div class="executive-main">
-          <div class="manager-avatar"><img src="assets/yusuf83-manager-profile.jpg" alt="Portrait of Yusuf Yahya, founder of YUSUF83 Ads" loading="lazy"></div>
+          
           <div class="executive-copy">
             <span class="manager-profile-label">FOUNDER & PLATFORM MANAGER</span>
             <h3>Yusuf Yahya</h3>
@@ -669,4 +669,27 @@ footer small,.site-footer small{color:#cbd5e1!important;border-color:#334a66}
   .manager-profile-card.executive-card{padding-left:14px!important;padding-right:14px!important}
 }
 
+</style>
+
+<style>
+/* Mobile layout refinement: founder information without portrait and reduced side gutters */
+@media(max-width:680px){
+  .hero{padding:38px 12px 30px!important;gap:20px!important}
+  .manager-profile-visual{width:100%!important;min-width:0!important;padding:8px 0!important;margin:0!important}
+  .manager-profile-card.executive-card{width:100%!important;max-width:none!important;padding:24px 17px 20px!important;margin:0!important}
+  .executive-main{grid-template-columns:minmax(0,1fr)!important;justify-items:stretch!important;text-align:center!important;gap:0!important;padding:18px 0!important}
+  .executive-copy{width:100%;min-width:0}
+  .manager-profile-label{margin:0 0 8px!important}
+  .manager-profile-card h3{margin-top:5px!important}
+  .executive-facts-four{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  section:not(.hero):not(.manager){padding-left:12px!important;padding-right:12px!important}
+  .ad-showcase{padding-left:12px!important;padding-right:12px!important}
+  .stats{padding-left:12px!important;padding-right:12px!important}
+  .manager{margin-left:12px!important;margin-right:12px!important}
+  footer{padding-left:12px!important;padding-right:12px!important}
+}
+@media(max-width:380px){
+  .hero{padding-left:9px!important;padding-right:9px!important}
+  .manager-profile-card.executive-card{padding-left:13px!important;padding-right:13px!important}
+}
 </style>

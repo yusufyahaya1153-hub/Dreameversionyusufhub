@@ -414,19 +414,19 @@ document.getElementById('year').textContent=new Date().getFullYear();(()=>{const
 }
 
 
-/* Premium moving welcome message stream */
-.welcome-stream{position:relative;overflow:hidden;isolation:isolate;padding:13px 0;background:linear-gradient(105deg,#3b2922 0%,#654431 42%,#8a6240 72%,#4b3025 100%);border-top:1px solid #ffffff24;border-bottom:1px solid #e8c7cb66;box-shadow:0 8px 22px rgba(53,36,27,.12)}
-.welcome-stream:before,.welcome-stream:after{content:"";position:absolute;z-index:2;top:0;bottom:0;width:42px;pointer-events:none}
-.welcome-stream:before{left:0;background:linear-gradient(90deg,#3b2922,transparent)}
-.welcome-stream:after{right:0;background:linear-gradient(270deg,#4b3025,transparent)}
-.welcome-stream-track{display:flex;width:max-content;animation:y83WelcomeFlow 34s linear infinite;will-change:transform}
-.welcome-stream-group{display:flex;flex:0 0 auto;align-items:center;gap:23px;padding:0 22px;color:#fff8f3;font-size:12px;letter-spacing:.35px;white-space:nowrap}
-.welcome-stream-group strong{font-size:13px;letter-spacing:1.7px;color:#f3d9d8}
-.welcome-kicker{font-size:9px;font-weight:900;letter-spacing:2px;color:#e9c7cb}
-.welcome-separator{font-size:12px;color:#e9c7cb}
+/* High-contrast, easy-to-read welcome message stream */
+.welcome-stream{position:relative;overflow:hidden;isolation:isolate;padding:18px 0;background:linear-gradient(105deg,#f8fbff 0%,#e5efff 48%,#f2f7ff 100%);border-top:1px solid #c9dcfa;border-bottom:2px solid #b7cff3;box-shadow:0 8px 24px rgba(20,38,61,.10)}
+.welcome-stream:before,.welcome-stream:after{content:"";position:absolute;z-index:2;top:0;bottom:0;width:52px;pointer-events:none}
+.welcome-stream:before{left:0;background:linear-gradient(90deg,#f8fbff,transparent)}
+.welcome-stream:after{right:0;background:linear-gradient(270deg,#f2f7ff,transparent)}
+.welcome-stream-track{display:flex;width:max-content;animation:y83WelcomeFlow 30s linear infinite;will-change:transform}
+.welcome-stream-group{display:flex;flex:0 0 auto;align-items:center;gap:25px;padding:0 26px;color:#14263d;font-size:15px;font-weight:650;letter-spacing:.15px;white-space:nowrap}
+.welcome-stream-group strong{font-size:16px;font-weight:900;letter-spacing:1.5px;color:#174ea6}
+.welcome-kicker{font-size:11px;font-weight:900;letter-spacing:1.8px;color:#2563eb}
+.welcome-separator{font-size:16px;color:#0f8b8d}
 .welcome-stream:hover .welcome-stream-track{animation-play-state:paused}
 @keyframes y83WelcomeFlow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(max-width:600px){.welcome-stream{padding:12px 0}.welcome-stream-group{gap:16px;font-size:11px;padding:0 16px}.welcome-stream-group strong{font-size:12px}.welcome-stream:before,.welcome-stream:after{width:22px}}
+@media(max-width:600px){.welcome-stream{padding:15px 0}.welcome-stream-group{gap:17px;font-size:13px;padding:0 17px}.welcome-stream-group strong{font-size:14px}.welcome-kicker{font-size:10px}.welcome-stream:before,.welcome-stream:after{width:22px}}
 @media(prefers-reduced-motion:reduce){.welcome-stream{overflow-x:auto}.welcome-stream-track{animation:none}.welcome-stream-group[aria-hidden="true"]{display:none}}
 
 /* YUSUF83 professional corporate palette */

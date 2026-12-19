@@ -181,6 +181,24 @@
 #loginButton[aria-busy="true"]{opacity:.8;cursor:wait}
 #dashboardStatus{display:block!important;min-height:44px;white-space:normal;overflow-wrap:anywhere}
 </style>
+
+<style id="y83-manager-analytics-polish">
+/* Responsive operations dashboard with campaign performance totals. */
+#stats{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+#stats .stat{min-height:96px;display:flex;flex-direction:column;justify-content:center;gap:7px;border-radius:16px;padding:17px 18px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+#stats .stat b{font-size:clamp(23px,3vw,30px);line-height:1.1;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+#stats .stat span{font-size:12px;line-height:1.35;letter-spacing:.025em;text-transform:uppercase}
+#dashPanel>.panel:first-child{background:linear-gradient(120deg,#142d43 0%,#176b62 100%)!important;border-radius:22px!important;box-shadow:0 18px 42px rgba(20,45,67,.16)}
+.dashboard #dashPanel .panel:not(:first-child){background:#fff!important;border:1px solid #e5ecef!important;box-shadow:0 12px 32px rgba(20,45,67,.055)!important}
+.dashboard #dashPanel .panel h2,.dashboard #dashPanel .ad-row h3{color:#183448!important}
+.dashboard #dashPanel .tag{background:#eaf4f2!important;color:#176b62!important}
+.dashboard #dashPanel .btn{background:#176b62!important;border-radius:10px!important}
+.dashboard #dashPanel .btn:hover{background:#10564f!important}
+.dashboard #dashPanel .btn.secondary{background:#eaf2f5!important;color:#21475c!important}
+.dashboard #dashPanel .field{border:1px solid #d6e1e6!important;border-radius:10px!important;min-height:44px}
+.dashboard #dashPanel .campaign-card{border:1px solid #e4ebee;border-radius:16px;padding:18px;margin:14px 0;background:#fbfdfd}
+@media(max-width:600px){#stats{grid-template-columns:repeat(2,minmax(0,1fr))}#stats .stat{min-height:84px;padding:13px}.dashboard #dashPanel .campaign-card{padding:14px}}
+</style>
 </head>
 <body>
 <header class="site-header"><a class="site-brand" href="index.html" aria-label="YUSUF83 Ads home"><img class="brand-mark" src="assets/yusuf83-icon.svg" alt="YUSUF83 Ads"></a><nav class="site-nav"><a href="index.html">Public site</a><a href="advertise.html">Advertise</a><a href="advertiser-portal.html">Advertiser Portal</a></nav><div class="dashboard-preferences" aria-label="Dashboard preferences"><label for="themeSelect">Theme</label><select id="themeSelect" aria-label="Choose theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select><label for="languageSelect">Language</label><select id="languageSelect" aria-label="Choose dashboard language"><option value="en">English</option><option value="ha">Hausa</option><option value="fr">Français</option><option value="ar">العربية</option><option value="es">Español</option><option value="pt">Português</option><option value="sw">Kiswahili</option><option value="hi">हिन्दी</option><option value="zh">中文</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="el">Ελληνικά</option><option value="he">עברית</option><option value="fa">فارسی</option><option value="ur">اردو</option><option value="bn">বাংলা</option><option value="pa">ਪੰਜਾਬੀ</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="fil">Filipino</option><option value="am">አማርኛ</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="zu">isiZulu</option><option value="xh">isiXhosa</option><option value="af">Afrikaans</option><option value="so">Soomaali</option><option value="rw">Kinyarwanda</option><option value="ne">नेपाली</option><option value="si">සිංහල</option><option value="km">ខ្មែរ</option><option value="lo">ລາວ</option><option value="my">မြန်မာ</option><option value="ps">پښتو</option><option value="ku">Kurdî</option><option value="az">Azərbaycan dili</option><option value="ka">ქართული</option><option value="hy">Հայերեն</option><option value="sr">Српски</option><option value="hr">Hrvatski</option><option value="cs">Čeština</option><option value="sk">Slovenčina</option><option value="hu">Magyar</option><option value="ro">Română</option><option value="bg">Български</option><option value="et">Eesti</option><option value="lv">Latviešu</option><option value="lt">Lietuvių</option><option value="is">Íslenska</option><option value="ga">Gaeilge</option><option value="cy">Cymraeg</option><option value="eu">Euskara</option><option value="ca">Català</option><option value="gl">Galego</option><option value="sq">Shqip</option><option value="mk">Македонски</option><option value="bs">Bosanski</option><option value="sl">Slovenščina</option><option value="mg">Malagasy</option><option value="ny">Chichewa</option><option value="sn">ChiShona</option><option value="st">Sesotho</option><option value="tn">Setswana</option><option value="wo">Wolof</option><option value="kk">Қазақша</option><option value="uz">O‘zbek</option><option value="mn">Монгол</option><option value="la">Latina</option></select></div></header>
@@ -208,6 +226,9 @@
       <div class="stat"><b id="pendingCount">0</b><span>Pending review</span></div>
       <div class="stat"><b id="approvedCount">0</b><span>Approved</span></div>
       <div class="stat"><b id="publishedCount">0</b><span>Published</span></div>
+      <div class="stat"><b id="impressionsCount">0</b><span>Total impressions</span></div>
+      <div class="stat"><b id="clicksCount">0</b><span>Total clicks</span></div>
+      <div class="stat"><b id="ctrCount">0%</b><span>Click-through rate</span></div>
     </div>
   </section>
   <section class="panel">
@@ -364,11 +385,17 @@ async function managerRequest(payload){
  return result;
 }
 function stats(){
- $("totalCount").textContent=submissions.length;
- $("pendingCount").textContent=submissions.filter(x=>x.status==="pending").length;
- $("approvedCount").textContent=submissions.filter(x=>["approved","awaiting_payment","paid","published","scheduled","paused","completed"].includes(x.status)).length;
- $("publishedCount").textContent=submissions.filter(x=>x.status==="published").length;
- $("queueCount").textContent=submissions.length+" records";
+ const impressions=submissions.reduce((sum,x)=>sum+Math.max(0,Number(x.impressions)||0),0);
+ const clicks=submissions.reduce((sum,x)=>sum+Math.max(0,Number(x.clicks)||0),0);
+ const ctr=impressions>0?(clicks/impressions)*100:0;
+ $("totalCount").textContent=submissions.length.toLocaleString();
+ $("pendingCount").textContent=submissions.filter(x=>x.status==="pending").length.toLocaleString();
+ $("approvedCount").textContent=submissions.filter(x=>["approved","awaiting_payment","paid","published","scheduled","paused","completed"].includes(x.status)).length.toLocaleString();
+ $("publishedCount").textContent=submissions.filter(x=>x.status==="published").length.toLocaleString();
+ $("impressionsCount").textContent=impressions.toLocaleString();
+ $("clicksCount").textContent=clicks.toLocaleString();
+ $("ctrCount").textContent=ctr.toFixed(2)+"%";
+ $("queueCount").textContent=submissions.length.toLocaleString()+" records";
 }
 function actionPanel(item){
  const id=safe(item.id), note='<label>Manager note</label><textarea class="field" data-note rows="2" placeholder="Optional note for the record"></textarea>';

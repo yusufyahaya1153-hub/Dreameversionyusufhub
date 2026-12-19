@@ -96,6 +96,45 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
  .profile-details b{font-size:14px!important}
  .profile-footer{font-size:13px!important}
 }
+
+/* Executive founder profile — refined, aligned and responsive */
+.manager-profile-visual{min-height:0!important;height:auto!important;padding:28px 12px!important;display:flex!important;align-items:center!important;justify-content:center!important;background:radial-gradient(ellipse at 50% 48%,#e7d9d3 0%,#f0e9e5 36%,transparent 72%)!important;overflow:visible!important}
+.manager-profile-card.executive-card{width:min(100%,540px)!important;max-width:540px!important;min-height:0!important;box-sizing:border-box!important;transform:none!important;rotate:0deg!important;padding:27px 30px 23px!important;border:1px solid #dfd5cf!important;border-radius:22px!important;background:linear-gradient(145deg,#fff 0%,#f7f4f1 100%)!important;box-shadow:0 22px 55px rgba(65,45,36,.13)!important;text-align:left!important;color:#342820!important}
+.executive-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:19px;border-bottom:1px solid #e8dfda}
+.executive-brand{display:flex;align-items:center;gap:10px}.executive-brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#4b3025;color:#fff;font-size:15px;font-weight:900;letter-spacing:-1px}.executive-brand b,.executive-brand small{display:block}.executive-brand b{font-size:12px;letter-spacing:1.5px;color:#4b3025}.executive-brand small{font-size:9px;letter-spacing:1.3px;color:#8a766c;margin-top:4px}.executive-status{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:30px;background:#f0e8e3;color:#79513b;font-size:9px;font-weight:800;letter-spacing:1px;white-space:nowrap}.executive-status i{width:7px;height:7px;border-radius:50%;background:#9b745e}
+.executive-main{display:grid;grid-template-columns:142px minmax(0,1fr);align-items:center;gap:25px;padding:27px 0 24px}
+.manager-avatar{width:136px!important;height:136px!important;margin:0!important;padding:5px!important;background:linear-gradient(145deg,#79513b,#e9c6c4,#c9b9ad)!important;box-shadow:0 9px 25px rgba(75,48,37,.15)!important}
+.manager-avatar img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 24%!important;border:4px solid #fff!important;border-radius:50%!important}
+.manager-profile-label{display:inline-block!important;font-size:9px!important;letter-spacing:1.6px!important;color:#9a705c!important;font-weight:900!important}
+.manager-profile-card h3{font-size:clamp(27px,4vw,35px)!important;line-height:1.08!important;letter-spacing:-1.1px!important;margin:8px 0 5px!important;color:#39281f!important}
+.executive-role{font-size:12px!important;font-weight:800!important;color:#79513b!important;margin:0 0 11px!important;letter-spacing:.2px}
+.manager-profile-card p.executive-bio{font-size:13px!important;line-height:1.65!important;color:#70645d!important;margin:0!important;max-width:none!important}
+.executive-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:17px 0;border-top:1px solid #e8dfda;border-bottom:1px solid #e8dfda}
+.executive-facts div{padding:11px 12px;border-radius:12px;background:#f0eeeb;min-width:0}
+.executive-facts small{display:block;font-size:8px!important;letter-spacing:1.2px!important;color:#927b6e!important;font-weight:900!important;margin-bottom:6px}
+.executive-facts b{display:block;font-size:12px;color:#463329;line-height:1.35}
+.executive-card-foot{display:flex;align-items:center;gap:10px;padding-top:17px;flex-wrap:wrap}
+.executive-card-foot>span:first-child{font-size:9px;letter-spacing:1.4px;font-weight:900;color:#a17c68}
+.executive-card-foot>b{font-size:14px;color:#4b3025}
+.executive-foot-note{margin-left:auto;font-size:9px;color:#8a7a71;letter-spacing:.4px}
+@media(max-width:680px){
+ .manager-profile-visual{padding:20px 8px!important}
+ .manager-profile-card.executive-card{padding:21px 19px 19px!important;border-radius:19px!important}
+ .executive-card-head{padding-bottom:15px}
+ .executive-brand-mark{width:38px;height:38px}
+ .executive-status{font-size:8px;padding:7px 8px}
+ .executive-main{grid-template-columns:1fr;justify-items:center;text-align:center;gap:16px;padding:22px 0 19px}
+ .manager-avatar{width:128px!important;height:128px!important}
+ .manager-profile-card h3{font-size:31px!important}
+ .manager-profile-card p.executive-bio{font-size:13px!important;line-height:1.65!important}
+ .executive-role{margin-bottom:9px!important}
+ .executive-facts{gap:7px;padding:14px 0}
+ .executive-facts div{padding:10px 8px}
+ .executive-facts b{font-size:11px}
+ .executive-card-foot{gap:7px}
+ .executive-foot-note{width:100%;margin:2px 0 0}
+}
+@media(max-width:360px){.executive-card-head{align-items:flex-start}.executive-status{font-size:7px}.executive-facts{grid-template-columns:1fr}.executive-facts div{display:flex;justify-content:space-between;gap:8px}.executive-facts small{margin:0}}
 </style>
 </head>
 <body>
@@ -138,21 +177,27 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
       <a class="cta" href="advertise.html">Explore advertising <span aria-hidden="true">→</span></a>
       <a class="outline" href="publisher.html">Explore publishing</a>
     </div>
-    <div class="visual manager-profile-visual" aria-label="YUSUF83 Ads manager profile card">
-      <article class="manager-profile-card">
-        <div class="manager-profile-top"><span class="profile-kicker">YUSUF83 ADS NETWORK</span><span class="profile-status"><i></i> LEADERSHIP</span></div>
-        <div class="manager-avatar"><img src="assets/yusuf83-manager-profile.jpg" alt="YUSUF83 Ads manager wearing company uniform and cap" loading="lazy"></div>
-        <span class="manager-profile-label">FOUNDER & PLATFORM MANAGER</span>
-        <h3>Yusuf Yahya</h3>
-        <p>Programmer and digital innovator focused on building useful technology, connecting businesses with audiences, and creating better opportunities through digital advertising.</p>
-        <div class="profile-divider"></div>
-        <div class="profile-details">
-          <span>COUNTRY <b>Nigeria</b></span>
-          <span>ROLE <b>Founder & Manager</b></span>
-          <span>EXPERTISE <b>Programming</b></span>
-          <span>FOCUS <b>Digital Innovation</b></span>
+    <div class="visual manager-profile-visual" aria-label="YUSUF83 Ads founder profile">
+      <article class="manager-profile-card executive-card">
+        <div class="executive-card-head">
+          <div class="executive-brand"><span class="executive-brand-mark">Y83</span><span><b>YUSUF83 ADS</b><small>NETWORK LEADERSHIP</small></span></div>
+          <span class="executive-status"><i></i> FOUNDER PROFILE</span>
         </div>
-        <div class="profile-footer">Building connections. Creating opportunities. Growing with integrity.</div>
+        <div class="executive-main">
+          <div class="manager-avatar"><img src="assets/yusuf83-manager-profile.jpg" alt="Portrait of Yusuf Yahya, founder of YUSUF83 Ads" loading="lazy"></div>
+          <div class="executive-copy">
+            <span class="manager-profile-label">FOUNDER & PLATFORM MANAGER</span>
+            <h3>Yusuf Yahya</h3>
+            <p class="executive-role">Programmer · Digital Innovator</p>
+            <p class="executive-bio">Building YUSUF83 Ads with a clear ambition: make digital advertising easier to understand, more accessible to businesses, and more transparent for the people behind every campaign.</p>
+          </div>
+        </div>
+        <div class="executive-facts">
+          <div><small>BASED IN</small><b>Nigeria</b></div>
+          <div><small>CORE SKILL</small><b>Programming</b></div>
+          <div><small>MISSION</small><b>Digital opportunity</b></div>
+        </div>
+        <div class="executive-card-foot"><span>VISION</span><b>Ideas meet audiences.</b><span class="executive-foot-note">Innovation · Trust · Opportunity</span></div>
       </article>
     </div>
   </section>

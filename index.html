@@ -193,14 +193,14 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
 }
 @media(prefers-reduced-motion:reduce){.platform-card{transition:none}.platform-card:hover{transform:none}}
 
-/* Larger founder portrait with a closer, clearer circular crop */
-.manager-avatar{width:178px!important;height:178px!important;padding:5px!important;overflow:hidden!important;border-radius:50%!important;flex:0 0 178px!important;box-shadow:0 14px 34px rgba(75,48,37,.22)!important}
-.manager-avatar img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 22%!important;border-radius:50%!important;transform:scale(1.22)!important;transform-origin:center 28%!important}
-.executive-main{grid-template-columns:184px minmax(0,1fr)!important;gap:27px!important}
+/* Founder portrait: enlarge the circular frame, keep the original image unzoomed */
+.manager-avatar{width:210px!important;height:210px!important;padding:6px!important;overflow:hidden!important;border-radius:50%!important;flex:0 0 210px!important;box-shadow:0 14px 34px rgba(75,48,37,.22)!important}
+.manager-avatar img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center!important;border-radius:50%!important;transform:none!important}
+.executive-main{grid-template-columns:226px minmax(0,1fr)!important;gap:27px!important}
 @media(max-width:680px){
  .executive-main{grid-template-columns:1fr!important;gap:18px!important}
- .manager-avatar{width:166px!important;height:166px!important;flex-basis:166px!important}
- .manager-avatar img{transform:scale(1.24)!important;transform-origin:center 27%!important}
+ .manager-avatar{width:190px!important;height:190px!important;flex-basis:190px!important}
+ .manager-avatar img{transform:none!important;object-position:center center!important}
 }
 
 /* Premium corporate footer */

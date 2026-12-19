@@ -135,6 +135,23 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
  .executive-foot-note{width:100%;margin:2px 0 0}
 }
 @media(max-width:360px){.executive-card-head{align-items:flex-start}.executive-status{font-size:7px}.executive-facts{grid-template-columns:1fr}.executive-facts div{display:flex;justify-content:space-between;gap:8px}.executive-facts small{margin:0}}
+
+/* Final polish for founder leadership panel */
+.manager-profile-visual{align-self:stretch!important}
+.executive-card{position:relative!important;isolation:isolate}
+.executive-card:before{content:"";position:absolute;inset:0 0 auto;height:5px;border-radius:22px 22px 0 0;background:linear-gradient(90deg,#6f4935,#c8a99a,#e7c9ca);z-index:-1}
+.executive-brand-mark{font-size:14px!important;letter-spacing:-.8px}
+.executive-facts-four{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.executive-facts-four div{background:#f4efeb!important;border:1px solid #ebe1db}
+.executive-facts-four b{font-size:13px!important}
+.executive-card-foot{border-top:0}
+@media(max-width:680px){
+ .executive-facts-four{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .executive-facts-four div{display:block!important}
+ .executive-facts-four small{margin-bottom:6px!important}
+ .executive-facts-four b{font-size:12px!important}
+}
+@media(max-width:350px){.executive-facts-four{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
@@ -188,16 +205,17 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
           <div class="executive-copy">
             <span class="manager-profile-label">FOUNDER & PLATFORM MANAGER</span>
             <h3>Yusuf Yahya</h3>
-            <p class="executive-role">Programmer · Digital Innovator</p>
-            <p class="executive-bio">Building YUSUF83 Ads with a clear ambition: make digital advertising easier to understand, more accessible to businesses, and more transparent for the people behind every campaign.</p>
+            <p class="executive-role">Founder · Platform Manager · Programmer</p>
+            <p class="executive-bio">Yusuf leads the development of YUSUF83 Ads, with a focus on building practical digital tools that help businesses reach audiences through a clear, responsible and transparent advertising process.</p>
           </div>
         </div>
-        <div class="executive-facts">
-          <div><small>BASED IN</small><b>Nigeria</b></div>
-          <div><small>CORE SKILL</small><b>Programming</b></div>
-          <div><small>MISSION</small><b>Digital opportunity</b></div>
+        <div class="executive-facts executive-facts-four">
+          <div><small>LOCATION</small><b>Kaduna, Nigeria</b></div>
+          <div><small>LEADERSHIP</small><b>Founder & Manager</b></div>
+          <div><small>EXPERTISE</small><b>Programming</b></div>
+          <div><small>PLATFORM FOCUS</small><b>Advertising Technology</b></div>
         </div>
-        <div class="executive-card-foot"><span>VISION</span><b>Ideas meet audiences.</b><span class="executive-foot-note">Innovation · Trust · Opportunity</span></div>
+        <div class="executive-card-foot"><span>OUR PRINCIPLE</span><b>Ideas meet audiences.</b><span class="executive-foot-note">Built on clarity, trust and innovation</span></div>
       </article>
     </div>
   </section>

@@ -106,3 +106,30 @@ footer small,.site-footer small{color:#cbd5e1!important;border-color:#334a66}
 .ad-dot[aria-current=true]{background:#2563eb}
 .ad-carousel-control:hover{background:#2563eb}
 
+
+<style>
+
+/* Mobile viewport guard: prevent accidental horizontal page overflow */
+@media (max-width: 768px){
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  body{min-width:0}
+  img,video,iframe,svg,canvas{max-width:100%}
+  main,header,footer,section,article,nav,form{min-width:0}
+  .hero,.page-hero,.page-content,.portal-wrap,.dashboard,.ad-showcase,
+  .manager,.manager-profile-visual,.manager-profile-card,.executive-card,
+  .contact-shortcuts,.footer-main{max-width:100%;box-sizing:border-box}
+  .hero,.page-hero{overflow-x:clip}
+  .grid,.portal-grid,.form-grid,.metrics,.executive-main,.footer-main{
+    min-width:0;grid-template-columns:minmax(0,1fr)
+  }
+  .portal-wrap,.dashboard,.page-content{margin-left:auto;margin-right:auto}
+  input,select,textarea,button{max-width:100%}
+}
+@media (max-width: 380px){
+  .portal-wrap{padding-left:12px!important;padding-right:12px!important}
+  .dashboard{padding-left:12px!important;padding-right:12px!important}
+  .page-content{padding-left:14px!important;padding-right:14px!important}
+  .manager-profile-card.executive-card{padding-left:14px!important;padding-right:14px!important}
+}
+
+</style>

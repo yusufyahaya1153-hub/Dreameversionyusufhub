@@ -53,7 +53,19 @@
 
 /* Refined manager workspace in YUSUF83 brand colours */
 .site-header{background:#f8e3e9!important}.page-hero{background:linear-gradient(120deg,#f8e3e9,#e2e1df 75%)!important}.page-hero .eyebrow{color:#79513b}.page-hero h1{color:#4b3025}.dashboard{max-width:1220px}.dashboard>.panel{border-radius:20px!important}.dashboard #loginPanel{background:#f0efed!important}.dashboard #loginPanel h2{color:#4b3025}.dashboard #dashPanel>.panel:first-child{background:linear-gradient(125deg,#4b3025,#79513b 78%)!important}.dashboard #dashPanel .panel:first-child h2{color:#fff}.dashboard #dashPanel .panel:first-child .muted{color:#f0e5df}.dashboard #stats .stat{background:#ffffff18;border-color:#ffffff35}.dashboard #stats .stat b{color:#fff}.dashboard #stats .stat span{color:#f4e8e2}.dashboard .panel:not(:first-child){background:#ececea}.dashboard .panel h2,.dashboard .ad-row h3{color:#4b3025}.dashboard .tag{background:#f5e7e9;color:#79513b}.dashboard .btn{background:#79513b}.dashboard .btn:hover{background:#5d3c2d}.dashboard .btn.secondary{background:#f5e7e9;color:#79513b}.dashboard .field{border-color:#c9c9c6}.dashboard .status{background:#f5e7e9;color:#59463e;border-color:#d7b9c1}.dashboard .status.good{background:#edf7ef;color:#356344;border-color:#c9e3cf}.dashboard .status.error{background:#fff0f0;color:#9b3038;border-color:#efc9cd}
-\n/* Fixed-position creative slideshow: one image changes every two seconds */\n.ad-track{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:760px;margin:0 auto!important;gap:0!important;padding:0!important;position:relative;animation:none!important;transform:none!important;min-height:clamp(170px,34vw,340px);}\n.ad-tile{grid-area:1/1;width:100%!important;max-width:760px!important;height:100%;flex-basis:auto!important;opacity:0;visibility:hidden;transform:none!important;transition:opacity .45s ease!important;pointer-events:none;box-shadow:none!important}\n.ad-tile.is-active{opacity:1;visibility:visible;pointer-events:auto}\n.ad-tile img{display:block;width:100%;height:100%;max-height:340px;object-fit:contain;border-radius:16px}\n.ad-showcase:before,.ad-showcase:after{display:none}\n.password-entry{display:flex;align-items:center;gap:8px;max-width:440px}\n.password-entry .field{flex:1;min-width:0}\n#managerEmail,#managerPassword{background:#fff!important;color:#172033!important;-webkit-text-fill-color:#172033!important;caret-color:#172033!important}\n#managerEmail:focus,#managerPassword:focus{outline:3px solid #b78b62!important;outline-offset:2px}\n@media(max-width:600px){.ad-track{min-height:180px}.password-entry{max-width:100%}}\n</style>
+
+/* Fixed-position creative slideshow: one image changes every two seconds */
+.ad-track{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:760px;margin:0 auto!important;gap:0!important;padding:0!important;position:relative;animation:none!important;transform:none!important;min-height:clamp(170px,34vw,340px);}
+.ad-tile{grid-area:1/1;width:100%!important;max-width:760px!important;height:100%;flex-basis:auto!important;opacity:0;visibility:hidden;transform:none!important;transition:opacity .45s ease!important;pointer-events:none;box-shadow:none!important}
+.ad-tile.is-active{opacity:1;visibility:visible;pointer-events:auto}
+.ad-tile img{display:block;width:100%;height:100%;max-height:340px;object-fit:contain;border-radius:16px}
+.ad-showcase:before,.ad-showcase:after{display:none}
+.password-entry{display:flex;align-items:center;gap:8px;max-width:440px}
+.password-entry .field{flex:1;min-width:0}
+#managerEmail,#managerPassword{background:#fff!important;color:#172033!important;-webkit-text-fill-color:#172033!important;caret-color:#172033!important}
+#managerEmail:focus,#managerPassword:focus{outline:3px solid #b78b62!important;outline-offset:2px}
+@media(max-width:600px){.ad-track{min-height:180px}.password-entry{max-width:100%}}
+</style>
 <style>
 /* Modern creative rail and review previews */
 .ad-showcase{position:relative;margin-top:26px;padding:18px 20px 20px;border:1px solid #e7e9e6;border-radius:24px;background:linear-gradient(115deg,#fbfcfa 0%,#f3f7f3 48%,#f7f2ec 100%);box-shadow:0 18px 46px rgba(23,59,43,.09)}
@@ -80,6 +92,44 @@
 .theme-dark .submitted-banner-preview{background:#1d3026;border-color:#385342}
 @media(max-width:600px){.ad-showcase{padding:15px 14px 16px;border-radius:18px}.ad-tile{width:235px;flex-basis:235px}.ad-track{gap:13px}.ad-showcase:before,.ad-showcase:after{width:20px}}
 @media(prefers-reduced-motion:reduce){.ad-track{animation:none}.ad-tile,.ad-tile img{transition:none}}
+</style>
+<style>
+
+/* Mobile viewport guard: prevent accidental horizontal page overflow */
+@media (max-width: 768px){
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  body{min-width:0}
+  img,video,iframe,svg,canvas{max-width:100%}
+  main,header,footer,section,article,nav,form{min-width:0}
+  .hero,.page-hero,.page-content,.portal-wrap,.dashboard,.ad-showcase,
+  .manager,.manager-profile-visual,.manager-profile-card,.executive-card,
+  .contact-shortcuts,.footer-main{max-width:100%;box-sizing:border-box}
+  .hero,.page-hero{overflow-x:clip}
+  .grid,.portal-grid,.form-grid,.metrics,.executive-main,.footer-main{
+    min-width:0;grid-template-columns:minmax(0,1fr)
+  }
+  .portal-wrap,.dashboard,.page-content{margin-left:auto;margin-right:auto}
+  input,select,textarea,button{max-width:100%}
+}
+@media (max-width: 380px){
+  .portal-wrap{padding-left:12px!important;padding-right:12px!important}
+  .dashboard{padding-left:12px!important;padding-right:12px!important}
+  .page-content{padding-left:14px!important;padding-right:14px!important}
+  .manager-profile-card.executive-card{padding-left:14px!important;padding-right:14px!important}
+}
+
+</style>
+
+<style id="y83-final-showcase-fix">
+/* One fixed image frame; replace the image in place every 2 seconds. */
+.ad-showcase{overflow:hidden!important}
+.ad-track{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:1fr!important;position:relative!important;width:100%!important;max-width:760px!important;height:clamp(180px,42vw,360px)!important;min-height:180px!important;margin:0 auto!important;padding:0!important;gap:0!important;overflow:hidden!important;animation:none!important;transform:none!important;will-change:auto!important}
+.ad-tile,.ad-track .ad-tile{grid-area:1/1!important;display:block!important;position:relative!important;width:100%!important;height:100%!important;max-width:760px!important;min-width:0!important;max-height:360px!important;aspect-ratio:auto!important;flex:none!important;margin:0!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:none!important;transition:opacity .45s ease!important;border:0!important;box-shadow:none!important}
+.ad-track .ad-tile.is-active{opacity:1!important;visibility:visible!important;pointer-events:auto!important;z-index:1!important}
+.ad-track .ad-tile img{display:block!important;width:100%!important;height:100%!important;max-height:360px!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:16px!important;transform:none!important}
+.ad-track .ad-tile:after{display:none!important}
+@media(max-width:600px){.ad-track{height:210px!important;min-height:210px!important}.ad-track .ad-tile img{border-radius:12px!important}}
+@media(prefers-reduced-motion:reduce){.ad-track .ad-tile{transition:none!important}}
 </style>
 </head>
 <body>
@@ -212,7 +262,12 @@ const SUPABASE_URL = "https://yibyxhikvmiqlshrlhfz.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms";
 const FUNCTION_URL = SUPABASE_URL + "/functions/v1/manage-advertiser-submissions";
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-const $ = (id) => document.getElementById(id);\n// Rotate the showcase in one fixed frame; each concept remains centred for 2 seconds.\nconst showcaseTiles=[...document.querySelectorAll(".ad-track .ad-tile")].slice(0,10);\nshowcaseTiles.forEach((tile,index)=>{tile.classList.toggle("is-active",index===0);tile.setAttribute("aria-hidden",index===0?"false":"true");});\nif(showcaseTiles.length>1){let showcaseIndex=0;window.setInterval(()=>{showcaseTiles[showcaseIndex].classList.remove("is-active");showcaseTiles[showcaseIndex].setAttribute("aria-hidden","true");showcaseIndex=(showcaseIndex+1)%showcaseTiles.length;showcaseTiles[showcaseIndex].classList.add("is-active");showcaseTiles[showcaseIndex].setAttribute("aria-hidden","false");},2000);}\n
+const $ = (id) => document.getElementById(id);
+// Rotate the showcase in one fixed frame; each concept remains centred for 2 seconds.
+const showcaseTiles=[...document.querySelectorAll(".ad-track .ad-tile")].slice(0,10);
+showcaseTiles.forEach((tile,index)=>{tile.classList.toggle("is-active",index===0);tile.setAttribute("aria-hidden",index===0?"false":"true");});
+if(showcaseTiles.length>1){let showcaseIndex=0;window.setInterval(()=>{showcaseTiles[showcaseIndex].classList.remove("is-active");showcaseTiles[showcaseIndex].setAttribute("aria-hidden","true");showcaseIndex=(showcaseIndex+1)%showcaseTiles.length;showcaseTiles[showcaseIndex].classList.add("is-active");showcaseTiles[showcaseIndex].setAttribute("aria-hidden","false");},2000);}
+
 const translations={
 en:{theme:"Theme",language:"Language",system:"System",light:"Light",dark:"Dark",public:"Public site",advertise:"Advertise",portal:"Advertiser Portal",restricted:"SECURE ADMINISTRATION",dashboard:"Manager Dashboard",intro:"Review campaign submissions and oversee moderation activity.",signin:"Administrator sign-in",signinHelp:"Campaign records and administrative actions are available only to authorised administrator accounts.",signinPrompt:"Sign in with your authorized manager email and password.",email:"Email address",password:"Password",signinBtn:"Sign in securely",overview:"Operations overview",session:"Secure session active.",refresh:"Refresh queue",signout:"Sign out",total:"Total requests",pending:"Pending review",approved:"Approved",published:"Published",submissions:"Campaign submissions",records:"records",search:"Search business, contact or tracking ID",allStatuses:"All statuses",contact:"Contact",countryPhone:"Country / Phone",adTypeDuration:"Ad type / Duration",budget:"Advertiser budget",quote:"Manager quote",paymentRef:"Payment reference",impressionsClicks:"Impressions / Clicks",details:"Campaign details",website:"Website",destination:"Destination",banner:"View submitted banner image",actions:"Manager actions",note:"Manager note",noResults:"No matching advertiser submissions.",original:"English (Original)",all:"All available languages"},
 ha:{theme:"Jigo",language:"Harshe",system:"Tsarin na'ura",light:"Haske",dark:"Duhu",public:"Shafin jama'a",advertise:"Tallata",portal:"Shafin Mai Tallatawa",restricted:"YANKI NA MUSAMMAN",dashboard:"Dashboard na Manaja",intro:"Duba tallace-tallace da bibiyar matsayin tantance su.",signin:"Shiga Manaja cikin tsaro",signinHelp:"Asusun da aka ba shi matsayin admin ne kawai zai iya ganin bayanan kamfen.",signinPrompt:"Shiga da imel da kalmar sirrin manaja da aka ba ka izini.",email:"Adireshin imel",password:"Kalmar sirri",signinBtn:"Shiga cikin tsaro",overview:"Takaitaccen Bayanin Manaja",session:"An bude zaman shiga cikin tsaro.",refresh:"Sabunta jerin",signout:"Fita",total:"Jimillar bukatu",pending:"Na jiran dubawa",approved:"An amince",published:"An wallafa",submissions:"Aikace-aikacen masu talla",records:"bayanan",search:"Nemo kamfani, lamba ko tracking ID",allStatuses:"Dukkan matsayi",contact:"Lambar sadarwa",countryPhone:"Kasa / Waya",adTypeDuration:"Nau'in talla / Tsawon lokaci",budget:"Kasafin mai talla",quote:"Farashin manaja",paymentRef:"Lambar biyan kudi",impressionsClicks:"Kallon talla / Dannawa",details:"Bayanan kamfen",website:"Shafin yanar gizo",destination:"Inda za a kai",banner:"Duba hoton tallan",actions:"Ayyukan manaja",note:"Bayanan manaja",noResults:"Ba a samu sakamakon da ya dace ba.",original:"Turanci (Asali)",all:"Dukkan harsunan da ake da su"},
@@ -297,7 +352,8 @@ async function loadQueue(){
  try{const result=await managerRequest({action:"list"});submissions=result.submissions||[];stats();render();message("Live submissions loaded securely.","good");}
  catch(e){message(e.message,"error");if(/administrator access|required|invalid or expired/i.test(e.message)){await supabase.auth.signOut();dashPanel.hidden=true;loginPanel.hidden=false;}}
 }
-$("togglePassword").addEventListener("click",()=>{const input=$("managerPassword"),show=input.type==="password";input.type=show?"text":"password";$("togglePassword").textContent=show?"Hide":"Show";$("togglePassword").setAttribute("aria-pressed",String(show));});\n$("loginForm").addEventListener("submit",async e=>{
+$("togglePassword").addEventListener("click",()=>{const input=$("managerPassword"),show=input.type==="password";input.type=show?"text":"password";$("togglePassword").textContent=show?"Hide":"Show";$("togglePassword").setAttribute("aria-pressed",String(show));});
+$("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();$("loginButton").disabled=true;$("loginButton").textContent="Connecting…";message("Connecting securely to the manager account…");
  try{
   const {data,error}=await supabase.auth.signInWithPassword({email:$("managerEmail").value.trim(),password:$("managerPassword").value});
@@ -334,30 +390,4 @@ document.querySelector(".year").textContent=new Date().getFullYear();
 </script>
 <footer class="site-footer"><strong>YUSUF83 Ads</strong><small>© <span class="year"></span> YUSUF83 Ads</small></footer>
 <script>document.querySelector(".year").textContent=new Date().getFullYear();</script><script src="legal.js"></script>
-</body></html>
-<style>
-
-/* Mobile viewport guard: prevent accidental horizontal page overflow */
-@media (max-width: 768px){
-  html,body{width:100%;max-width:100%;overflow-x:clip}
-  body{min-width:0}
-  img,video,iframe,svg,canvas{max-width:100%}
-  main,header,footer,section,article,nav,form{min-width:0}
-  .hero,.page-hero,.page-content,.portal-wrap,.dashboard,.ad-showcase,
-  .manager,.manager-profile-visual,.manager-profile-card,.executive-card,
-  .contact-shortcuts,.footer-main{max-width:100%;box-sizing:border-box}
-  .hero,.page-hero{overflow-x:clip}
-  .grid,.portal-grid,.form-grid,.metrics,.executive-main,.footer-main{
-    min-width:0;grid-template-columns:minmax(0,1fr)
-  }
-  .portal-wrap,.dashboard,.page-content{margin-left:auto;margin-right:auto}
-  input,select,textarea,button{max-width:100%}
-}
-@media (max-width: 380px){
-  .portal-wrap{padding-left:12px!important;padding-right:12px!important}
-  .dashboard{padding-left:12px!important;padding-right:12px!important}
-  .page-content{padding-left:14px!important;padding-right:14px!important}
-  .manager-profile-card.executive-card{padding-left:14px!important;padding-right:14px!important}
-}
-
-</style>
+</body>

@@ -224,6 +224,19 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
 @keyframes supportPulse{0%{transform:scale(.96);opacity:.8}100%{transform:scale(1.18);opacity:0}}
 @media(max-width:760px){.footer-main{grid-template-columns:1fr;gap:18px}.footer-intro{max-width:440px}.footer-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.footer-bottom{flex-wrap:wrap;justify-content:flex-start}.floating-support{padding:12px 15px}}
 @media(prefers-reduced-motion:reduce){.support-pulse{animation:none}.floating-support{transition:none}}
+
+/* FINAL FIX: highly visible uppercase animated welcome banner */
+.welcome-stream{display:block!important;min-height:72px!important;padding:20px 0!important;background:#102b4e!important;border:0!important;border-top:2px solid #2d72d2!important;border-bottom:3px solid #2d72d2!important;box-shadow:0 8px 24px rgba(7,25,48,.22)!important;opacity:1!important;visibility:visible!important}
+.welcome-stream:before,.welcome-stream:after{display:none!important}
+.welcome-stream-track{display:flex!important;width:max-content!important;min-width:max-content!important;animation:y83WelcomeFlow 22s linear infinite!important;visibility:visible!important;opacity:1!important}
+.welcome-stream-group{display:flex!important;align-items:center!important;gap:26px!important;padding:0 30px!important;color:#fff!important;font-family:Arial,Helvetica,sans-serif!important;font-size:18px!important;font-weight:900!important;letter-spacing:1.15px!important;text-transform:uppercase!important;white-space:nowrap!important;text-shadow:0 1px 2px #06162b!important}
+.welcome-stream-group>span:not(.welcome-kicker):not(.welcome-separator){color:#fff!important;font-size:18px!important;font-weight:900!important}
+.welcome-stream-group strong{color:#ffe08a!important;font-size:20px!important;font-weight:1000!important;letter-spacing:2px!important}
+.welcome-kicker{color:#8ed4ff!important;font-size:14px!important;font-weight:1000!important;letter-spacing:2px!important}
+.welcome-separator{color:#55dfca!important;font-size:20px!important;font-weight:1000!important}
+@keyframes y83WelcomeFlow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:600px){.welcome-stream{min-height:64px!important;padding:17px 0!important}.welcome-stream-group{gap:18px!important;padding:0 20px!important;font-size:15px!important}.welcome-stream-group>span:not(.welcome-kicker):not(.welcome-separator){font-size:15px!important}.welcome-stream-group strong{font-size:17px!important}.welcome-kicker{font-size:12px!important}.welcome-separator{font-size:17px!important}}
+@media(prefers-reduced-motion:reduce){.welcome-stream-track{animation:none!important}.welcome-stream-group[aria-hidden=true]{display:none!important}}
 </style>
 </head>
 <body>
@@ -239,10 +252,10 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
  <section class="welcome-stream" aria-label="Welcome message">
    <div class="welcome-stream-track">
      <div class="welcome-stream-group">
-       <span class="welcome-kicker">WELCOME TO</span><strong>YUSUF83 ADS</strong><span class="welcome-separator" aria-hidden="true">✦</span><span>Ideas meet audiences.</span><span class="welcome-separator" aria-hidden="true">✦</span><span>Where brands connect with opportunity.</span><span class="welcome-separator" aria-hidden="true">✦</span><span>Discover a smarter approach to digital advertising.</span><span class="welcome-separator" aria-hidden="true">✦</span>
+       <span class="welcome-kicker">WELCOME TO</span><strong>YUSUF83 ADS</strong><span class="welcome-separator" aria-hidden="true">✦</span><span>IDEAS MEET AUDIENCES.</span><span class="welcome-separator" aria-hidden="true">✦</span><span>WHERE BRANDS CONNECT WITH OPPORTUNITY.</span><span class="welcome-separator" aria-hidden="true">✦</span><span>DISCOVER A SMARTER APPROACH TO DIGITAL ADVERTISING.</span><span class="welcome-separator" aria-hidden="true">✦</span>
      </div>
      <div class="welcome-stream-group" aria-hidden="true">
-       <span class="welcome-kicker">WELCOME TO</span><strong>YUSUF83 ADS</strong><span class="welcome-separator">✦</span><span>Ideas meet audiences.</span><span class="welcome-separator">✦</span><span>Where brands connect with opportunity.</span><span class="welcome-separator">✦</span><span>Discover a smarter approach to digital advertising.</span><span class="welcome-separator">✦</span>
+       <span class="welcome-kicker">WELCOME TO</span><strong>YUSUF83 ADS</strong><span class="welcome-separator">✦</span><span>IDEAS MEET AUDIENCES.</span><span class="welcome-separator">✦</span><span>WHERE BRANDS CONNECT WITH OPPORTUNITY.</span><span class="welcome-separator">✦</span><span>DISCOVER A SMARTER APPROACH TO DIGITAL ADVERTISING.</span><span class="welcome-separator">✦</span>
      </div>
    </div>
  </section>

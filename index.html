@@ -192,6 +192,16 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
  .platform-card p{font-size:13px!important;margin-bottom:19px!important}
 }
 @media(prefers-reduced-motion:reduce){.platform-card{transition:none}.platform-card:hover{transform:none}}
+
+/* Larger founder portrait with a closer, clearer circular crop */
+.manager-avatar{width:178px!important;height:178px!important;padding:5px!important;overflow:hidden!important;border-radius:50%!important;flex:0 0 178px!important;box-shadow:0 14px 34px rgba(75,48,37,.22)!important}
+.manager-avatar img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 22%!important;border-radius:50%!important;transform:scale(1.22)!important;transform-origin:center 28%!important}
+.executive-main{grid-template-columns:184px minmax(0,1fr)!important;gap:27px!important}
+@media(max-width:680px){
+ .executive-main{grid-template-columns:1fr!important;gap:18px!important}
+ .manager-avatar{width:166px!important;height:166px!important;flex-basis:166px!important}
+ .manager-avatar img{transform:scale(1.24)!important;transform-origin:center 27%!important}
+}
 </style>
 </head>
 <body>

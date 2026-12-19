@@ -237,6 +237,24 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
 @keyframes y83WelcomeFlow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:600px){.welcome-stream{min-height:64px!important;padding:17px 0!important}.welcome-stream-group{gap:18px!important;padding:0 20px!important;font-size:15px!important}.welcome-stream-group>span:not(.welcome-kicker):not(.welcome-separator){font-size:15px!important}.welcome-stream-group strong{font-size:17px!important}.welcome-kicker{font-size:12px!important}.welcome-separator{font-size:17px!important}}
 @media(prefers-reduced-motion:reduce){.welcome-stream-track{animation:none!important}.welcome-stream-group[aria-hidden=true]{display:none!important}}
+
+/* Two-second multicolour glow cycle for the moving welcome text */
+.welcome-stream-group>span,
+.welcome-stream-group strong{
+  animation:y83RainbowGlow 2s linear infinite!important;
+  will-change:filter,text-shadow;
+}
+.welcome-stream-group .welcome-kicker{animation-delay:-.35s!important}
+.welcome-stream-group strong{animation-delay:-.7s!important}
+.welcome-stream-group .welcome-separator{animation-delay:-1.05s!important}
+@keyframes y83RainbowGlow{
+  0%{filter:hue-rotate(0deg) brightness(1);text-shadow:0 0 3px currentColor,0 0 7px currentColor}
+  50%{filter:hue-rotate(180deg) brightness(1.45);text-shadow:0 0 7px currentColor,0 0 16px currentColor}
+  100%{filter:hue-rotate(360deg) brightness(1);text-shadow:0 0 3px currentColor,0 0 7px currentColor}
+}
+@media(prefers-reduced-motion:reduce){
+ .welcome-stream-group>span,.welcome-stream-group strong{animation:none!important;filter:none!important}
+}
 </style>
 </head>
 <body>

@@ -225,36 +225,19 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
 @media(max-width:760px){.footer-main{grid-template-columns:1fr;gap:18px}.footer-intro{max-width:440px}.footer-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.footer-bottom{flex-wrap:wrap;justify-content:flex-start}.floating-support{padding:12px 15px}}
 @media(prefers-reduced-motion:reduce){.support-pulse{animation:none}.floating-support{transition:none}}
 
-/* FINAL FIX: highly visible uppercase animated welcome banner */
-.welcome-stream{display:block!important;min-height:72px!important;padding:20px 0!important;background:#102b4e!important;border:0!important;border-top:2px solid #2d72d2!important;border-bottom:3px solid #2d72d2!important;box-shadow:0 8px 24px rgba(7,25,48,.22)!important;opacity:1!important;visibility:visible!important}
+/* Moving welcome text over a softly colour-shifting illuminated background */
+.welcome-stream{display:block!important;min-height:72px!important;padding:20px 0!important;background:linear-gradient(115deg,#102b4e,#075b79,#176b45,#60408c,#102b4e)!important;background-size:300% 300%!important;animation:y83WelcomeBackground 9s ease-in-out infinite!important;border:0!important;border-top:2px solid #70c8ff!important;border-bottom:3px solid #65d8c2!important;box-shadow:0 8px 28px rgba(7,25,48,.26),0 0 22px rgba(48,160,210,.2)!important;opacity:1!important;visibility:visible!important}
 .welcome-stream:before,.welcome-stream:after{display:none!important}
 .welcome-stream-track{display:flex!important;width:max-content!important;min-width:max-content!important;animation:y83WelcomeFlow 22s linear infinite!important;visibility:visible!important;opacity:1!important}
 .welcome-stream-group{display:flex!important;align-items:center!important;gap:26px!important;padding:0 30px!important;color:#fff!important;font-family:Arial,Helvetica,sans-serif!important;font-size:18px!important;font-weight:900!important;letter-spacing:1.15px!important;text-transform:uppercase!important;white-space:nowrap!important;text-shadow:0 1px 2px #06162b!important}
 .welcome-stream-group>span:not(.welcome-kicker):not(.welcome-separator){color:#fff!important;font-size:18px!important;font-weight:900!important}
 .welcome-stream-group strong{color:#ffe08a!important;font-size:20px!important;font-weight:1000!important;letter-spacing:2px!important}
-.welcome-kicker{color:#8ed4ff!important;font-size:14px!important;font-weight:1000!important;letter-spacing:2px!important}
-.welcome-separator{color:#55dfca!important;font-size:20px!important;font-weight:1000!important}
+.welcome-kicker{color:#d8f3ff!important;font-size:14px!important;font-weight:1000!important;letter-spacing:2px!important}
+.welcome-separator{color:#8ff5df!important;font-size:20px!important;font-weight:1000!important}
 @keyframes y83WelcomeFlow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes y83WelcomeBackground{0%,100%{background-position:0% 50%;filter:brightness(1)}50%{background-position:100% 50%;filter:brightness(1.22)}}
 @media(max-width:600px){.welcome-stream{min-height:64px!important;padding:17px 0!important}.welcome-stream-group{gap:18px!important;padding:0 20px!important;font-size:15px!important}.welcome-stream-group>span:not(.welcome-kicker):not(.welcome-separator){font-size:15px!important}.welcome-stream-group strong{font-size:17px!important}.welcome-kicker{font-size:12px!important}.welcome-separator{font-size:17px!important}}
-@media(prefers-reduced-motion:reduce){.welcome-stream-track{animation:none!important}.welcome-stream-group[aria-hidden=true]{display:none!important}}
-
-/* Two-second multicolour glow cycle for the moving welcome text */
-.welcome-stream-group>span,
-.welcome-stream-group strong{
-  animation:y83RainbowGlow 2s linear infinite!important;
-  will-change:filter,text-shadow;
-}
-.welcome-stream-group .welcome-kicker{animation-delay:-.35s!important}
-.welcome-stream-group strong{animation-delay:-.7s!important}
-.welcome-stream-group .welcome-separator{animation-delay:-1.05s!important}
-@keyframes y83RainbowGlow{
-  0%{filter:hue-rotate(0deg) brightness(1);text-shadow:0 0 3px currentColor,0 0 7px currentColor}
-  50%{filter:hue-rotate(180deg) brightness(1.45);text-shadow:0 0 7px currentColor,0 0 16px currentColor}
-  100%{filter:hue-rotate(360deg) brightness(1);text-shadow:0 0 3px currentColor,0 0 7px currentColor}
-}
-@media(prefers-reduced-motion:reduce){
- .welcome-stream-group>span,.welcome-stream-group strong{animation:none!important;filter:none!important}
-}
+@media(prefers-reduced-motion:reduce){.welcome-stream-track,.welcome-stream{animation:none!important}.welcome-stream-group[aria-hidden=true]{display:none!important}}
 
 /* Animated guiding hands for the three advertiser pathways */
 .audiences #advertisers a.hand-guide-link{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;margin:11px 0;padding:12px 16px;border:1px solid #dce7df;border-radius:13px;background:linear-gradient(105deg,#fff,#f3f8f4);color:#176b45;text-decoration:none;font-weight:800;box-shadow:0 6px 18px rgba(23,59,43,.07);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}

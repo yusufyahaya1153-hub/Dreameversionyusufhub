@@ -212,9 +212,9 @@
   <h2>Administrator sign-in</h2>
   <p class="muted">Campaign records and administrative actions are available only to authorised administrator accounts.</p>
   <div id="dashboardStatus" class="status" role="status" aria-live="polite">Sign in with your authorized manager email and password.</div>
-  <form id="loginForm" autocomplete="on" novalidate>
-    <label for="managerEmail">Email address</label><input class="field" id="managerEmail" type="email" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="username" required>
-    <label for="managerPassword">Password</label><div class="password-entry"><input class="field" id="managerPassword" type="password" autocomplete="current-password" required><button class="btn secondary" id="togglePassword" type="button" aria-controls="managerPassword" aria-pressed="false">Show</button></div>
+  <form id="loginForm" name="manager-login" action="#" method="get" autocomplete="on" novalidate onsubmit="return false;">
+    <label for="managerEmail">Email address</label><input class="field" id="managerEmail" name="username" type="email" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="username" required>
+    <label for="managerPassword">Password</label><div class="password-entry"><input class="field" id="managerPassword" name="password" type="password" autocomplete="current-password" required><button class="btn secondary" id="togglePassword" type="button" aria-controls="managerPassword" aria-pressed="false">Show</button></div>
     <button class="btn" id="loginButton" type="submit">Sign in securely</button>
   </form>
 </section>

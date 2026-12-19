@@ -70,6 +70,32 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
 .side-menu-links a.menu-cta:hover,.side-menu-links a.menu-cta:focus{background:linear-gradient(120deg,#5d3c2d,#34231c);color:#fff!important}
 .manager-avatar img{display:block;width:100%;height:100%;border-radius:50%;border:4px solid #fff;object-fit:cover;object-position:center}
 .manager-profile-card{width:min(390px,92%);padding:24px 25px 21px}.manager-profile-card p{max-width:320px}.profile-details{grid-template-columns:1fr 1fr;gap:12px}.profile-details span{line-height:1.35}.profile-details b{font-size:11px}
+
+/* Homepage manager card: straight, larger, readable and responsive */
+.manager-profile-visual{min-height:0!important;height:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:28px 12px!important;overflow:visible!important}
+.manager-profile-card{width:min(100%,520px)!important;max-width:520px!important;min-height:0!important;padding:34px 34px 30px!important;transform:none!important;rotate:0deg!important;border-radius:30px!important;box-sizing:border-box!important}
+.manager-profile-top{font-size:11px!important;letter-spacing:1.5px!important}
+.manager-avatar{width:148px!important;height:148px!important;margin:28px auto 20px!important}
+.manager-profile-label{display:block!important;font-size:13px!important;letter-spacing:2.2px!important;margin:8px 0 10px!important}
+.manager-profile-card h3{font-size:clamp(30px,4vw,40px)!important;line-height:1.15!important;margin:10px 0 14px!important}
+.manager-profile-card p{font-size:17px!important;line-height:1.75!important;max-width:430px!important;margin:0 auto 22px!important}
+.profile-divider{margin:22px 0!important}
+.profile-details{gap:16px 22px!important}
+.profile-details span{font-size:11px!important;letter-spacing:1.2px!important}
+.profile-details b{font-size:16px!important;line-height:1.4!important;margin-top:6px!important}
+.profile-footer{font-size:14px!important;line-height:1.6!important;margin-top:22px!important;padding-top:16px!important}
+@media(max-width:680px){
+ .manager-profile-visual{padding:20px 8px!important}
+ .manager-profile-card{width:100%!important;padding:27px 22px 24px!important;border-radius:25px!important}
+ .manager-avatar{width:132px!important;height:132px!important;margin:22px auto 17px!important}
+ .manager-profile-top{font-size:9px!important;letter-spacing:1px!important}
+ .manager-profile-label{font-size:11px!important}
+ .manager-profile-card h3{font-size:32px!important}
+ .manager-profile-card p{font-size:16px!important;line-height:1.7!important}
+ .profile-details{gap:14px 12px!important}
+ .profile-details b{font-size:14px!important}
+ .profile-footer{font-size:13px!important}
+}
 </style>
 </head>
 <body>
@@ -128,7 +154,7 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
         </div>
         <div class="profile-footer">Building connections. Creating opportunities. Growing with integrity.</div>
       </article>
-    </div>>
+    </div>
   </section>
   <section class="stats" aria-label="Platform principles">
     <div><b>Trust before reach</b><span>Clear advertising standards</span></div>

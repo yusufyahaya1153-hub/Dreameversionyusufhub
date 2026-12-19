@@ -477,53 +477,49 @@ function eligibleTextNodes(){
  return nodes;
 }
 async function translate(){
- const run=++translationRun, code=lang.value;
- document.documentElement.lang=code;
- document.documentElement.dir=rtlLanguages.has(code)?'rtl':'ltr';
- if(code==='en'){
+  const run=++translationRun, code=lang.value;
+  // Restore original English copy before every language change.
   originals.forEach((value,node)=>{if(node.isConnected)node.nodeValue=value;});
-  languageStatus.textContent='English';
-  return;
- }
- languageStatus.textContent='Preparing translation…';
- const nodes=eligibleTextNodes();
- let completed=0, failed=false, used=0, consecutiveFailures=0, lastFailure='';
- for(const node of nodes){
-  if(run!==translationRun)return;
-  const original=node.nodeValue;
-  if(!original.trim())continue;
-  if(!originals.has(node))originals.set(node,original);
-  const leading=original.match(/^\s*/)?.[0]||'', trailing=original.match(/\s*$/)?.[0]||'';
-  const core=original.slice(leading.length,original.length-trailing.length);
-  if(!core)continue;
-  if(code==='ha'&&ha[core]){node.nodeValue=leading+ha[core]+trailing;completed++;continue;}
-  try{
-   const chunks=splitText(core), translated=[];
-   for(const chunk of chunks){translated.push(await translateChunk(chunk,code,run));used+=chunk.length;}
+  document.documentElement.lang=code;
+  document.documentElement.dir=rtlLanguages.has(code)?'rtl':'ltr';
+  if(code==='en'){languageStatus.textContent='English';return;}
+  languageStatus.textContent='Preparing translation…';
+  const nodes=eligibleTextNodes();
+  let completed=0, failed=false, consecutiveFailures=0, lastFailure='';
+  for(const node of nodes){
    if(run!==translationRun)return;
-   node.nodeValue=leading+translated.join('')+trailing;
-   completed++;
-  }catch(error){
-   if(error.message==='cancelled')return;
-   failed=true;lastFailure=error.message||'translation-unavailable';
-   consecutiveFailures++;
-   if(lastFailure==='daily-limit'||consecutiveFailures>=3)break;
-   continue;
+   const original=originals.has(node)?originals.get(node):node.nodeValue;
+   if(!original.trim())continue;
+   if(!originals.has(node))originals.set(node,original);
+   const leading=original.match(/^\\s*/)?.[0]||'', trailing=original.match(/\\s*$/)?.[0]||'';
+   const core=original.slice(leading.length,original.length-trailing.length);
+   if(!core)continue;
+   if(code==='ha'&&ha[core]){node.nodeValue=leading+ha[core]+trailing;completed++;continue;}
+   try{
+    const translated=[];
+    for(const chunk of splitText(core))translated.push(await translateChunk(chunk,code,run));
+    if(run!==translationRun)return;
+    node.nodeValue=leading+translated.join('')+trailing;
+    completed++;
+   }catch(error){
+    if(error.message==='cancelled')return;
+    failed=true;lastFailure=error.message||'translation-unavailable';
+    consecutiveFailures++;
+    if(lastFailure==='daily-limit'||consecutiveFailures>=3)break;
+    continue;
+   }
+   consecutiveFailures=0;
+   if(completed%8===0)languageStatus.textContent='Translating… '+completed+'/'+nodes.length;
   }
-  consecutiveFailures=0;
-  if(completed%8===0)languageStatus.textContent='Translating… '+completed+'/'+nodes.length;
+  if(run!==translationRun)return;
+  if(failed){
+   const u=dailyUsage();
+   languageStatus.textContent=(lastFailure==='daily-limit'||u.chars>=4400)
+    ?'Free translation limit reached. Some text may remain in English; try again tomorrow.'
+    :'Translation service unavailable ('+lastFailure+'). Please retry later.';
+  }else languageStatus.textContent='Translation ready · '+completed+' text sections';
  }
- if(run!==translationRun)return;
- if(failed){
-  const u=dailyUsage();
-  languageStatus.textContent=(lastFailure==='daily-limit'||u.chars>=4400)
-   ?'Free translation limit reached. Please try again tomorrow.'
-   :'Some sections could not be translated ('+lastFailure+'). Other sections were translated where possible.';
- }else{
-  languageStatus.textContent='Translation ready · '+completed+' text sections';
- }
-}
-lang.addEventListener('change',()=>{
+ lang.addEventListener('change',()=>{
  localStorage.setItem('y83-public-language',lang.value);
  translate();
 });

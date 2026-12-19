@@ -259,6 +259,11 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
 @keyframes y83CongratsSpark{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
 @media(max-width:600px){.y83-congrats-banner{font-size:9px;letter-spacing:.8px;gap:7px;padding:9px 8px;min-height:36px}}
 @media(prefers-reduced-motion:reduce){.y83-congrats-banner,.y83-congrats-banner>span,.y83-congrats-spark{animation:none!important}.y83-congrats-banner>span:nth-child(2){opacity:1}}
+
+/* Widen the manager portrait circle frame without enlarging the portrait itself */
+.manager-avatar{width:172px!important;height:172px!important;flex:0 0 172px!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:6px!important;box-sizing:border-box!important}
+.manager-avatar img{width:136px!important;height:136px!important;flex:0 0 136px!important;object-fit:cover!important;object-position:center center!important;transform:none!important}
+@media(max-width:680px){.manager-avatar{width:164px!important;height:164px!important;flex-basis:164px!important}.manager-avatar img{width:136px!important;height:136px!important;flex-basis:136px!important}}
 </style>
 </head>
 <body>

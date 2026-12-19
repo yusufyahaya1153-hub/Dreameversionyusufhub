@@ -47,3 +47,33 @@ body{margin:0;font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-seri
 @media(max-width:850px){.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.site-header{align-items:flex-start;flex-direction:column;padding:16px 20px}.site-nav{gap:10px 16px}.page-hero{padding:48px 22px 34px}.page-content{padding:34px 20px 65px}.site-footer nav{margin-left:0}.cookie-banner{align-items:flex-start;flex-direction:column}.cookie-actions{width:100%}.cookie-actions button{flex:1}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Shared YUSUF83 warm palette across portal, information and manager pages */
+:root{--ink:#342a26;--muted:#665e5a;--blue:#79513b;--blue-dark:#5d3c2d;--cyan:#a87962;--teal:#79513b;--gold:#a87962;--line:#d4d1ce;--paper:#dfe0de;--navy:#4b3025;--shadow:0 18px 55px rgba(65,43,32,.12)}
+body{background:#dfe0de;color:#342a26}
+.site-header{background:rgba(248,227,233,.97);border-color:#ead3d9}
+.site-brand,.site-brand b{color:#4b3025}
+.site-nav a,.site-footer a{color:#59463e}
+.site-nav a:hover,.site-footer a:hover{color:#79513b}
+.page-hero{background:radial-gradient(circle at 85% 15%,#f4d9e1 0,transparent 28%),linear-gradient(120deg,#f8e3e9,#f2dfe3 58%,#e2e1df);border-color:#d4d1ce}
+.eyebrow{color:#79513b}
+.page-hero h1,.page-content h2,.page-content h3{color:#4b3025}
+.page-hero p,.page-content p,.page-content li{color:#665e5a}
+.page-content{background:#dfe0de}
+.notice{border-color:#d7b9c1;background:#f5e7e9;color:#59463e}
+.grid article,.auth-card,.panel{background:#ececea!important;border-color:#c9c9c6!important}
+.grid article>b{background:#f5e7e9;color:#79513b}
+.button-link,.auth-card button,.btn{background:#79513b;box-shadow:0 8px 20px #79513b2b}
+.button-link:hover,.auth-card button:hover,.btn:hover{background:#5d3c2d}
+.button-link.secondary{background:#f5e7e9;color:#79513b!important}
+.site-footer{background:#4b3025;border-color:#704832}
+.site-footer strong,.site-footer a{color:#f1e7e2}
+.site-footer small{color:#e0cfc5;border-color:#704832}
+.cookie-banner{background:#4b3025}
+.cookie-banner a{color:#f4cbd6}
+.cookie-actions .accept{background:#f4cbd6;color:#4b3025}
+.auth-card label{color:#59463e}
+.auth-card input,.auth-card select,.auth-card textarea,.field{background:#f8f8f7;border-color:#c9c9c6;color:#342a26}
+.auth-card input:focus,.auth-card select:focus,.auth-card textarea:focus,.field:focus{border-color:#79513b;box-shadow:0 0 0 4px #79513b20}
+#status{background:#f5e7e9;color:#59463e}

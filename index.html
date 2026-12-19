@@ -416,7 +416,105 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
 document.getElementById('year').textContent=new Date().getFullYear();(()=>{const open=document.getElementById('menuOpen'),close=document.getElementById('menuClose'),backdrop=document.getElementById('menuBackdrop'),panel=document.getElementById('siteSideMenu');if(!open||!close||!backdrop||!panel)return;function setOpen(v){document.body.classList.toggle('menu-open',v);open.setAttribute('aria-expanded',String(v));panel.setAttribute('aria-hidden',String(!v));if(v)close.focus();else open.focus();}open.addEventListener('click',()=>setOpen(true));close.addEventListener('click',()=>setOpen(false));backdrop.addEventListener('click',()=>setOpen(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open'))setOpen(false);});panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));})();
 (()=>{const root=document.getElementById('featuredCarousel');if(!root)return;const slides=[...root.querySelectorAll('.ad-slide')],dots=[...root.querySelectorAll('.ad-dot')];let current=0,timer=null;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;function show(index){current=(index+slides.length)%slides.length;slides.forEach((s,i)=>{const active=i===current;s.classList.toggle('is-active',active);s.setAttribute('aria-hidden',String(!active));});dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===current)));}function stop(){if(timer)clearInterval(timer);timer=null;}function start(){stop();if(!reduced&&!document.hidden)timer=setInterval(()=>show(current+1),4800);}root.querySelector('.prev').addEventListener('click',()=>{show(current-1);start();});root.querySelector('.next').addEventListener('click',()=>{show(current+1);start();});dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);start();}));root.addEventListener('mouseenter',stop);root.addEventListener('mouseleave',start);root.addEventListener('focusin',stop);root.addEventListener('focusout',start);document.addEventListener('visibilitychange',()=>document.hidden?stop():start());let touchX=0;root.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;},{passive:true});root.addEventListener('touchend',e=>{const delta=e.changedTouches[0].clientX-touchX;if(Math.abs(delta)>45){show(current+(delta<0?1:-1));start();}},{passive:true});start();})();
 
-(()=>{const theme=document.getElementById('publicTheme'),lang=document.getElementById('publicLanguage');if(!theme||!lang)return;const savedTheme=localStorage.getItem('y83-public-theme')||'system';theme.value=savedTheme;function applyTheme(){const dark=theme.value==='dark'||(theme.value==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.body.classList.toggle('theme-dark-public',dark);localStorage.setItem('y83-public-theme',theme.value);}theme.addEventListener('change',applyTheme);applyTheme();const activeLanguages=['en','ha'];[...lang.options].forEach(option=>{if(!activeLanguages.includes(option.value)){option.disabled=true;if(!option.textContent.includes('coming soon'))option.textContent+=' — coming soon';}});const savedLang=localStorage.getItem('y83-public-language')||'en';lang.value=activeLanguages.includes(savedLang)?savedLang:'en';if(!activeLanguages.includes(savedLang))localStorage.setItem('y83-public-language','en');const ha={'Home':'Gida','Platform':'Dandali','For advertisers':'Ga masu talla','For publishers':'Ga masu wallafa','About':'Game da mu','Advertise with us':'Yi talla tare da mu','Featured Advertisements':'Tallace-tallace na musamman','Five featured creative examples · automatic slideshow':'Misalan tallace-tallace guda biyar · suna canzawa kai tsaye','YOUR WORLD OF ADVERTISING':'DUNIYAR TALLANKA','Turn attention into meaningful connections.':'Ka sa kowace alaƙa ta zama mai amfani.','Explore advertising':'Duba hanyoyin talla','Explore publisher programme':'Duba shirin masu wallafa','THE PLATFORM':'DANDALIN TALLA','Everything starts with a better connection.':'Komai yana farawa da kyakkyawar alaƙa.','FOR ADVERTISERS':'GA MASU TALLA','FOR PUBLISHERS':'GA MASU WALLAFA','Support Center':'Cibiyar Taimako','Frequently Asked Questions':'Tambayoyi da Amsoshi','Contact Us':'Tuntube Mu','Manager Dashboard':'Dashboard na Mai Gudanarwa'};const originals=new Map();function translate(){if(lang.value!=='ha'){document.documentElement.lang='en';document.querySelectorAll('[data-y83-original]').forEach(el=>{el.textContent=el.getAttribute('data-y83-original');});return;}document.documentElement.lang='ha';const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){const parent=node.parentElement;if(!parent||['SCRIPT','STYLE','SELECT','OPTION'].includes(parent.tagName))continue;const raw=node.nodeValue.trim();if(!raw)continue;if(!originals.has(node))originals.set(node,raw);const translated=ha[originals.get(node)];if(translated)node.nodeValue=node.nodeValue.replace(raw,translated);}}lang.addEventListener('change',()=>{if(!activeLanguages.includes(lang.value)){lang.value='en';return;}localStorage.setItem('y83-public-language',lang.value);translate();});translate();})();
+(()=>{const theme=document.getElementById('publicTheme'),lang=document.getElementById('publicLanguage');if(!theme||!lang)return;const savedTheme=localStorage.getItem('y83-public-theme')||'system';theme.value=savedTheme;function applyTheme(){const dark=theme.value==='dark'||(theme.value==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.body.classList.toggle('theme-dark-public',dark);localStorage.setItem('y83-public-theme',theme.value);}theme.addEventListener('change',applyTheme);applyTheme();
+const languageStatus=document.createElement('span');
+languageStatus.id='y83-language-status';
+languageStatus.setAttribute('role','status');
+languageStatus.setAttribute('aria-live','polite');
+languageStatus.style.cssText='font-size:11px;max-width:220px;color:var(--muted,#667085);';
+lang.insertAdjacentElement('afterend',languageStatus);
+const languageCodes={fil:'tl',zh:'zh-CN'};
+const rtlLanguages=new Set(['ar','he','fa','ur','ps','ku']);
+const ha={'Home':'Gida','Platform':'Dandali','For advertisers':'Ga masu talla','For publishers':'Ga masu wallafa','About':'Game da mu','Advertise with us':'Yi talla tare da mu','Featured Advertisements':'Tallace-tallace na musamman','Five featured creative examples · automatic slideshow':'Misalan tallace-tallace guda biyar · suna canzawa kai tsaye','YOUR WORLD OF ADVERTISING':'DUNIYAR TALLANKA','Turn attention into meaningful connections.':'Ka sa kowace alaƙa ta zama mai amfani.','Explore advertising':'Duba hanyoyin talla','Explore publisher programme':'Duba shirin masu wallafa','THE PLATFORM':'DANDALIN TALLA','Everything starts with a better connection.':'Komai yana farawa da kyakkyawar alaƙa.','FOR ADVERTISERS':'GA MASU TALLA','FOR PUBLISHERS':'GA MASU WALLAFA','Support Center':'Cibiyar Taimako','Frequently Asked Questions':'Tambayoyi da Amsoshi','Contact Us':'Tuntube Mu','Manager Dashboard':'Dashboard na Mai Gudanarwa'};
+const originals=new Map();
+let translationRun=0;
+const cacheKey='y83-translation-cache-v1';
+const usageKey='y83-translation-usage-v1';
+function readCache(){try{return JSON.parse(localStorage.getItem(cacheKey)||'{}');}catch{return {};}}
+function saveCache(cache){try{const entries=Object.entries(cache);localStorage.setItem(cacheKey,JSON.stringify(Object.fromEntries(entries.slice(-350))));}catch{}}
+function dailyUsage(){try{const d=JSON.parse(localStorage.getItem(usageKey)||'{}');const today=new Date().toISOString().slice(0,10);return d.date===today?d:{date:today,chars:0};}catch{return {date:new Date().toISOString().slice(0,10),chars:0};}}
+function setUsage(u){try{localStorage.setItem(usageKey,JSON.stringify(u));}catch{}}
+function splitText(value,max=320){const chunks=[];let rest=value;while(rest.length>max){let cut=rest.lastIndexOf(' ',max);if(cut<Math.floor(max*.55))cut=max;chunks.push(rest.slice(0,cut));rest=rest.slice(cut);}if(rest)chunks.push(rest);return chunks;}
+async function translateChunk(text,code,run){
+ const cache=readCache(), key=code+'|'+text;
+ if(cache[key])return cache[key];
+ const usage=dailyUsage();
+ if(usage.chars+text.length>4400)throw new Error('daily-limit');
+ const pair='en|'+(languageCodes[code]||code);
+ const url='https://api.mymemory.translated.net/get?'+new URLSearchParams({q:text,langpair:pair});
+ const response=await fetch(url,{headers:{Accept:'application/json'}});
+ if(!response.ok)throw new Error('network');
+ const data=await response.json();
+ if(run!==translationRun)throw new Error('cancelled');
+ if(data.quotaFinished||data.responseStatus!==200||!data.responseData?.translatedText)throw new Error(data.quotaFinished?'daily-limit':'unavailable');
+ const result=data.responseData.translatedText;
+ if(result===text)throw new Error('unavailable');
+ cache[key]=result;saveCache(cache);
+ usage.chars+=text.length;setUsage(usage);
+ return result;
+}
+function eligibleTextNodes(){
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];let node;
+ while((node=walker.nextNode())){
+  const p=node.parentElement;
+  if(!p||['SCRIPT','STYLE','SELECT','OPTION','NOSCRIPT','CODE','PRE','TEXTAREA','INPUT'].includes(p.tagName)||p.isContentEditable)continue;
+  if(p.closest('[data-no-translate],script,style,select,textarea,input,button[aria-label]'))continue;
+  const value=node.nodeValue;
+  if(!value.trim()||/https?:\/\/|\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i.test(value))continue;
+  nodes.push(node);
+ }
+ return nodes;
+}
+async function translate(){
+ const run=++translationRun, code=lang.value;
+ document.documentElement.lang=code;
+ document.documentElement.dir=rtlLanguages.has(code)?'rtl':'ltr';
+ if(code==='en'){
+  originals.forEach((value,node)=>{if(node.isConnected)node.nodeValue=value;});
+  languageStatus.textContent='English';
+  return;
+ }
+ languageStatus.textContent='Preparing translation…';
+ const nodes=eligibleTextNodes();
+ let completed=0, failed=false, used=0;
+ for(const node of nodes){
+  if(run!==translationRun)return;
+  const original=node.nodeValue;
+  if(!original.trim())continue;
+  if(!originals.has(node))originals.set(node,original);
+  const leading=original.match(/^\s*/)?.[0]||'', trailing=original.match(/\s*$/)?.[0]||'';
+  const core=original.slice(leading.length,original.length-trailing.length);
+  if(!core)continue;
+  if(code==='ha'&&ha[core]){node.nodeValue=leading+ha[core]+trailing;completed++;continue;}
+  try{
+   const chunks=splitText(core), translated=[];
+   for(const chunk of chunks){translated.push(await translateChunk(chunk,code,run));used+=chunk.length;}
+   if(run!==translationRun)return;
+   node.nodeValue=leading+translated.join('')+trailing;
+   completed++;
+  }catch(error){
+   if(error.message==='cancelled')return;
+   failed=true;
+   break;
+  }
+  if(completed%8===0)languageStatus.textContent='Translating… '+completed+'/'+nodes.length;
+ }
+ if(run!==translationRun)return;
+ if(failed){
+  const u=dailyUsage();
+  languageStatus.textContent=u.chars>=4400?'Daily free translation allowance reached. Try again tomorrow.':'Some text could not be translated. Check your connection or try again.';
+ }else{
+  languageStatus.textContent='Translation ready · '+completed+' text sections';
+ }
+}
+lang.addEventListener('change',()=>{
+ localStorage.setItem('y83-public-language',lang.value);
+ translate();
+});
+const savedLang=localStorage.getItem('y83-public-language')||'en';
+lang.value=[...lang.options].some(o=>o.value===savedLang)?savedLang:'en';
+translate();})();
 </script>
 </body></html>
 <style>

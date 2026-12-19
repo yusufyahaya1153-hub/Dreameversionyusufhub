@@ -149,6 +149,33 @@ body{background:#dfe0de!important;color:#342a26}
 .theme-dark .field,.theme-dark .campaign-meta div,.theme-dark .action-box{background:#282522!important;color:#f2e9e4!important;border-color:#5a514b!important}
 .theme-dark .muted{color:#d0c4bc!important}
 @media(max-width:700px){.dashboard-preferences{background:#f8e3e9}.dashboard-preferences select{min-width:120px}}
+
+/* Manager dashboard: clean enterprise workspace */
+:root{--ink:#17263b;--muted:#64748b;--navy:#14263d;--blue:#2563eb;--blue-dark:#1d4ed8;--teal:#0f766e;--gold:#c49a55;--line:#e2e8f0;--paper:#f4f7fb}
+body{background:#f4f7fb!important;color:#17263b}
+.site-header{background:#fff!important;border-color:#e2e8f0!important}
+.page-hero{background:linear-gradient(120deg,#f8fbff,#edf3fb 70%,#e8f0fa)!important}
+.page-hero h1,.dashboard .panel h2,.dashboard .ad-row h3{color:#14263d!important}
+.dashboard>.panel,.dashboard .panel:not(:first-child),.dashboard #loginPanel{background:#fff!important;border:1px solid #e2e8f0!important;box-shadow:0 8px 26px rgba(20,38,61,.055)}
+.dashboard #dashPanel>.panel:first-child{background:linear-gradient(120deg,#14263d,#1e4267 72%,#2563eb)!important;border:0!important;color:#fff}
+.dashboard #dashPanel .panel:first-child h2{color:#fff!important}
+.dashboard #dashPanel .panel:first-child .muted{color:#dbeafe!important}
+.dashboard #stats .stat{background:#ffffff18!important;border-color:#ffffff35!important}
+.dashboard #stats .stat b{color:#fff!important}.dashboard #stats .stat span{color:#dbeafe!important}
+.dashboard .btn{background:#2563eb!important}.dashboard .btn:hover{background:#1d4ed8!important}
+.dashboard .btn.secondary{background:#eff6ff!important;color:#1d4ed8!important}
+.dashboard .tag{background:#eff6ff!important;color:#1d4ed8!important}
+.dashboard .field{background:#fff!important;border-color:#cbd5e1!important;color:#17263b!important}
+.dashboard .status{background:#fffbeb!important;color:#92400e!important;border-color:#fde68a!important}
+.dashboard .status.good{background:#ecfdf5!important;color:#166534!important;border-color:#bbf7d0!important}
+.dashboard .status.error{background:#fef2f2!important;color:#991b1b!important;border-color:#fecaca!important}
+.dashboard-preferences label{color:#334155!important}
+.dashboard-preferences select:focus,.field:focus{outline:2px solid #2563eb!important}
+.theme-dark{background:#0f172a!important;color:#e2e8f0!important}
+.theme-dark .panel,.theme-dark .field,.theme-dark .dashboard-preferences select{background:#1e293b!important;color:#e2e8f0!important;border-color:#334155!important}
+.theme-dark .panel h2,.theme-dark .ad-row h3,.theme-dark #loginForm label{color:#e2e8f0!important}
+.theme-dark .site-header,.theme-dark .site-footer{background:#17263b!important;color:#e2e8f0!important}
+
 </style>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm";

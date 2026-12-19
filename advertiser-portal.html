@@ -64,7 +64,8 @@
 <section class="tracking-dashboard" id="advertiserDashboard">
  <div class="tracking-head"><div><h2>My campaign dashboard</h2><p class="small-copy">Duba bukatar tallan da ka aika, matsayin amincewa, farashi da bayanan biyan kuɗi.</p></div><span class="preview-chip">Private tracking</span></div>
  <form class="tracking-form" id="trackingForm">
-  <input id="trackingCodeInput" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="64" placeholder="Enter your 64-character private tracking code" aria-label="Private campaign tracking code" required>
+  <input id="trackingCodeInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="64" placeholder="Enter your 5-digit tracking code" aria-label="Campaign tracking code" required>
+  <input id="trackingPhoneInput" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone number used for submission (required for 5-digit code)" aria-label="Phone number used for campaign submission">
   <button type="submit" id="trackingButton">View my campaign</button>
  </form>
  <div class="tracking-result" id="trackingResult" aria-live="polite"><p class="small-copy">Bayan ka aika bukatar talla, saka tracking code ɗinka a nan domin ganin duk bayanan da ka tura da duk wani sabon mataki daga manaja.</p></div>

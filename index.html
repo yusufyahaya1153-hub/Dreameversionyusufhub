@@ -236,6 +236,16 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
   </nav>
   <button class="menu-trigger" id="menuOpen" type="button" aria-controls="siteSideMenu" aria-expanded="false"><span class="hamb" aria-hidden="true">☰</span><span class="menu-word">Menu</span></button>
 </header>
+ <section class="welcome-stream" aria-label="Welcome message">
+   <div class="welcome-stream-track">
+     <div class="welcome-stream-group">
+       <span class="welcome-kicker">WELCOME TO</span><strong>YUSUF83 ADS</strong><span class="welcome-separator" aria-hidden="true">✦</span><span>Ideas meet audiences.</span><span class="welcome-separator" aria-hidden="true">✦</span><span>Where brands connect with opportunity.</span><span class="welcome-separator" aria-hidden="true">✦</span><span>Discover a smarter approach to digital advertising.</span><span class="welcome-separator" aria-hidden="true">✦</span>
+     </div>
+     <div class="welcome-stream-group" aria-hidden="true">
+       <span class="welcome-kicker">WELCOME TO</span><strong>YUSUF83 ADS</strong><span class="welcome-separator">✦</span><span>Ideas meet audiences.</span><span class="welcome-separator">✦</span><span>Where brands connect with opportunity.</span><span class="welcome-separator">✦</span><span>Discover a smarter approach to digital advertising.</span><span class="welcome-separator">✦</span>
+     </div>
+   </div>
+ </section>
 <section class="ad-showcase" aria-label="Featured advertisements">
   <div class="ad-showcase-head"><h2>Featured Advertisements</h2><span>Five featured creative examples · automatic slideshow</span></div>
   <div class="ad-carousel" id="featuredCarousel" aria-roledescription="carousel" aria-label="Featured advertisement examples">
@@ -403,4 +413,19 @@ document.getElementById('year').textContent=new Date().getFullYear();(()=>{const
  .executive-facts-four b{font-size:12px!important}
 }
 
+
+/* Premium moving welcome message stream */
+.welcome-stream{position:relative;overflow:hidden;isolation:isolate;padding:13px 0;background:linear-gradient(105deg,#3b2922 0%,#654431 42%,#8a6240 72%,#4b3025 100%);border-top:1px solid #ffffff24;border-bottom:1px solid #e8c7cb66;box-shadow:0 8px 22px rgba(53,36,27,.12)}
+.welcome-stream:before,.welcome-stream:after{content:"";position:absolute;z-index:2;top:0;bottom:0;width:42px;pointer-events:none}
+.welcome-stream:before{left:0;background:linear-gradient(90deg,#3b2922,transparent)}
+.welcome-stream:after{right:0;background:linear-gradient(270deg,#4b3025,transparent)}
+.welcome-stream-track{display:flex;width:max-content;animation:y83WelcomeFlow 34s linear infinite;will-change:transform}
+.welcome-stream-group{display:flex;flex:0 0 auto;align-items:center;gap:23px;padding:0 22px;color:#fff8f3;font-size:12px;letter-spacing:.35px;white-space:nowrap}
+.welcome-stream-group strong{font-size:13px;letter-spacing:1.7px;color:#f3d9d8}
+.welcome-kicker{font-size:9px;font-weight:900;letter-spacing:2px;color:#e9c7cb}
+.welcome-separator{font-size:12px;color:#e9c7cb}
+.welcome-stream:hover .welcome-stream-track{animation-play-state:paused}
+@keyframes y83WelcomeFlow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:600px){.welcome-stream{padding:12px 0}.welcome-stream-group{gap:16px;font-size:11px;padding:0 16px}.welcome-stream-group strong{font-size:12px}.welcome-stream:before,.welcome-stream:after{width:22px}}
+@media(prefers-reduced-motion:reduce){.welcome-stream{overflow-x:auto}.welcome-stream-track{animation:none}.welcome-stream-group[aria-hidden="true"]{display:none}}
 </style>

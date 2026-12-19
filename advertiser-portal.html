@@ -154,8 +154,9 @@ function renderCampaign(c){
 async function checkCampaign(code,phone){
  const clean=String(code||'').trim().toLowerCase();
  const phoneValue=String(phone||'').trim();
- if(!/^\\d{5}$/.test(clean)){trackingResult.replaceChildren();addText(trackingResult,'p','Please enter your five-digit tracking code.','tracking-error');return;}
- if(phoneValue.replace(/\\D/g,'').length<7){trackingResult.replaceChildren();addText(trackingResult,'p','Enter the phone number you used when submitting the campaign.','tracking-error');return;}
+ const isShort=/^\\d{5}$/.test(clean), isLegacy=/^[0-9a-f]{64}$/.test(clean);
+ if(!isShort&&!isLegacy){trackingResult.replaceChildren();addText(trackingResult,'p','Enter your five-digit tracking code. Older 64-character codes are also accepted.','tracking-error');return;}
+ if(isShort&&phoneValue.replace(/\\D/g,'').length<7){trackingResult.replaceChildren();addText(trackingResult,'p','Enter the phone number you used when submitting the campaign.','tracking-error');return;}
  trackingButton.disabled=true;trackingButton.textContent='CHECKING…';trackingResult.replaceChildren();addText(trackingResult,'p','Ana duba bayanan kamfen ɗinka…','small-copy');
  try{
   const response=await fetch(TRACK_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms','Authorization':'Bearer sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms'},body:JSON.stringify({tracking_code:clean,phone_whatsapp:phoneValue})});

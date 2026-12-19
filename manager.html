@@ -176,6 +176,11 @@
 }
 </style>
 
+<style id="y83-login-state-fix">
+#loginPanel[hidden],#dashPanel[hidden]{display:none!important}
+#loginButton[aria-busy="true"]{opacity:.8;cursor:wait}
+#dashboardStatus{display:block!important;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 <header class="site-header"><a class="site-brand" href="index.html" aria-label="YUSUF83 Ads home"><img class="brand-mark" src="assets/yusuf83-icon.svg" alt="YUSUF83 Ads"></a><nav class="site-nav"><a href="index.html">Public site</a><a href="advertise.html">Advertise</a><a href="advertiser-portal.html">Advertiser Portal</a></nav><div class="dashboard-preferences" aria-label="Dashboard preferences"><label for="themeSelect">Theme</label><select id="themeSelect" aria-label="Choose theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select><label for="languageSelect">Language</label><select id="languageSelect" aria-label="Choose dashboard language"><option value="en">English</option><option value="ha">Hausa</option><option value="fr">Français</option><option value="ar">العربية</option><option value="es">Español</option><option value="pt">Português</option><option value="sw">Kiswahili</option><option value="hi">हिन्दी</option><option value="zh">中文</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="el">Ελληνικά</option><option value="he">עברית</option><option value="fa">فارسی</option><option value="ur">اردو</option><option value="bn">বাংলা</option><option value="pa">ਪੰਜਾਬੀ</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="fil">Filipino</option><option value="am">አማርኛ</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="zu">isiZulu</option><option value="xh">isiXhosa</option><option value="af">Afrikaans</option><option value="so">Soomaali</option><option value="rw">Kinyarwanda</option><option value="ne">नेपाली</option><option value="si">සිංහල</option><option value="km">ខ្មែរ</option><option value="lo">ລາວ</option><option value="my">မြန်မာ</option><option value="ps">پښتو</option><option value="ku">Kurdî</option><option value="az">Azərbaycan dili</option><option value="ka">ქართული</option><option value="hy">Հայերեն</option><option value="sr">Српски</option><option value="hr">Hrvatski</option><option value="cs">Čeština</option><option value="sk">Slovenčina</option><option value="hu">Magyar</option><option value="ro">Română</option><option value="bg">Български</option><option value="et">Eesti</option><option value="lv">Latviešu</option><option value="lt">Lietuvių</option><option value="is">Íslenska</option><option value="ga">Gaeilge</option><option value="cy">Cymraeg</option><option value="eu">Euskara</option><option value="ca">Català</option><option value="gl">Galego</option><option value="sq">Shqip</option><option value="mk">Македонски</option><option value="bs">Bosanski</option><option value="sl">Slovenščina</option><option value="mg">Malagasy</option><option value="ny">Chichewa</option><option value="sn">ChiShona</option><option value="st">Sesotho</option><option value="tn">Setswana</option><option value="wo">Wolof</option><option value="kk">Қазақша</option><option value="uz">O‘zbek</option><option value="mn">Монгол</option><option value="la">Latina</option></select></div></header>
@@ -398,17 +403,36 @@ async function loadQueue(){
 }
 $("togglePassword").addEventListener("click",()=>{const input=$("managerPassword"),show=input.type==="password";input.type=show?"text":"password";$("togglePassword").textContent=show?"Hide":"Show";$("togglePassword").setAttribute("aria-pressed",String(show));});
 $("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();$("loginButton").disabled=true;$("loginButton").textContent="Connecting…";message("Connecting securely to the manager account…");
+ e.preventDefault();
+ const button=$("loginButton"), email=$("managerEmail").value.trim(), password=$("managerPassword").value;
+ if(!email||!password){message("Enter your administrator email and password.","error");return;}
+ button.disabled=true;button.textContent="Checking account…";button.setAttribute("aria-busy","true");
+ message("Step 1 of 2: Verifying your administrator account. Please wait…");
  try{
-  const {data,error}=await supabase.auth.signInWithPassword({email:$("managerEmail").value.trim(),password:$("managerPassword").value});
-  if(error) throw error;
-  if(!data.session) throw new Error("Sign-in did not return a valid session.");
+  const auth=await supabase.auth.signInWithPassword({email,password});
+  if(auth.error) throw new Error("Sign-in failed: "+auth.error.message);
+  if(!auth.data?.session?.access_token) throw new Error("The account was accepted but no secure session was returned. Please try again.");
+  message("Step 2 of 2: Checking administrator permission and loading campaigns…");
   const result=await managerRequest({action:"list"});
-  submissions=result.submissions||[];loginPanel.hidden=true;dashPanel.hidden=false;
-  $("welcome").textContent="Signed in as "+(data.user.email||"authorized manager");
-  stats();render();message("Manager access verified. Live queue connected.","good");
- }catch(err){await supabase.auth.signOut();message(err.message||"Sign-in failed. Check your credentials and administrator access.","error");}
- finally{$("loginButton").disabled=false;$("loginButton").textContent=translations[$("languageSelect").value]?.signinBtn||translations.en.signinBtn;}
+  submissions=Array.isArray(result.submissions)?result.submissions:[];
+  loginPanel.hidden=true;loginPanel.style.display="none";
+  dashPanel.hidden=false;dashPanel.style.display="block";
+  $("welcome").textContent="Signed in as "+(auth.data.user?.email||email);
+  stats();render();message("Success — Manager Dashboard is open and campaign records are loaded.","good");
+  $("dashPanel").scrollIntoView({behavior:"smooth",block:"start"});
+  $("managerPassword").value="";
+ }catch(err){
+  const detail=String(err?.message||"Unknown sign-in error");
+  message("Dashboard could not open: "+detail,"error");
+  // Keep the authenticated session if the campaign API failed, so the exact
+  // permission/network error remains visible and can be diagnosed.
+  if(/invalid.*credentials|email not confirmed|user not found/i.test(detail)){
+    await supabase.auth.signOut();
+  }
+ }finally{
+  button.disabled=false;button.removeAttribute("aria-busy");
+  button.textContent=translations[$("languageSelect").value]?.signinBtn||translations.en.signinBtn;
+ }
 });
 $("refreshButton").addEventListener("click",loadQueue);
 $("logoutButton").addEventListener("click",async()=>{await supabase.auth.signOut();submissions=[];dashPanel.hidden=true;loginPanel.hidden=false;$("submissionList").innerHTML="";message("You have signed out securely.");});

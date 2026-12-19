@@ -117,6 +117,7 @@ syncCountryFromPhone();
 
 const trackingForm=document.getElementById('trackingForm');
 const trackingInput=document.getElementById('trackingCodeInput');
+const trackingPhoneInput=document.getElementById('trackingPhoneInput');
 const trackingButton=document.getElementById('trackingButton');
 const trackingResult=document.getElementById('trackingResult');
 const TRACK_URL='https://yibyxhikvmiqlshrlhfz.supabase.co/functions/v1/track-advertiser-campaign';
@@ -149,22 +150,26 @@ function renderCampaign(c){
  }
  addText(card,'p','Ka ci gaba da adana tracking code ɗinka. Kada ka raba shi da wasu.');
 }
-async function checkCampaign(code){
+async function checkCampaign(code,phone){
  const clean=String(code||'').trim().toLowerCase();
- if(!/^[0-9a-f]{64}$/.test(clean)){trackingResult.replaceChildren();addText(trackingResult,'p','Please enter the complete 64-character tracking code.','tracking-error');return;}
+ const phoneValue=String(phone||'').trim();
+ if(!/^\\d{5}$/.test(clean)){trackingResult.replaceChildren();addText(trackingResult,'p','Please enter your five-digit tracking code.','tracking-error');return;}
+ if(phoneValue.replace(/\\D/g,'').length<7){trackingResult.replaceChildren();addText(trackingResult,'p','Enter the phone number you used when submitting the campaign.','tracking-error');return;}
  trackingButton.disabled=true;trackingButton.textContent='CHECKING…';trackingResult.replaceChildren();addText(trackingResult,'p','Ana duba bayanan kamfen ɗinka…','small-copy');
  try{
-  const response=await fetch(TRACK_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms','Authorization':'Bearer sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms'},body:JSON.stringify({tracking_code:clean})});
+  const response=await fetch(TRACK_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms','Authorization':'Bearer sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms'},body:JSON.stringify({tracking_code:clean,phone_whatsapp:phoneValue})});
   const result=await response.json().catch(()=>({}));
   if(!response.ok||!result.ok)throw new Error(result.error||'Unable to retrieve this campaign.');
   sessionStorage.setItem('y83_advertiser_tracking_code',clean);
+  sessionStorage.setItem('y83_advertiser_tracking_phone',phoneValue);
   renderCampaign(result.campaign);
  }catch(error){trackingResult.replaceChildren();addText(trackingResult,'p',error.message||'Unable to retrieve campaign status.','tracking-error');}
  finally{trackingButton.disabled=false;trackingButton.textContent='View my campaign';}
 }
-trackingForm.addEventListener('submit',e=>{e.preventDefault();checkCampaign(trackingInput.value);});
+trackingForm.addEventListener('submit',e=>{e.preventDefault();checkCampaign(trackingInput.value,trackingPhoneInput.value);});
 const savedTrackingCode=sessionStorage.getItem('y83_advertiser_tracking_code');
-if(savedTrackingCode){trackingInput.value=savedTrackingCode;checkCampaign(savedTrackingCode);}
+const savedTrackingPhone=sessionStorage.getItem('y83_advertiser_tracking_phone');
+if(savedTrackingCode&&savedTrackingPhone){trackingInput.value=savedTrackingCode;trackingPhoneInput.value=savedTrackingPhone;checkCampaign(savedTrackingCode,savedTrackingPhone);}
 
 const message=document.getElementById('formMessage');
 function showMessage(text,type){message.textContent=text;message.className='form-message show '+type;}
@@ -202,13 +207,14 @@ form.addEventListener('submit',async(event)=>{
   if(!response.ok||!result.ok) throw new Error(result.error||'We could not submit your request. Please try again.');
   form.reset();country.value='Nigeria';phonePicker.setCountry('ng');
   trackingInput.value=result.tracking_code||'';
-  if(result.tracking_code){sessionStorage.setItem('y83_advertiser_tracking_code',result.tracking_code);setTimeout(()=>checkCampaign(result.tracking_code),150);}
+  trackingPhoneInput.value=payload.phone_whatsapp;
+  if(result.tracking_code){sessionStorage.setItem('y83_advertiser_tracking_code',result.tracking_code);sessionStorage.setItem('y83_advertiser_tracking_phone',payload.phone_whatsapp);setTimeout(()=>checkCampaign(result.tracking_code,payload.phone_whatsapp),150);}
   message.innerHTML='';
   const heading=document.createElement('strong');heading.textContent='Request received successfully!';
   const text=document.createElement('p');text.textContent=result.message||'Your campaign is now waiting for review.';
-  const codeLabel=document.createElement('p');codeLabel.textContent='YOUR PRIVATE TRACKING CODE';
-  const code=document.createElement('code');code.textContent=result.tracking_code;code.style.cssText='display:block;overflow-wrap:anywhere;padding:12px;background:#fff;border:1px dashed #16803c;border-radius:8px;font-size:12px;user-select:all';
-  const note=document.createElement('p');note.textContent='Copy and save this code. You will need it to check your campaign status. Do not share it publicly.';
+  const codeLabel=document.createElement('p');codeLabel.textContent='YOUR 5-DIGIT TRACKING CODE';
+  const code=document.createElement('code');code.textContent='Y83-'+result.tracking_code;code.style.cssText='display:block;overflow-wrap:anywhere;padding:12px;background:#fff;border:1px dashed #16803c;border-radius:8px;font-size:20px;font-weight:800;letter-spacing:2px;user-select:all';
+  const note=document.createElement('p');note.textContent='Save this five-digit code. To view your campaign later, enter this code together with the same phone number you used in your submission.';
   message.append(heading,text,codeLabel,code,note);message.className='form-message show success';
  }catch(error){showMessage(error.message||'Network error. Please check your connection and retry.','error');}
  finally{button.disabled=false;button.textContent='SUBMIT CAMPAIGN REQUEST →';}

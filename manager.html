@@ -97,6 +97,58 @@
 #dashPanel .panel:first-child h2{color:#fff}#dashPanel .panel:first-child .muted{color:#e0e8ff}
 #stats .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}#stats .stat b{color:#fff}#stats .stat span{color:#e0e8ff}
 .campaign-card{border-top:1px solid var(--line);padding:20px 0}.campaign-card h3{margin:4px 0 8px;color:var(--navy)}.campaign-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:12px 0}.campaign-meta div{background:#f6f8ff;padding:10px;border-radius:9px;overflow-wrap:anywhere}.campaign-meta strong{display:block;font-size:11px;color:#66758b;text-transform:uppercase;margin-bottom:3px}.campaign-details{white-space:pre-wrap;overflow-wrap:anywhere}.action-box{background:#f7f9ff;border:1px solid #e2e8fa;padding:14px;border-radius:12px;margin-top:14px}.action-box h4{margin:0 0 8px}.action-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.action-grid .field{box-sizing:border-box;margin:4px 0}.campaign-card a{overflow-wrap:anywhere}.tag.status-tag{background:#eaf0ff;color:#2447a8}.empty-state{padding:25px;text-align:center;color:var(--muted)}
+
+/* FINAL MANAGER DASHBOARD PALETTE — pink header, cement workspace, brown controls */
+:root{--ink:#342a26;--muted:#665e5a;--navy:#4b3025;--blue:#79513b;--blue-dark:#5d3c2d;--teal:#79513b;--gold:#a87962;--line:#cfcecb;--paper:#dfe0de}
+body{background:#dfe0de!important;color:#342a26}
+.site-header{background:#f8e3e9!important;border-bottom:1px solid #e8cfd6!important;color:#4b3025}
+.site-brand{color:#4b3025!important}
+.site-nav a{color:#59463e!important}
+.site-nav a:hover{color:#79513b!important}
+.dashboard-preferences label{color:#4b3025!important}
+.dashboard-preferences select{background:#fffaf9!important;color:#4b3025!important;border-color:#d9c7c2!important}
+.ad-showcase{background:#dfe0de}
+.ad-showcase-head h2{color:#4b3025!important}
+.page-hero{background:linear-gradient(120deg,#f8e3e9 0%,#f1e2e4 48%,#dfe0de 100%)!important;border-color:#d5c7c7!important}
+.page-hero .eyebrow{color:#79513b!important}
+.page-hero h1{color:#4b3025!important}
+.page-hero p{color:#665e5a!important}
+.dashboard{background:transparent}
+.dashboard>.panel,#loginPanel,.dashboard #dashPanel>section.panel{background:#ececea!important;border:1px solid #c9c9c6!important;border-radius:20px!important;box-shadow:0 12px 30px rgba(75,48,37,.09)!important;color:#342a26}
+.dashboard .panel h2,.dashboard #loginPanel h2,.dashboard .ad-row h3,.campaign-card h3{color:#4b3025!important}
+.dashboard .muted{color:#665e5a!important}
+#dashPanel>.panel:first-child,#dashPanel .panel:first-child{background:linear-gradient(125deg,#4b3025,#79513b 78%)!important;color:#fff!important;border:0!important}
+#dashPanel>.panel:first-child h2,#dashPanel .panel:first-child h2{color:#fff!important}
+#dashPanel>.panel:first-child .muted,#dashPanel .panel:first-child .muted{color:#f0e5df!important}
+#stats .stat{background:#ffffff18!important;border:1px solid #ffffff35!important}
+#stats .stat b{color:#fff!important}
+#stats .stat span{color:#f4e8e2!important}
+.btn{background:#79513b!important;color:#fff!important;border:0!important;border-radius:10px}
+.btn:hover{background:#5d3c2d!important}
+.btn.secondary{background:#f5e7e9!important;color:#79513b!important;border:1px solid #e4cbd1!important}
+.field,.dashboard-preferences select{background:#faf9f8!important;color:#342a26!important;border:1px solid #c9c9c6!important;border-radius:10px}
+.field:focus,.dashboard-preferences select:focus{outline:2px solid #a87962!important;outline-offset:2px}
+#loginForm label{color:#4b3025!important}
+.campaign-meta div,.action-box{background:#e3e2e0!important;border:1px solid #d0cfcc!important;color:#342a26!important}
+.campaign-meta strong{color:#79513b!important}
+.tag{background:#f5e7e9!important;color:#79513b!important}
+.status{background:#f5e7e9!important;color:#59463e!important;border:1px solid #dfc3ca!important}
+.status.good{background:#edf7ef!important;color:#356344!important;border-color:#c9e3cf!important}
+.status.error{background:#fff0f0!important;color:#9b3038!important;border-color:#efc9cd!important}
+.ad-row,.campaign-card{border-color:#d2cfcc!important}
+.preview-banner{background:#f5e7e9!important;border-left-color:#79513b!important}
+.site-footer{background:#4b3025!important;color:#f1e7e2!important}
+.site-footer a,.site-footer small{color:#f1e7e2!important}
+.theme-dark{background:#282522!important;color:#f2e9e4!important}
+.theme-dark .site-header{background:#332823!important;color:#f2e9e4!important}
+.theme-dark .site-nav a,.theme-dark .dashboard-preferences label{color:#f2e9e4!important}
+.theme-dark .page-hero{background:linear-gradient(120deg,#45302a,#34302d)!important}
+.theme-dark .page-hero h1,.theme-dark .page-hero p{color:#f2e9e4!important}
+.theme-dark .dashboard>.panel,.theme-dark #loginPanel,.theme-dark #dashPanel .panel:not(:first-child){background:#34312e!important;color:#f2e9e4!important;border-color:#514a45!important}
+.theme-dark .dashboard .panel h2,.theme-dark .dashboard .ad-row h3,.theme-dark .campaign-card h3,.theme-dark #loginForm label{color:#f2e9e4!important}
+.theme-dark .field,.theme-dark .campaign-meta div,.theme-dark .action-box{background:#282522!important;color:#f2e9e4!important;border-color:#5a514b!important}
+.theme-dark .muted{color:#d0c4bc!important}
+@media(max-width:700px){.dashboard-preferences{background:#f8e3e9}.dashboard-preferences select{min-width:120px}}
 </style>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm";

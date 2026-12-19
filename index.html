@@ -152,6 +152,46 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
  .executive-facts-four b{font-size:12px!important}
 }
 @media(max-width:350px){.executive-facts-four{grid-template-columns:1fr!important}}
+
+/* Professional platform principles and operating model */
+.trust-strip{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;margin:42px auto 72px!important;padding:20px 22px!important;max-width:1160px!important;border:1px solid #e6ded7!important;border-radius:20px!important;background:linear-gradient(115deg,#fff 0%,#f5f0eb 100%)!important;box-shadow:0 14px 40px rgba(63,45,35,.06)!important}
+.trust-item{display:flex!important;align-items:center!important;gap:14px!important;padding:12px 18px!important;min-width:0!important}
+.trust-item+.trust-item{border-left:1px solid #e3d8d0}
+.trust-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:#eee5de;color:#79513b;font-size:12px;font-weight:900;letter-spacing:.5px}
+.trust-copy b,.trust-copy small{display:block}.trust-copy b{font-size:14px;color:#3d3029;line-height:1.35}.trust-copy small{font-size:11px;color:#80736b;line-height:1.55;margin-top:4px}
+.platform-section{max-width:1160px!important;margin:0 auto!important;padding:34px 24px 70px!important}
+.platform-heading{max-width:700px;margin:0 auto 34px;text-align:center}
+.platform-eyebrow{display:inline-block;color:#8a6240;font-size:10px;font-weight:900;letter-spacing:2.2px;margin-bottom:13px}
+.platform-heading h2{font-size:clamp(30px,4vw,46px)!important;line-height:1.12!important;letter-spacing:-1.5px!important;color:#263a2e!important;margin:0 0 14px!important}
+.platform-heading p{max-width:610px;margin:0 auto!important;color:#6e766f!important;font-size:15px!important;line-height:1.8!important}
+.platform-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important}
+.platform-card{position:relative;display:flex;flex-direction:column;min-height:275px;padding:25px 24px 23px!important;border:1px solid #e8e1db!important;border-radius:19px!important;background:linear-gradient(150deg,#fff 0%,#faf8f6 100%)!important;box-shadow:0 12px 34px rgba(48,42,35,.055)!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.platform-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(48,42,35,.10)!important;border-color:#cbb5a6!important}
+.platform-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.platform-number{font-size:11px;font-weight:900;letter-spacing:1.8px;color:#9b775f}
+.platform-symbol{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#edf2ed;color:#286343;font-size:20px;font-weight:800}
+.platform-card h3{font-size:21px!important;line-height:1.25!important;color:#342e29!important;margin:0 0 11px!important;letter-spacing:-.4px}
+.platform-card p{font-size:13px!important;line-height:1.8!important;color:#716b65!important;margin:0 0 24px!important}
+.platform-tag{margin-top:auto;padding-top:14px;border-top:1px solid #eee8e2;color:#98765f;font-size:9px;font-weight:900;letter-spacing:1.4px}
+.platform-note{display:flex;align-items:center;gap:15px;max-width:780px;margin:30px auto 0;padding:17px 20px;border:1px solid #e8ded5;border-radius:15px;background:#f5f0eb}
+.platform-note-mark{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:12px;background:#4b3025;color:#fff;font-weight:900;font-size:13px}
+.platform-note p{margin:0!important;color:#76685e!important;font-size:12px!important;line-height:1.7!important}
+.platform-note p b{color:#4b3025}
+@media(max-width:760px){
+ .trust-strip{grid-template-columns:1fr!important;margin:28px 14px 48px!important;padding:10px 15px!important}
+ .trust-item{padding:13px 5px!important}
+ .trust-item+.trust-item{border-left:0;border-top:1px solid #e3d8d0}
+ .platform-section{padding:24px 16px 48px!important}
+ .platform-heading{margin-bottom:25px}
+ .platform-heading h2{font-size:32px!important}
+ .platform-heading p{font-size:13px!important}
+ .platform-grid{grid-template-columns:1fr!important;gap:13px!important}
+ .platform-card{min-height:0;padding:21px 20px!important}
+ .platform-card-top{margin-bottom:18px}
+ .platform-card h3{font-size:20px!important}
+ .platform-card p{font-size:13px!important;margin-bottom:19px!important}
+}
+@media(prefers-reduced-motion:reduce){.platform-card{transition:none}.platform-card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -219,19 +259,38 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
       </article>
     </div>
   </section>
-  <section class="stats" aria-label="Platform principles">
-    <div><b>Trust before reach</b><span>Clear advertising standards</span></div>
-    <div><b>One connected platform</b><span>For advertisers and publishers</span></div>
-    <div><b>Honest performance</b><span>Measured results, not made-up numbers</span></div>
+  <section class="stats trust-strip" aria-label="YUSUF83 Ads service principles">
+    <div class="trust-item"><span class="trust-icon">01</span><span class="trust-copy"><b>Trust at every step</b><small>Clear standards and responsible advertising.</small></span></div>
+    <div class="trust-item"><span class="trust-icon">02</span><span class="trust-copy"><b>One connected network</b><small>Designed for advertisers, publishers and partners.</small></span></div>
+    <div class="trust-item"><span class="trust-icon">03</span><span class="trust-copy"><b>Honest measurement</b><small>Reporting based on verified campaign activity.</small></span></div>
   </section>
-  <section id="platform">
-    <small>THE PLATFORM</small>
-    <h2>Everything starts with a better connection.</h2>
-    <div class="grid">
-      <article><b>01</b><h3>Clear campaign planning</h3><p>Help advertisers understand campaign goals, formats, placements and terms before ordering.</p></article>
-      <article><b>02</b><h3>Quality comes first</h3><p>Advertising submissions are planned to go through checks for quality, accuracy and compliance.</p></article>
-      <article><b>03</b><h3>Transparent reporting</h3><p>Build reporting around verified campaign activity, with no invented traffic or performance figures.</p></article>
+  <section id="platform" class="platform-section">
+    <div class="platform-heading">
+      <span class="platform-eyebrow">THE YUSUF83 APPROACH</span>
+      <h2>A smarter foundation for every campaign.</h2>
+      <p>We bring structure, care and transparency to digital advertising—from the first brief to campaign review and reporting.</p>
     </div>
+    <div class="grid platform-grid">
+      <article class="platform-card">
+        <div class="platform-card-top"><span class="platform-number">01</span><span class="platform-symbol" aria-hidden="true">↗</span></div>
+        <h3>Plan with clarity</h3>
+        <p>Set a clear campaign objective, choose a suitable format and understand placement, timing and terms before making a commitment.</p>
+        <span class="platform-tag">STRATEGY & PLANNING</span>
+      </article>
+      <article class="platform-card">
+        <div class="platform-card-top"><span class="platform-number">02</span><span class="platform-symbol" aria-hidden="true">✓</span></div>
+        <h3>Put quality first</h3>
+        <p>Campaign submissions are intended to be reviewed for accuracy, relevance, creative quality and compliance with our advertising standards.</p>
+        <span class="platform-tag">REVIEW & STANDARDS</span>
+      </article>
+      <article class="platform-card">
+        <div class="platform-card-top"><span class="platform-number">03</span><span class="platform-symbol" aria-hidden="true">▤</span></div>
+        <h3>Measure with integrity</h3>
+        <p>Our reporting approach is built around verifiable campaign activity—not inflated reach, invented clicks or unsupported performance claims.</p>
+        <span class="platform-tag">TRANSPARENCY & INSIGHT</span>
+      </article>
+    </div>
+    <div class="platform-note"><span class="platform-note-mark">Y83</span><p><b>Built for long-term trust.</b> Clear communication, responsible promotion and honest information guide the way we develop the network.</p></div>
   </section>
   <section class="grid audiences">
     <article id="advertisers">

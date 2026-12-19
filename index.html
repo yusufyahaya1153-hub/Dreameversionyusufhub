@@ -53,6 +53,9 @@
 :root{--ink:#20352b;--muted:#68766d;--navy:#173b2b;--blue:#176b45;--blue-dark:#105638;--cyan:#8a6240;--line:#e3e9e2;--paper:#f5f7f2;--white:#fff;--shadow:0 24px 70px rgba(25,65,43,.12)}
 a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div a:hover{color:#176b45}.logo b{background:linear-gradient(145deg,#176b45,#7a5230)}.logo i{color:#176b45}.cta,.outline:not(.manager .outline){background:#176b45;box-shadow:0 8px 20px #176b452b}.cta:hover{background:#105638;box-shadow:0 12px 26px #176b4540}.outline{border-color:#d8e3d9}.outline:hover{border-color:#176b45;background:#f1f7f1}.hero{background:radial-gradient(circle at 82% 18%,#e5eee4 0,transparent 28%),linear-gradient(120deg,#f5f8f2 0%,#edf3eb 55%,#fff 100%)}.hero:before,.visual:before,.visual:after{border-color:#176b4520}.hero small,small{color:#176b45}.hero h1 em{color:#176b45}.visual{background:radial-gradient(ellipse at center,#e1eadf 0,rgba(225,234,223,.3) 42%,transparent 70%)}.ad strong{background:linear-gradient(135deg,#173b2b,#176b45 68%,#7a5230)}.stats>div{border-left-color:#d5e4d6}.grid article>b{background:#edf5ed;color:#176b45}.grid article:hover{border-color:#b8d2bd}.manager{background:linear-gradient(115deg,#173b2b,#24583d 68%,#7a5230)}.ad-showcase{background:linear-gradient(135deg,#edf4eb,#f8f7f2)}.ad-showcase-head h2{color:#173b2b}.ad-dot[aria-current=true]{background:#c33b42}.ad-carousel-control:hover{background:#176b45}.side-menu-head{background:linear-gradient(130deg,#173b2b,#176b45 72%,#7a5230)}.side-menu-links a:hover,.side-menu-links a:focus{background:#edf5ed;color:#176b45}.side-menu-links .menu-icon{background:#edf5ed;color:#176b45}.side-menu-note{background:#f4f1eb;color:#66513e}.menu-trigger{color:#173b2b;border-color:#d5e2d6}.public-toolbar{background:#173b2b}.toolbar-status-dot{background:#d2a36b;box-shadow:0 0 0 4px #d2a36b28}.toolbar-controls select{accent-color:#176b45}
 .logo .brand-mark{width:190px;height:auto;max-width:46vw;object-fit:contain;border-radius:0;margin:0}.side-menu-brand img{width:190px;height:auto;max-width:70%;object-fit:contain;background:transparent;border-radius:0}
+
+/* Y83 globe-to-audience network illustration */
+.y83-network-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:24px 16px!important;background:radial-gradient(ellipse at 50% 38%,#e5f0e5 0,rgba(229,240,229,.35) 48%,transparent 76%)!important}.network-art{width:min(100%,390px);display:flex;flex-direction:column;align-items:center}.network-globe{width:min(100%,270px);position:relative}.network-globe svg{display:block;width:100%;filter:drop-shadow(0 12px 14px rgba(23,59,43,.12))}.globe-y83{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:25px;font-weight:900;letter-spacing:-1px;color:#173b2b;background:#ffffffb8;padding:4px 10px;border-radius:9px}.ad-destinations{display:flex;justify-content:space-around;gap:12px;width:100%;margin-top:3px}.ad-destinations span{background:#fff;border:1px solid #d6e5d8;border-radius:999px;padding:7px 13px;color:#176b45;font-size:10px;font-weight:800;letter-spacing:1.2px;box-shadow:0 6px 15px #173b2b12}.network-caption{text-align:center;margin-top:14px}.network-caption small{display:block;letter-spacing:2px;font-weight:800}.network-caption strong{display:block;font-size:clamp(34px,5vw,52px);line-height:1.05;color:#176b45;letter-spacing:-2px}.network-caption h3{margin:8px 0 4px;color:#173b2b}.network-caption p{margin:0;color:#68766d;font-size:13px}@media(max-width:650px){.y83-network-visual{padding:12px 8px!important}.network-globe{width:min(100%,230px)}.network-caption{margin-top:8px}}
 </style>
 </head>
 <body>
@@ -96,8 +99,24 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
       <a class="cta" href="advertise.html">Explore advertising <span aria-hidden="true">→</span></a>
       <a class="outline" href="publisher.html">Explore publishing</a>
     </div>
-    <div class="visual" aria-label="YUSUF83 Ads brand illustration">
-      <div class="ad"><small>YUSUF83 ADS NETWORK</small><strong>Y83</strong><h3>Ideas meet audiences.</h3><p>Built for the people behind every campaign.</p></div>
+    <div class="visual y83-network-visual" role="img" aria-label="YUSUF83 Ads Network: a connected globe sending advertising arrows to audiences below">
+      <div class="network-art">
+        <div class="network-globe">
+          <svg viewBox="0 0 260 220" aria-hidden="true">
+            <defs><linearGradient id="globeFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f4e9"/><stop offset="1" stop-color="#a9cdb1"/></linearGradient><marker id="globeArrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#b83b42" stroke-width="1.5"/></marker></defs>
+            <circle cx="130" cy="105" r="78" fill="url(#globeFill)" stroke="#176b45" stroke-width="3"/>
+            <ellipse cx="130" cy="105" rx="36" ry="78" fill="none" stroke="#176b45" stroke-width="2" opacity=".65"/>
+            <ellipse cx="130" cy="105" rx="70" ry="30" fill="none" stroke="#176b45" stroke-width="2" opacity=".65"/>
+            <path d="M56 105h148M130 27v156M76 58c25 15 83 15 108 0M76 152c25-15 83-15 108 0" fill="none" stroke="#176b45" stroke-width="1.6" opacity=".55"/>
+            <path d="M24 45C50 10 93 4 112 15M148 15C180 4 218 24 232 54" fill="none" stroke="#b83b42" stroke-width="3" stroke-linecap="round" marker-end="url(#globeArrow)"/>
+            <path d="M82 182l-5 20m53-16v22m53-26l6 20" stroke="#b83b42" stroke-width="3" stroke-linecap="round"/>
+            <path d="M70 197l7 7 7-7M123 204l7 7 7-7M181 197l7 7 7-7" fill="none" stroke="#b83b42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="globe-y83">Y83</span>
+        </div>
+        <div class="ad-destinations"><span>BRANDS</span><span>PEOPLE</span><span>IDEAS</span></div>
+      </div>
+      <div class="network-caption"><small>YUSUF83 ADS NETWORK</small><strong>Y83</strong><h3>Ideas meet audiences.</h3><p>Built for the people behind every campaign.</p></div>
     </div>
   </section>
   <section class="stats" aria-label="Platform principles">

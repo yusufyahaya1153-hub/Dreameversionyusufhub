@@ -669,23 +669,23 @@ footer small,.site-footer small{color:#cbd5e1!important;border-color:#334a66}
 </style>
 
 <style>
-/* Restore original portrait scale to preserve image clarity */
+/* Founder portrait: enlarge the PHOTO itself, not the surrounding card */
 .manager-avatar{
  width:250px!important;height:250px!important;flex:0 0 250px!important;
- display:flex!important;align-items:center!important;justify-content:center!important;
- box-sizing:border-box!important;padding:7px!important;border-radius:50%!important;
- overflow:hidden!important;background:#d8d2ce!important;
- box-shadow:0 0 0 1px #c9c1bc,0 10px 28px rgba(75,48,37,.12)!important
+ display:block!important;box-sizing:border-box!important;padding:0!important;
+ border:3px solid #7562e8!important;border-radius:50%!important;
+ overflow:hidden!important;background:#fff!important;
+ box-shadow:0 10px 28px rgba(42,35,90,.12)!important
 }
 .manager-avatar img{
- display:block!important;width:136px!important;height:136px!important;flex:0 0 136px!important;
+ display:block!important;width:100%!important;height:100%!important;flex:0 0 100%!important;
  max-width:none!important;max-height:none!important;object-fit:cover!important;
  object-position:center center!important;transform:none!important;
- border:4px solid #fff!important;border-radius:50%!important
+ border:0!important;border-radius:50%!important
 }
 @media(max-width:680px){
- .manager-avatar{width:220px!important;height:220px!important;flex-basis:220px!important}
- .manager-avatar img{width:136px!important;height:136px!important;flex-basis:136px!important}
+ .manager-avatar{width:250px!important;height:250px!important;flex-basis:250px!important}
+ .manager-avatar img{width:100%!important;height:100%!important;flex-basis:100%!important}
 }
 
 /* Compact animated WhatsApp contact for the founder profile */

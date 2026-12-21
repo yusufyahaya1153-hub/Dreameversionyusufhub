@@ -42,4 +42,17 @@
 </main>
 <footer class="site-footer"><strong>YUSUF83 Ads</strong><nav aria-label="Footer navigation"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="advertise.html">Advertise</a><a href="partners.html">Partners</a><a href="affiliate-disclosure.html">Affiliate disclosure</a><a href="contact.html">Contact</a></nav><small>© <span class="year"></span> YUSUF83 Ads. All rights reserved.</small></footer>
 <script>document.querySelector('.year').textContent=new Date().getFullYear()</script><script src="legal.js"></script>
+<script>
+(function(){
+  try {
+    var key="y83_visitor_session_v1",sid=localStorage.getItem(key);
+    if(!sid){
+      sid=(window.crypto&&window.crypto.randomUUID)?window.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16);});
+      localStorage.setItem(key,sid);
+    }
+    var endpoint="https://yibyxhikvmiqlshrlhfz.supabase.co/functions/v1/track-website-analytics";
+    fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms"},body:JSON.stringify({action:"track",session_id:sid,page_path:location.pathname,referrer:document.referrer||""}),keepalive:true}).catch(function(){});
+  } catch(e) {}
+})();
+</script>
 </body></html>

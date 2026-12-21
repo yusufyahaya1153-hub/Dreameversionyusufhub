@@ -55,7 +55,22 @@ footer{padding:22px;text-align:center;color:var(--muted);font-size:12px}
 <div class="stat"><b id="totalCount">0</b><span>Total requests</span></div><div class="stat"><b id="pendingCount">0</b><span>Pending review</span></div><div class="stat"><b id="approvedCount">0</b><span>Approved / paid</span></div><div class="stat"><b id="publishedCount">0</b><span>Published</span></div>
 <div class="stat"><b id="impressionsCount">0</b><span>Impressions</span></div><div class="stat"><b id="clicksCount">0</b><span>Clicks</span></div><div class="stat"><b id="ctrCount">0%</b><span>Click-through rate</span></div><div class="stat"><b id="queueCount">0</b><span>Records loaded</span></div>
 </div></section>
-<section class="card" id="supportInbox"><h2>Direct Support Inbox <span id="supportUnreadBadge" style="display:none;margin-left:8px;padding:4px 10px;border-radius:20px;background:#dc2626;color:#fff;font-size:13px">♥ 0</span></h2><p class="subtle">Website visitor messages appear here. Select a conversation to reply.</p><div id="supportThreads" style="max-height:220px;overflow:auto;border:1px solid #e1e8f0;border-radius:12px;padding:8px">Loading conversations…</div><h3 id="supportActiveTitle">Select a conversation</h3><div id="supportMessages" style="height:300px;overflow:auto;border:1px solid #e1e8f0;border-radius:12px;padding:12px">No conversation selected.</div><form id="supportReplyForm" style="display:flex;gap:8px;margin-top:10px"><textarea id="supportReplyText" class="input" rows="2" maxlength="3000" placeholder="Write a reply…" required></textarea><button class="btn" type="submit">Send reply</button></form></section><section class="card"><div class="workspace-head"><div><h2>Advertiser submissions</h2><p class="subtle">Review each request and update its campaign status.</p></div></div>
+<section class="card" id="websiteAnalytics">
+<div class="workspace-head"><div><h2>Website Traffic &amp; Visitors</h2><p class="subtle">First-party visitor estimates from this website. Active means seen within the last 5 minutes.</p></div><button class="btn secondary" id="refreshAnalytics" type="button">Refresh analytics</button></div>
+<div class="stats">
+<div class="stat"><b id="analyticsActive">—</b><span>Active visitors · 5 min</span></div>
+<div class="stat"><b id="analyticsToday">—</b><span>Visitors today</span></div>
+<div class="stat"><b id="analytics30d">—</b><span>Visitors · 30 days</span></div>
+<div class="stat"><b id="analyticsViews">—</b><span>Page views · 30 days</span></div>
+</div>
+<div class="action-grid" style="margin-top:18px">
+<div><h3>Top pages</h3><div id="analyticsPages" class="empty">Loading…</div></div>
+<div><h3>Devices</h3><div id="analyticsDevices" class="empty">Loading…</div></div>
+<div><h3>Countries</h3><div id="analyticsCountries" class="empty">Loading…</div></div>
+<div><h3>Traffic sources</h3><div id="analyticsSources" class="empty">Loading…</div></div>
+</div>
+<p class="subtle" id="analyticsUpdated" style="margin-top:12px">Analytics has not loaded yet.</p>
+</section><section class="card" id="supportInbox"><h2>Direct Support Inbox <span id="supportUnreadBadge" style="display:none;margin-left:8px;padding:4px 10px;border-radius:20px;background:#dc2626;color:#fff;font-size:13px">♥ 0</span></h2><p class="subtle">Website visitor messages appear here. Select a conversation to reply.</p><div id="supportThreads" style="max-height:220px;overflow:auto;border:1px solid #e1e8f0;border-radius:12px;padding:8px">Loading conversations…</div><h3 id="supportActiveTitle">Select a conversation</h3><div id="supportMessages" style="height:300px;overflow:auto;border:1px solid #e1e8f0;border-radius:12px;padding:12px">No conversation selected.</div><form id="supportReplyForm" style="display:flex;gap:8px;margin-top:10px"><textarea id="supportReplyText" class="input" rows="2" maxlength="3000" placeholder="Write a reply…" required></textarea><button class="btn" type="submit">Send reply</button></form></section><section class="card"><div class="workspace-head"><div><h2>Advertiser submissions</h2><p class="subtle">Review each request and update its campaign status.</p></div></div>
 <div class="toolbar"><input class="input" id="searchInput" type="search" placeholder="Search business, contact or ID"><select class="input" id="statusFilter" aria-label="Filter by campaign status"><option value="all">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="changes_requested">Changes requested</option><option value="awaiting_payment">Awaiting payment</option><option value="paid">Paid</option><option value="published">Published</option><option value="scheduled">Scheduled</option><option value="paused">Paused</option><option value="completed">Completed</option></select></div>
 <div id="submissionList"><div class="empty">Loading campaign records…</div></div></section>
 </section>
@@ -116,13 +131,37 @@ async function openSupport(id){activeSupportId=id;$("supportActiveTitle").textCo
 $("supportThreads").addEventListener("click",e=>{const b=e.target.closest("[data-support-id]");if(b)openSupport(b.dataset.supportId);});
 $("supportReplyForm").addEventListener("submit",async e=>{e.preventDefault();if(!activeSupportId){alert("Select a conversation first.");return;}const input=$("supportReplyText"),v=input.value.trim();if(!v)return;try{await supportCall({action:"manager_reply",conversation_id:activeSupportId,message:v});input.value="";await openSupport(activeSupportId);await loadSupport();}catch(err){message(err.message,"error");}});
 setInterval(()=>{if(!dashPanel.hidden)loadSupport();},10000);
+const ANALYTICS_URL=SUPABASE_URL+"/functions/v1/track-website-analytics";
+async function loadWebsiteAnalytics(){
+ const box=$("analyticsUpdated");
+ try{
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session?.access_token)throw new Error("Manager session expired.");
+  const response=await fetch(ANALYTICS_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify({action:"summary"})});
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||"Analytics could not load.");
+  const a=result.analytics||{};
+  $("analyticsActive").textContent=Number(a.active_visitors||0).toLocaleString();
+  $("analyticsToday").textContent=Number(a.visitors_today||0).toLocaleString();
+  $("analytics30d").textContent=Number(a.visitors_30d||0).toLocaleString();
+  $("analyticsViews").textContent=Number(a.pageviews_30d||0).toLocaleString();
+  const list=(items,label)=>Array.isArray(items)&&items.length?'<ol style="padding-left:22px;margin:8px 0">'+items.map(x=>'<li style="margin:6px 0;overflow-wrap:anywhere"><span>'+safe(x.name)+'</span><strong style="float:right;margin-left:8px">'+Number(x[label]||0).toLocaleString()+'</strong></li>').join("")+'</ol>':'<p class="empty">No data yet.</p>';
+  $("analyticsPages").innerHTML=list(a.pages,"views");
+  $("analyticsDevices").innerHTML=list(a.devices,"visitors");
+  $("analyticsCountries").innerHTML=list(a.countries,"visitors");
+  $("analyticsSources").innerHTML=list(a.sources,"visitors");
+  box.textContent="Updated "+new Date().toLocaleTimeString()+" · 30-day reports use unique browser sessions.";
+ }catch(e){box.textContent=e.message;$("analyticsPages").textContent="Unavailable";$("analyticsDevices").textContent="Unavailable";$("analyticsCountries").textContent="Unavailable";$("analyticsSources").textContent="Unavailable";}
+}
+$("refreshAnalytics").addEventListener("click",loadWebsiteAnalytics);
+setInterval(()=>{if(!dashPanel.hidden)loadWebsiteAnalytics();},60000);
 async function loadQueue(){
  message("Loading protected advertiser records…");
  try{const result=await managerRequest({action:"list"});submissions=Array.isArray(result.submissions)?result.submissions:[];updateStats();render();message("Campaign records loaded successfully.","success");}
  catch(e){message(e.message,"error");if(/administrator access|required|invalid or expired/i.test(e.message)){await supabase?.auth.signOut();dashPanel.hidden=true;loginPanel.hidden=false;}}
 }
 async function showDashboard(user){
- loginPanel.hidden=true;dashPanel.hidden=false;loadSupport();$("welcome").textContent="Signed in as "+(user?.email||"authorised manager");await loadQueue();dashPanel.scrollIntoView({behavior:"smooth",block:"start"});
+ loginPanel.hidden=true;dashPanel.hidden=false;loadSupport();loadWebsiteAnalytics();$("welcome").textContent="Signed in as "+(user?.email||"authorised manager");await loadQueue();dashPanel.scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();const email=$("managerEmail").value.trim(),password=$("managerPassword").value,button=$("loginButton");

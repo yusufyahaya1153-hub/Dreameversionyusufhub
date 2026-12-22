@@ -53,9 +53,14 @@
   }
 
   function saveChoice(choice) {
-    try { localStorage.setItem(choiceKey, choice); } catch (e) {}
+    var previous = null;
+    try {
+      previous = localStorage.getItem(choiceKey);
+      localStorage.setItem(choiceKey, choice);
+    } catch (e) {}
     removeBanner();
     if (choice === "accept") loadOptionalAnalytics();
+    else if (previous === "accept") location.reload();
   }
 
   function showBanner() {

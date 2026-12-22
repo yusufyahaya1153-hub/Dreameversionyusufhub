@@ -12,14 +12,41 @@
 </style></head><body>
 <header class="site-header"><a class="site-brand" href="index.html">YUSUF83 <b>Ads</b></a><nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="ai-tools.html">AI Tools</a><a href="free-tools.html">Free Tools</a><a href="learning-centre.html">Learning</a><a href="downloads.html">Downloads</a><a href="advertise.html">Advertise</a></nav></header>
 <section class="hub-hero"><span class="eyebrow">STARTER RESOURCES</span><h1>Download Centre</h1><p>Download simple starter files for practising web development. Files are generated in your browser and do not require an account.</p></section>
-<main class="hub-main"><div class="hub-grid">
+<main class="hub-main"><div class="hub-card" style="margin:22px 0;border-color:#b9d7c3;background:linear-gradient(120deg,#f1f8f2,#fff)"><span class="hub-icon">📦</span><h2>Complete starter website package</h2><p>Download one ZIP file containing a ready-to-open website: HTML page, responsive CSS, JavaScript, and a README with simple setup steps.</p><button class="hub-btn" id="downloadPackage" type="button">Download complete website (.zip)</button><span id="packageStatus" class="hub-output" style="display:block;margin-top:10px" aria-live="polite">The ZIP is generated on your device. No installer or extra app is included.</span></div><div class="hub-grid">
 <article class="hub-card"><span class="hub-icon">🌐</span><h2>HTML starter template</h2><p>A clean HTML5 page with a heading, paragraph and stylesheet link.</p><button class="hub-btn" data-download="html">Download HTML</button></article>
 <article class="hub-card"><span class="hub-icon">🎨</span><h2>CSS starter stylesheet</h2><p>Basic responsive styles for a page, cards and buttons.</p><button class="hub-btn" data-download="css">Download CSS</button></article>
 <article class="hub-card"><span class="hub-icon">⌘</span><h2>JavaScript starter file</h2><p>A tiny script demonstrating a button click and a text update.</p><button class="hub-btn" data-download="js">Download JavaScript</button></article>
 </div><p class="hub-note">Only download files you expect and scan files from any website before opening them. These starter files contain plain source code; they do not install software.</p></main>
 <script>
-const files={html:{name:'index.html',type:'text/html',text:'<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>My First Website</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <main>\n    <h1>Hello, world!</h1>\n    <p>Welcome to my first website.</p>\n    <button id="helloButton">Click me</button>\n  </main>\n  <script src="script.js"></scr'+'ipt>\n</body>\n</html>\n'},css:{name:'style.css',type:'text/css',text:'* { box-sizing: border-box; }\nbody { margin: 0; padding: 2rem; font-family: system-ui, sans-serif; background: #f3f6fb; color: #14263d; }\nmain { max-width: 680px; margin: 3rem auto; padding: 2rem; background: white; border-radius: 16px; }\nbutton { padding: .75rem 1rem; border: 0; border-radius: 8px; background: #1755b4; color: white; cursor: pointer; }\n'},js:{name:'script.js',type:'text/javascript',text:"const button = document.querySelector('#helloButton');\nbutton?.addEventListener('click', () => {\n  alert('Your JavaScript is working!');\n});\n"}};
-document.querySelectorAll('[data-download]').forEach(b=>b.addEventListener('click',()=>{const f=files[b.dataset.download];const blob=new Blob([f.text],{type:f.type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}));
+const starterFiles={
+"index.html":'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>My Starter Website</title>\n<link rel="stylesheet" href="style.css">\n</head>\n<body>\n<main class="container">\n<p class="eyebrow">MY FIRST WEBSITE</p>\n<h1>Hello, world!</h1>\n<p>This is your starter website. Edit this text and make it yours.</p>\n<button id="helloButton">Test the website</button>\n<p id="message" role="status"></p>\n</main>\n<script src="script.js"><\/script>\n</body>\n</html>\n',
+"style.css":'*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;font-family:system-ui,sans-serif;background:#f1f6f2;color:#173b2b}.container{width:min(100%,720px);padding:clamp(24px,5vw,48px);background:#fff;border:1px solid #dce8de;border-radius:22px;box-shadow:0 18px 50px #173b2b12}h1{font-size:clamp(36px,7vw,58px);margin:8px 0}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:800;color:#176b45}button{padding:13px 18px;border:0;border-radius:10px;background:#176b45;color:#fff;font-weight:800;cursor:pointer}#message{min-height:24px}',
+"script.js":"const button=document.querySelector('#helloButton');\nconst message=document.querySelector('#message');\nbutton?.addEventListener('click',()=>{message.textContent='Great! Your JavaScript is working.';});\n",
+"README.txt":"YUSUF83 ADS — STARTER WEBSITE\n\n1. Extract this ZIP file using your phone's Files app or a computer.\n2. Open the extracted folder.\n3. Open index.html in a browser to preview the website.\n4. Edit index.html, style.css and script.js with a code editor to customise it.\n5. Keep all three website files in the same folder.\n\nThis is source code, not an Android app installer (APK). It does not install software.\n"
+};
+function crc32(bytes){let c=0xffffffff;for(let i=0;i<bytes.length;i++){c^=bytes[i];for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0);}return(c^0xffffffff)>>>0;}
+function makeZip(entries){
+ const enc=new TextEncoder(),locals=[],centrals=[];let offset=0;
+ for(const [name,content] of Object.entries(entries)){
+  const n=enc.encode(name),data=enc.encode(content),crc=crc32(data);
+  const lh=new Uint8Array(30+n.length),lv=new DataView(lh.buffer);
+  lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x0800,true);lv.setUint16(8,0,true);lv.setUint32(14,crc,true);lv.setUint32(18,data.length,true);lv.setUint32(22,data.length,true);lv.setUint16(26,n.length,true);lh.set(n,30);
+  locals.push(lh,data);
+  const ch=new Uint8Array(46+n.length),cv=new DataView(ch.buffer);
+  cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x0800,true);cv.setUint16(10,0,true);cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);cv.setUint16(28,n.length,true);cv.setUint32(42,offset,true);ch.set(n,46);
+  centrals.push(ch);offset+=lh.length+data.length;
+ }
+ const centralSize=centrals.reduce((a,b)=>a+b.length,0),end=new Uint8Array(22),ev=new DataView(end.buffer);
+ ev.setUint32(0,0x06054b50,true);ev.setUint16(8,centrals.length,true);ev.setUint16(10,centrals.length,true);ev.setUint32(12,centralSize,true);ev.setUint32(16,offset,true);
+ return new Blob([...locals,...centrals,end],{type:'application/zip'});
+}
+document.getElementById('downloadPackage').addEventListener('click',()=>{
+ const button=document.getElementById('downloadPackage'),status=document.getElementById('packageStatus');
+ try{const blob=makeZip(starterFiles),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='yusuf83-starter-website.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent='ZIP package created. Open your Downloads folder and extract it before opening index.html.';}
+ catch(e){status.textContent='Could not create the ZIP on this device. Try again in a modern browser.';}
+});
+const files={html:{name:'index.html',type:'text/html',text:starterFiles['index.html']},css:{name:'style.css',type:'text/css',text:starterFiles['style.css']},js:{name:'script.js',type:'text/javascript',text:starterFiles['script.js']}};
+document.querySelectorAll('[data-download]').forEach(b=>b.addEventListener('click',()=>{const f=files[b.dataset.download];if(!f)return;const blob=new Blob([f.text],{type:f.type+';charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}));
 </script>
 <footer class="hub-footer"><b>YUSUF83 Ads</b><p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="affiliate-disclosure.html">Affiliate Disclosure</a><a href="contact.html">Contact</a></p><small>© <span id="yr"></span> YUSUF83 Ads · Clear information, useful tools, responsible promotion.</small></footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear()</script><script src="legal.js"></script></body></html>

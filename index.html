@@ -760,10 +760,7 @@ translate();})();
 
 
 
-<!-- Monetag In-Page Push is requested only after the visitor chooses to display a sponsored ad. No OnClick/Popunder or forced redirect code is installed. -->
-<script>
-(()=>{const b=document.getElementById('y83MonetagInPage'),s=document.getElementById('y83MonetagStatus');if(!b||!s)return;b.addEventListener('click',()=>{if(b.dataset.loaded)return;const tag=document.createElement('script');tag.src='https://5gvci.com/act/files/tag.min.js?z=12549362';tag.async=true;tag.dataset.cfasync='false';tag.onload=()=>{s.textContent='The optional in-page advertising tag has loaded. You may close an ad or choose to open an advertiser offer.'};tag.onerror=()=>{s.textContent='The sponsored ad could not be loaded right now. You can continue browsing normally.'};document.head.appendChild(tag);b.dataset.loaded='1';b.disabled=true;b.textContent='Sponsored ad requested';s.textContent='Loading the optional sponsored ad…';});})();
-</script>
+
 
 
 <style>.y83-notification-optin{font:inherit;appearance:none;border:1px solid #b9c9dc;cursor:pointer;white-space:normal}.y83-notification-optin:disabled{opacity:.7;cursor:default}.y83-ad-note{display:block;max-width:100%;margin-top:7px}</style>

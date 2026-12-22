@@ -49,7 +49,7 @@ footer{padding:22px;text-align:center;color:var(--muted);font-size:12px}
 <button class="btn login-submit" id="loginButton" type="submit">Sign in securely</button>
 </form></section>
 <section id="dashPanel" hidden>
-<nav class="manager-menu" aria-label="Manager sections"><button type="button" data-manager-view="advertiserSubmissions">1. Advertiser submissions<span>Review and manage requests</span></button><button type="button" data-manager-view="websiteAnalytics">2. Website Traffic &amp; Visitors<span>Traffic and visitor reports</span></button><button type="button" data-manager-view="supportInbox">3. Direct Support Inbox<span>Read and reply to messages</span></button><button type="button" data-manager-view="opsOverview" aria-current="page">4. Operations overview<span>Platform summary and controls</span></button></nav>
+<nav class="manager-menu" aria-label="Manager sections"><button type="button" data-manager-view="advertiserSubmissions">1. Advertiser submissions<span>Review and manage requests</span></button><button type="button" data-manager-view="websiteAnalytics">2. Website Traffic &amp; Visitors<span>Traffic and visitor reports</span></button><button type="button" data-manager-view="supportInbox">3. Direct Support Inbox<span>Read and reply to messages</span></button><button type="button" data-manager-view="opsOverview" aria-current="page">4. Operations overview<span>Platform summary and controls</span></button><button type="button" data-manager-view="monetizationPanel">5. Monetization &amp; Ads<span>Ad setup and verified revenue checks</span></button></nav>
 <section class="manager-view" id="opsOverview">
 <section class="card">
 <div class="workspace-head"><div><h2>Operations overview</h2><p class="subtle" id="welcome">Secure manager session.</p></div><div class="workspace-actions"><button class="btn secondary" id="refreshButton" type="button">Refresh records</button><button class="btn danger" id="logoutButton" type="button">Sign out</button></div></div>
@@ -77,6 +77,23 @@ footer{padding:22px;text-align:center;color:var(--muted);font-size:12px}
 <p class="subtle" id="analyticsUpdated" style="margin-top:12px">Analytics has not loaded yet.</p>
 </section></section>
 <section class="manager-view" id="supportInbox" hidden><section class="card"><h2>Direct Support Inbox <span id="supportUnreadBadge" style="display:none;margin-left:8px;padding:4px 10px;border-radius:20px;background:#dc2626;color:#fff;font-size:13px">♥ 0</span></h2><p class="subtle">Website visitor messages appear here. Select a conversation to reply.</p><div id="supportThreads" style="max-height:220px;overflow:auto;border:1px solid #e1e8f0;border-radius:12px;padding:8px">Loading conversations…</div><h3 id="supportActiveTitle">Select a conversation</h3><div id="supportMessages" style="height:300px;overflow:auto;border:1px solid #e1e8f0;border-radius:12px;padding:12px">No conversation selected.</div><form id="supportReplyForm" style="display:flex;gap:8px;margin-top:10px"><textarea id="supportReplyText" class="input" rows="2" maxlength="3000" placeholder="Write a reply…" required></textarea><button class="btn" type="submit">Send reply</button></form></section></section>
+<section class="manager-view" id="monetizationPanel" hidden>
+<section class="card">
+<div class="workspace-head"><div><h2>Monetization &amp; Ad Management</h2><p class="subtle">A transparent overview of the website's advertising setup. Provider earnings are not fetched automatically.</p></div><a class="btn secondary" href="https://monetag.com/" target="_blank" rel="noopener noreferrer">Open Monetag ↗</a></div>
+<div class="stats">
+<div class="stat"><b>12549362</b><span>Monetag zone ID</span></div>
+<div class="stat"><b>In-Page Push</b><span>Configured ad format</span></div>
+<div class="stat"><b>Visitor choice</b><span>Ad opens only after visitor action</span></div>
+<div class="stat"><b>Pending check</b><span>Provider installation verification</span></div>
+</div>
+<div class="action-grid" style="margin-top:18px">
+<div><h3>Website integration</h3><p class="subtle">The previous popunder and automatic redirect behaviour have been removed from the homepage. The cartoon partner card now contains one clear, optional sponsored link. The Monetag In-Page Push tag is not automatically injected.</p></div>
+<div><h3>Revenue reporting</h3><p class="subtle">Impressions, clicks, CPM and earnings must be read from the Monetag publisher account. This dashboard does not invent or estimate provider figures. Entering a number here would not verify it.</p></div>
+<div><h3>Before enabling ads</h3><p class="subtle">Ask Monetag support to apply suitable ad-category exclusions, then confirm the zone and installation in the provider dashboard. Account and payout actions must follow the provider's eligibility rules and applicable law.</p></div>
+<div><h3>Other revenue streams</h3><p class="subtle">Direct advertiser campaigns are managed in Advertiser submissions. Affiliate partnerships and publisher revenue sharing are not represented as active until real agreements and reporting are in place.</p></div>
+</div>
+<p class="subtle" style="margin-top:18px">Current website status: visitor-controlled partner link present · automatic popunder disabled · live Monetag earnings API not connected.</p>
+</section></section>
 <section class="manager-view" id="advertiserSubmissions" hidden><section class="card"><div class="workspace-head"><div><h2>Advertiser submissions</h2><p class="subtle">Review each request and update its campaign status.</p></div></div>
 <div class="toolbar"><input class="input" id="searchInput" type="search" placeholder="Search business, contact or ID"><select class="input" id="statusFilter" aria-label="Filter by campaign status"><option value="all">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="changes_requested">Changes requested</option><option value="awaiting_payment">Awaiting payment</option><option value="paid">Paid</option><option value="published">Published</option><option value="scheduled">Scheduled</option><option value="paused">Paused</option><option value="completed">Completed</option></select></div>
 <div id="submissionList"><div class="empty">Loading campaign records…</div></div></section></section>

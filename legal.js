@@ -154,5 +154,5 @@
   if (saved === "accept") loadOptionalAnalytics();
   else if (!saved) showBanner();
   addSettingsControl();
-  addMonetagControl();
+  // Monetag is not injected into the page automatically; the cartoon partner card is a visitor-clicked link only.
 })();

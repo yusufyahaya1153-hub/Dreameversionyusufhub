@@ -348,34 +348,45 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}header nav a:hover,footer div
 </header>
   <section class="y83-voluntary-ad" aria-labelledby="y83-voluntary-ad-title">
     <style>
-      .y83-voluntary-ad{max-width:1180px;margin:16px auto 24px;padding:0 clamp(14px,4vw,28px)}
-      .y83-voluntary-ad-card{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 24px;border:1px solid #d9e5da;border-radius:18px;background:linear-gradient(120deg,#f3f8f1,#fffaf5);box-shadow:0 10px 28px rgba(23,59,43,.08)}
-      .y83-voluntary-ad-copy{flex:1 1 260px}
-      .y83-voluntary-ad-copy small{display:block;margin-bottom:6px;font-size:10px;font-weight:900;letter-spacing:1.5px;color:#176b45}
-      .y83-voluntary-ad-copy h2{margin:0 0 7px;color:#173b2b;font-size:clamp(19px,3vw,25px)}
-      .y83-voluntary-ad-copy p{margin:0;color:#68766d;font-size:13px;line-height:1.6}
-      .y83-voluntary-ad-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 21px;border-radius:12px;background:#176b45;color:#fff!important;text-decoration:none;font-weight:800;box-shadow:0 7px 18px #176b4528}
-      .y83-voluntary-ad-link:hover,.y83-voluntary-ad-link:focus{background:#105638;color:#fff!important;transform:translateY(-1px)}
+      .y83-voluntary-ad{max-width:980px;margin:10px auto 16px;padding:0 16px}
+      .y83-voluntary-ad-card{display:flex;align-items:center;gap:13px;padding:11px 15px;border:1px solid #d9e5da;border-radius:14px;background:linear-gradient(110deg,#f3f8f1,#fffaf5);box-shadow:0 5px 17px rgba(23,59,43,.07)}
+      .y83-ad-cartoon{flex:0 0 76px;width:76px;height:66px;display:grid;place-items:center;border-radius:11px;background:#e8f3e8;overflow:hidden}
+      .y83-ad-cartoon svg{width:70px;height:60px;overflow:visible}
+      .y83-cartoon-arm{transform-origin:45px 42px;animation:y83PointTap 1.2s ease-in-out infinite}
+      .y83-cartoon-pulse{transform-origin:64px 27px;animation:y83PointPulse 1.2s ease-out infinite}
+      @keyframes y83PointTap{0%,100%{transform:translate(0,0)}45%{transform:translate(3px,2px)}65%{transform:translate(1px,0)}}
+      @keyframes y83PointPulse{0%{transform:scale(.45);opacity:.9}75%,100%{transform:scale(1.5);opacity:0}}
+      .y83-ad-copy{flex:1 1 auto;min-width:0}
+      .y83-ad-copy small{display:block;margin:0 0 3px;font-size:9px;font-weight:900;letter-spacing:1.2px;color:#176b45}
+      .y83-ad-copy h2{margin:0 0 3px;color:#173b2b;font-size:clamp(15px,2vw,19px);line-height:1.2}
+      .y83-ad-copy p{margin:0;color:#68766d;font-size:11px;line-height:1.4}
+      .y83-voluntary-ad-link{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:0 15px;border-radius:10px;background:#176b45;color:#fff!important;text-decoration:none;font-size:12px;font-weight:800;box-shadow:0 5px 13px #176b4528;white-space:nowrap}
+      .y83-voluntary-ad-link:hover,.y83-voluntary-ad-link:focus{background:#105638;color:#fff!important}
       .y83-voluntary-ad-link:focus-visible{outline:3px solid #c49a55;outline-offset:3px}
-      .y83-ad-cartoon{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;flex:0 0 112px;min-height:104px;border-radius:16px;background:#e8f3e8;overflow:hidden}
-      .y83-ad-hand{position:relative;z-index:2;font-size:47px;line-height:1;display:block;transform-origin:50% 80%;animation:y83HandTap 1.35s ease-in-out infinite}
-      .y83-ad-click-ring{position:absolute;width:40px;height:40px;border:3px solid #c49a55;border-radius:50%;top:15px;left:calc(50% - 20px);animation:y83ClickPulse 1.35s ease-out infinite}
-      .y83-ad-click-label{margin-top:7px;font-size:9px;font-weight:900;letter-spacing:1.5px;color:#176b45}
-      @keyframes y83HandTap{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(7px) scale(.94)}60%{transform:translateY(2px) scale(1)}}
-      @keyframes y83ClickPulse{0%{transform:scale(.55);opacity:.9}70%,100%{transform:scale(1.8);opacity:0}}
-      @media(prefers-reduced-motion:reduce){.y83-ad-hand,.y83-ad-click-ring{animation:none}}
-      @media(max-width:560px){.y83-voluntary-ad-card{padding:19px;gap:15px}.y83-ad-cartoon{flex:0 0 100%;min-height:80px;flex-direction:row;gap:12px}.y83-ad-hand{font-size:39px}.y83-ad-click-ring{top:18px;left:calc(50% - 40px)}.y83-ad-click-label{margin-top:0}.y83-voluntary-ad-link{width:100%}}
+      @media(prefers-reduced-motion:reduce){.y83-cartoon-arm,.y83-cartoon-pulse{animation:none}}
+      @media(max-width:560px){.y83-voluntary-ad{padding:0 10px;margin:8px auto 13px}.y83-voluntary-ad-card{gap:9px;padding:9px}.y83-ad-cartoon{flex-basis:58px;width:58px;height:58px}.y83-ad-cartoon svg{width:56px;height:52px}.y83-ad-copy p{font-size:10px}.y83-voluntary-ad-link{min-height:36px;padding:0 10px;font-size:11px}}
+      @media(max-width:390px){.y83-ad-cartoon{flex-basis:48px;width:48px;height:52px}.y83-ad-cartoon svg{width:48px}.y83-ad-copy small{font-size:8px}.y83-ad-copy p{font-size:9px}.y83-voluntary-ad-link{padding:0 8px}}
     </style>
     <div class="y83-voluntary-ad-card">
       <div class="y83-ad-cartoon" aria-hidden="true">
-        <span class="y83-ad-click-ring"></span>
-        <span class="y83-ad-hand">👆</span>
-        <span class="y83-ad-click-label">CLICK HERE</span>
+        <svg viewBox="0 0 82 70" role="img">
+          <circle cx="29" cy="19" r="12" fill="#f2bd91" stroke="#684632" stroke-width="1.5"/>
+          <path d="M17 17Q18 4 30 6Q41 7 41 18Q36 13 30 13Q24 18 17 17" fill="#49352d"/>
+          <circle cx="25" cy="20" r="1.4" fill="#39291f"/><circle cx="34" cy="20" r="1.4" fill="#39291f"/>
+          <path d="M26 25Q30 28 34 25" fill="none" stroke="#9b5142" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M20 33Q29 28 39 34L43 54H16Z" fill="#176b45" stroke="#105638" stroke-width="1.5"/>
+          <path d="M22 52L20 66M37 52L40 66" stroke="#304b68" stroke-width="5" stroke-linecap="round"/>
+          <g class="y83-cartoon-arm">
+            <path d="M37 37Q45 39 51 34L61 27" fill="none" stroke="#f2bd91" stroke-width="7" stroke-linecap="round"/>
+            <path d="M59 28L66 21Q68 19 69 22L68 28L73 26Q76 26 75 29L67 36L61 36" fill="#f2bd91" stroke="#684632" stroke-width="1.3" stroke-linejoin="round"/>
+          </g>
+          <circle class="y83-cartoon-pulse" cx="67" cy="25" r="8" fill="none" stroke="#d49b39" stroke-width="2"/>
+        </svg>
       </div>
-      <div class="y83-voluntary-ad-copy">
+      <div class="y83-ad-copy">
         <small>OPTIONAL SPONSORED LINK</small>
         <h2 id="y83-voluntary-ad-title">Explore a sponsored offer</h2>
-        <p>This is optional. You can continue browsing this website without opening the advertisement.</p>
+        <p>Open only if you choose. Browsing can continue without clicking.</p>
       </div>
       <a class="y83-voluntary-ad-link" href="https://uplcm.com/4/12549707" target="_blank" rel="noopener noreferrer sponsored">Visit Advert <span aria-hidden="true">↗</span></a>
     </div>

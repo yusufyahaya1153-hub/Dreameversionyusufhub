@@ -83,6 +83,33 @@ footer{color:#96919c}
  .stat b,.stat strong{font-size:23px}
 }
 
+
+/* Executive dashboard charts */
+.manager-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:17px}
+.manager-chart-card{min-width:0;padding:21px;background:#fff;border:1px solid #eeeaf2;border-radius:17px;box-shadow:0 4px 18px rgba(32,22,52,.035)}
+.chart-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:17px}
+.chart-kicker{display:block;color:#8b7bb5;font-size:9px;font-weight:900;letter-spacing:.14em;margin-bottom:6px}
+.chart-heading h3{margin:0;color:#241a3c;font-size:17px;letter-spacing:-.025em}
+.chart-heading p{margin:5px 0 0;color:#8a8591;font-size:12px;line-height:1.45}
+.chart-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:#f1edfa;color:#6045a4;font-size:19px}
+.bar-chart{display:grid;gap:13px}
+.bar-row{display:grid;grid-template-columns:minmax(82px,112px) minmax(0,1fr) 38px;align-items:center;gap:10px;font-size:12px}
+.bar-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#625d6b;font-weight:650}
+.bar-track{height:9px;background:#f0edf4;border-radius:20px;overflow:hidden}
+.bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#51399a,#18c99b);min-width:0;transition:width .35s ease}
+.bar-value{text-align:right;color:#292238;font-weight:800;font-variant-numeric:tabular-nums}
+.metric-chart{display:grid;gap:15px}
+.metric-line{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center}
+.metric-line strong{font-size:12px;color:#696372}
+.metric-line b{display:block;color:#241a3c;font-size:20px;margin-bottom:7px;font-variant-numeric:tabular-nums}
+.metric-track{height:11px;background:#f0edf4;border-radius:20px;overflow:hidden}
+.metric-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#51399a,#18c99b)}
+.chart-empty{padding:18px 10px;text-align:center;color:#96919c;font-size:12px;background:#faf9fb;border:1px dashed #e7e2ed;border-radius:12px}
+.analytics-chart-card{min-width:0;background:#fff;border:1px solid #eeeaf2;border-radius:14px;padding:16px;box-shadow:0 3px 12px rgba(32,22,52,.025)}
+.analytics-chart-card h3{margin:0 0 12px;color:#241a3c;font-size:15px}
+.analytics-chart-card .bar-chart{gap:11px}
+@media(max-width:760px){.manager-chart-grid{grid-template-columns:1fr}.manager-chart-card{padding:17px}.bar-row{grid-template-columns:82px minmax(0,1fr) 34px;gap:8px}}
+
 </style>
 </head>
 <body>
@@ -120,7 +147,12 @@ footer{color:#96919c}
 <div class="stats">
 <div class="stat"><b id="totalCount">0</b><span>Total requests</span></div><div class="stat"><b id="pendingCount">0</b><span>Pending review</span></div><div class="stat"><b id="approvedCount">0</b><span>Approved / paid</span></div><div class="stat"><b id="publishedCount">0</b><span>Published</span></div>
 <div class="stat"><b id="impressionsCount">0</b><span>Impressions</span></div><div class="stat"><b id="clicksCount">0</b><span>Clicks</span></div><div class="stat"><b id="ctrCount">0%</b><span>Click-through rate</span></div><div class="stat"><b id="queueCount">0</b><span>Records loaded</span></div>
-</div></section>
+</div>
+<div class="manager-chart-grid">
+ <article class="manager-chart-card"><div class="chart-heading"><div><span class="chart-kicker">CAMPAIGN OVERVIEW</span><h3>Campaign status</h3><p>Live totals from submitted campaign records.</p></div><span class="chart-icon">▥</span></div><div id="campaignStatusChart" class="bar-chart"><div class="chart-empty">Campaign data will appear here after records load.</div></div></article>
+ <article class="manager-chart-card"><div class="chart-heading"><div><span class="chart-kicker">DELIVERY METRICS</span><h3>Impressions &amp; clicks</h3><p>Provider-reported values saved on campaign records.</p></div><span class="chart-icon">↗</span></div><div id="campaignReachChart" class="metric-chart"><div class="chart-empty">Metrics will appear here after records load.</div></div></article>
+</div>
+</section>
 </section>
 <section class="manager-view" id="websiteAnalytics" hidden><section class="card">
 <div class="workspace-head"><div><h2>Website Traffic &amp; Visitors</h2><p class="subtle">First-party visitor estimates from this website. Active means seen within the last 5 minutes.</p></div><button class="btn secondary" id="refreshAnalytics" type="button">Refresh analytics</button></div>
@@ -131,10 +163,10 @@ footer{color:#96919c}
 <div class="stat"><b id="analyticsViews">—</b><span>Page views · 30 days</span></div>
 </div>
 <div class="action-grid" style="margin-top:18px">
-<div><h3>Top pages</h3><div id="analyticsPages" class="empty">Loading…</div></div>
-<div><h3>Devices</h3><div id="analyticsDevices" class="empty">Loading…</div></div>
-<div><h3>Countries</h3><div id="analyticsCountries" class="empty">Loading…</div></div>
-<div><h3>Traffic sources</h3><div id="analyticsSources" class="empty">Loading…</div></div>
+<div class="analytics-chart-card"><h3>Top pages</h3><div id="analyticsPages" class="empty">Loading…</div></div>
+<div class="analytics-chart-card"><h3>Devices</h3><div id="analyticsDevices" class="empty">Loading…</div></div>
+<div class="analytics-chart-card"><h3>Countries</h3><div id="analyticsCountries" class="empty">Loading…</div></div>
+<div class="analytics-chart-card"><h3>Traffic sources</h3><div id="analyticsSources" class="empty">Loading…</div></div>
 </div>
 <div style="margin-top:22px"><h3>Recent Visitors</h3><p class="subtle">Latest 100 recorded page visits. Names appear only when a visitor has voluntarily supplied one; otherwise the visitor is shown as anonymous.</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:760px;font-size:13px"><thead><tr style="text-align:left;background:#f4f7fb"><th style="padding:11px">Visitor</th><th style="padding:11px">Country</th><th style="padding:11px">Device</th><th style="padding:11px">Browser</th><th style="padding:11px">Page</th><th style="padding:11px">Source</th><th style="padding:11px">Visit time</th></tr></thead><tbody id="analyticsVisitorRows"><tr><td colspan="7" class="empty">Loading visitor records…</td></tr></tbody></table></div></div>
 <div style="margin-top:22px"><h3>Registered Accounts & Countries</h3><p class="subtle">Country shown here is the country the account holder supplied in their profile. It is not inferred from location.</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:520px;font-size:13px"><thead><tr style="text-align:left;background:#f4f7fb"><th style="padding:11px">Account</th><th style="padding:11px">Role</th><th style="padding:11px">Registered country</th><th style="padding:11px">Registration date</th></tr></thead><tbody id="registeredAccountRows"><tr><td colspan="4" class="empty">Loading registered accounts…</td></tr></tbody></table></div></div>
@@ -194,6 +226,9 @@ async function managerRequest(payload){
 }
 function updateStats(){
  const impressions=submissions.reduce((n,x)=>n+Math.max(0,Number(x.impressions)||0),0),clicks=submissions.reduce((n,x)=>n+Math.max(0,Number(x.clicks)||0),0);
+ const statusGroups=[["Pending",submissions.filter(x=>x.status==="pending").length],["Approved",submissions.filter(x=>x.status==="approved").length],["Paid",submissions.filter(x=>x.status==="paid"||x.status==="awaiting_payment").length],["Published",submissions.filter(x=>x.status==="published").length],["Other",submissions.filter(x=>!["pending","approved","paid","awaiting_payment","published"].includes(x.status)).length]].filter(x=>x[1]>0);
+ const chart=$("campaignStatusChart");if(chart){const max=Math.max(1,...statusGroups.map(x=>x[1]));chart.innerHTML=statusGroups.length?statusGroups.map(([name,value])=>'<div class="bar-row"><span class="bar-label">'+safe(name)+'</span><div class="bar-track"><div class="bar-fill" style="width:'+Math.max(0,Math.min(100,value/max*100)).toFixed(1)+'%"></div></div><strong class="bar-value">'+value.toLocaleString()+'</strong></div>').join(""):'<div class="chart-empty">No campaign submissions have been recorded yet.</div>';}
+ const reach=$("campaignReachChart");if(reach){const max=Math.max(1,impressions,clicks);reach.innerHTML=[["Impressions",impressions],["Clicks",clicks]].map(([name,value])=>'<div class="metric-line"><strong>'+name+'</strong><div><b>'+value.toLocaleString()+'</b><div class="metric-track"><div class="metric-fill" style="width:'+Math.max(0,Math.min(100,value/max*100)).toFixed(1)+'%"></div></div></div></div>').join("");}
  $("totalCount").textContent=submissions.length.toLocaleString();
  $("pendingCount").textContent=submissions.filter(x=>x.status==="pending").length.toLocaleString();
  $("approvedCount").textContent=submissions.filter(x=>["approved","awaiting_payment","paid","published","scheduled","paused","completed"].includes(x.status)).length.toLocaleString();
@@ -250,7 +285,7 @@ async function loadWebsiteAnalytics(){
   $("analyticsToday").textContent=Number(a.visitors_today||0).toLocaleString();
   $("analytics30d").textContent=Number(a.visitors_30d||0).toLocaleString();
   $("analyticsViews").textContent=Number(a.pageviews_30d||0).toLocaleString();
-  const list=(items,label)=>Array.isArray(items)&&items.length?'<ol style="padding-left:22px;margin:8px 0">'+items.map(x=>'<li style="margin:6px 0;overflow-wrap:anywhere"><span>'+safe(x.name)+'</span><strong style="float:right;margin-left:8px">'+Number(x[label]||0).toLocaleString()+'</strong></li>').join("")+'</ol>':'<p class="empty">No data yet.</p>';
+  const list=(items,label)=>{if(!Array.isArray(items)||!items.length)return '<div class="chart-empty">No traffic data yet.</div>';const rows=items.slice(0,6),max=Math.max(1,...rows.map(x=>Number(x[label])||0));return '<div class="bar-chart">'+rows.map(x=>{const value=Math.max(0,Number(x[label])||0),width=Math.max(0,Math.min(100,value/max*100));return '<div class="bar-row"><span class="bar-label" title="'+safe(x.name)+'">'+safe(x.name)+'</span><div class="bar-track"><div class="bar-fill" style="width:'+width.toFixed(1)+'%"></div></div><strong class="bar-value">'+value.toLocaleString()+'</strong></div>';}).join("")+'</div>';};
   $("analyticsPages").innerHTML=list(a.pages,"views");
   $("analyticsDevices").innerHTML=list(a.devices,"visitors");
   $("analyticsCountries").innerHTML=list(a.countries,"visitors");

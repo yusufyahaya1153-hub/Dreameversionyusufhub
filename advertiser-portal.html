@@ -190,7 +190,7 @@ async function checkCampaign(code,phone){
  if(isShort&&phoneValue.replace(/\D/g,'').length<7){trackingResult.replaceChildren();addText(trackingResult,'p','Enter the phone number you used when submitting the campaign.','tracking-error');return;}
  trackingButton.disabled=true;trackingButton.textContent='CHECKING…';trackingResult.replaceChildren();addText(trackingResult,'p','Ana duba bayanan kamfen ɗinka…','small-copy');
  try{
-  const response=await fetch(TRACK_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms','Authorization':'Bearer '+((await window.y83AdvertiserClient.auth.getSession()).data.session?.access_token||'sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms')},body:JSON.stringify({tracking_code:clean,phone_whatsapp:phoneValue})});
+  const response=await fetch(TRACK_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms','Authorization':'Bearer '+((window.y83AdvertiserClient&&(await window.y83AdvertiserClient.auth.getSession()).data.session?.access_token)||'sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms')},body:JSON.stringify({tracking_code:clean,phone_whatsapp:phoneValue})});
   const result=await response.json().catch(()=>({}));
   if(!response.ok||!result.ok)throw new Error(result.error||'Unable to retrieve this campaign.');
   sessionStorage.setItem('y83_advertiser_tracking_code',clean);

@@ -1082,4 +1082,97 @@ footer small,.site-footer small{color:#cbd5e1!important;border-color:#334a66}
   .manager-profile-card.executive-card{padding-left:13px!important;padding-right:13px!important}
 }
 </style>
+
+<style>
+#y83ManagerChatDock{position:fixed;right:18px;bottom:18px;z-index:9998;display:flex;align-items:flex-end;gap:9px;font-family:Arial,sans-serif}
+#y83ManagerChatLaunch{border:0;background:transparent;padding:0;display:flex;align-items:center;gap:8px;cursor:pointer}
+#y83ManagerChatAvatar{width:68px;height:72px;display:grid;place-items:center;filter:drop-shadow(0 5px 5px #142b3b33);animation:y83ChatBob 1.1s ease-in-out infinite}
+#y83ManagerChatAvatar svg{width:66px;height:70px;overflow:visible}
+#y83ManagerChatBubble{background:#fff;color:#183b2b;border:1px solid #d9e8df;border-radius:15px 15px 4px 15px;padding:10px 13px;box-shadow:0 7px 24px #142b3b25;text-align:left}
+#y83ManagerChatBubble b{display:block;font-size:12px}
+#y83ManagerChatBubble small{display:block;margin-top:3px;font-size:10px;color:#65756b}
+#y83ManagerChatPanel{position:absolute;right:0;bottom:84px;width:min(350px,calc(100vw - 28px));height: min(470px,calc(100dvh - 130px));background:#fff;border:1px solid #dce8e1;border-radius:17px;box-shadow:0 16px 50px #102b3d38;display:none;overflow:hidden;color:#172b22}
+#y83ManagerChatPanel.open{display:flex;flex-direction:column}
+#y83ManagerChatHeader{display:flex;align-items:center;justify-content:space-between;padding:14px 15px;background:linear-gradient(120deg,#103d32,#17634e);color:#fff}
+#y83ManagerChatHeader b{font-size:14px}#y83ManagerChatHeader small{display:block;font-size:11px;opacity:.85;margin-top:3px}
+#y83ManagerChatClose{border:0;background:#ffffff22;color:#fff;border-radius:8px;width:32px;height:32px;font-size:20px;cursor:pointer}
+#y83ManagerChatMessages{flex:1;overflow:auto;padding:13px;background:#f7faf8}
+.y83-chat-msg{max-width:88%;margin:8px 0;padding:9px 11px;border-radius:12px;font-size:13px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+.y83-chat-msg.visitor{margin-left:auto;background:#dff3e8;border-bottom-right-radius:3px}
+.y83-chat-msg.manager{margin-right:auto;background:#fff;border:1px solid #e4ebe6;border-bottom-left-radius:3px}
+.y83-chat-msg time{display:block;margin-top:4px;font-size:9px;color:#738078}
+#y83ManagerChatStatus{padding:5px 13px;font-size:11px;color:#64746a;background:#fff;min-height:20px}
+#y83ManagerChatForm{display:flex;gap:8px;padding:10px;border-top:1px solid #e8eee9;background:#fff}
+#y83ManagerChatInput{flex:1;min-width:0;resize:none;border:1px solid #d7e2da;border-radius:10px;padding:10px;font:13px Arial,sans-serif;outline:none}
+#y83ManagerChatInput:focus{border-color:#25845e}
+#y83ManagerChatSend{border:0;border-radius:10px;background:#17634e;color:#fff;padding:0 14px;font-weight:700;cursor:pointer}
+#y83ManagerChatSend:disabled{opacity:.55;cursor:wait}
+@keyframes y83ChatBob{0%,100%{transform:translateY(1px) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@media(max-width:480px){#y83ManagerChatDock{right:10px;bottom:10px;gap:5px}#y83ManagerChatAvatar{width:57px;height:61px}#y83ManagerChatAvatar svg{width:56px;height:60px}#y83ManagerChatBubble{padding:8px 10px}#y83ManagerChatPanel{bottom:76px}}
+@media(prefers-reduced-motion:reduce){#y83ManagerChatAvatar{animation:none}}
+</style>
+<div id="y83ManagerChatDock">
+ <section id="y83ManagerChatPanel" role="dialog" aria-label="Chat with YUSUF83 Ads manager" aria-modal="false">
+  <header id="y83ManagerChatHeader"><div><b>Chat with Manager</b><small>Send a message to the YUSUF83 Ads team</small></div><button id="y83ManagerChatClose" type="button" aria-label="Close chat">×</button></header>
+  <div id="y83ManagerChatMessages" aria-live="polite"><div class="y83-chat-msg manager">Assalamu alaikum! How can we help you today?</div></div>
+  <div id="y83ManagerChatStatus" role="status">Messages are private to this support conversation.</div>
+  <form id="y83ManagerChatForm"><textarea id="y83ManagerChatInput" rows="2" maxlength="3000" placeholder="Write your message…" aria-label="Your message" required></textarea><button id="y83ManagerChatSend" type="submit">Send</button></form>
+ </section>
+ <button id="y83ManagerChatLaunch" type="button" aria-controls="y83ManagerChatPanel" aria-expanded="false">
+  <span id="y83ManagerChatBubble"><b>Chat with Manager</b><small>We’re here to help · Tap to chat</small></span>
+  <span id="y83ManagerChatAvatar" aria-hidden="true"><svg viewBox="0 0 80 86"><ellipse cx="40" cy="81" rx="19" ry="3" fill="#173d2f" opacity=".18"/><path d="M25 49Q40 43 55 49L60 77H20Z" fill="#17634e"/><path d="M31 48L40 58L49 48" fill="none" stroke="#d7b66b" stroke-width="2"/><path d="M26 57L14 68M54 57L66 68" stroke="#17634e" stroke-width="8" stroke-linecap="round"/><circle cx="40" cy="29" r="18" fill="#d99a70"/><path d="M22 27Q22 7 41 8Q59 9 59 27L53 24Q41 17 28 25Z" fill="#173b2b"/><path d="M24 18Q40 3 57 18" fill="none" stroke="#d7b66b" stroke-width="4" stroke-linecap="round"/><circle cx="34" cy="30" r="2" fill="#26352c"/><circle cx="46" cy="30" r="2" fill="#26352c"/><path d="M34 39Q40 44 47 38" fill="none" stroke="#8d4d3a" stroke-width="2" stroke-linecap="round"/><path d="M29 76L27 83M51 76L53 83" stroke="#173b2b" stroke-width="6" stroke-linecap="round"/></svg></span>
+ </button>
+</div>
+<script>
+(()=> {
+ const API="https://yibyxhikvmiqlshrlhfz.supabase.co/functions/v1/yusuf83-support-chat";
+ const KEY="sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms";
+ const $=id=>document.getElementById(id);
+ const panel=$("y83ManagerChatPanel"),launch=$("y83ManagerChatLaunch"),messages=$("y83ManagerChatMessages"),status=$("y83ManagerChatStatus"),input=$("y83ManagerChatInput"),send=$("y83ManagerChatSend");
+ let busy=false,started=false;
+ function visitorToken(){
+  let t="";try{t=localStorage.getItem("y83_support_visitor_token")||"";}catch{}
+  if(!/^[a-f0-9]{64}$/.test(t)){const bytes=new Uint8Array(32);crypto.getRandomValues(bytes);t=[...bytes].map(x=>x.toString(16).padStart(2,"0")).join("");try{localStorage.setItem("y83_support_visitor_token",t);}catch{}}
+  return t;
+ }
+ const token=visitorToken();
+ async function call(action,extra={}){
+  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+KEY},body:JSON.stringify({action,visitor_token:token,...extra})});
+  let j={};try{j=await r.json()}catch{}
+  if(!r.ok||!j.ok)throw new Error(j.error||"Chat service is temporarily unavailable.");
+  return j;
+ }
+ function addMessage(m){
+  const row=document.createElement("div");row.className="y83-chat-msg "+(m.sender==="visitor"?"visitor":"manager");
+  const body=document.createElement("div");body.textContent=String(m.body||"");row.appendChild(body);
+  if(m.created_at){const time=document.createElement("time");const d=new Date(m.created_at);time.textContent=Number.isNaN(d.getTime())?"":d.toLocaleString();row.appendChild(time);}
+  messages.appendChild(row);
+ }
+ async function loadHistory(){
+  const j=await call("history");messages.replaceChildren();
+  if(!j.messages?.length){addMessage({sender:"manager",body:"Assalamu alaikum! How can we help you today?"});}
+  else j.messages.forEach(addMessage);
+  messages.scrollTop=messages.scrollHeight;
+ }
+ async function openChat(){
+  panel.classList.add("open");launch.setAttribute("aria-expanded","true");input.focus();
+  if(!started){started=true;status.textContent="Connecting securely…";try{await call("start");await loadHistory();status.textContent="You can send a message to the manager here.";}catch(e){status.textContent=e.message;started=false;}}
+ }
+ launch.addEventListener("click",()=>{if(panel.classList.contains("open")){panel.classList.remove("open");launch.setAttribute("aria-expanded","false");}else openChat();});
+ $("y83ManagerChatClose").addEventListener("click",()=>{panel.classList.remove("open");launch.setAttribute("aria-expanded","false");});
+ $("y83ManagerChatForm").addEventListener("submit",async e=>{
+  e.preventDefault();const value=input.value.trim();if(!value||busy)return;
+  busy=true;send.disabled=true;status.textContent="Sending…";
+  try{await call("send",{message:value});input.value="";await loadHistory();status.textContent="Message sent. The manager can reply from the Manager Workspace.";}
+  catch(err){status.textContent=err.message;}
+  finally{busy=false;send.disabled=false;}
+ });
+ let poll=null;
+ panel.addEventListener("transitionend",()=>{});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden&&poll){clearInterval(poll);poll=null;}else if(!document.hidden&&panel.classList.contains("open")&&started&&!poll)poll=setInterval(()=>loadHistory().catch(()=>{}),12000);});
+ const observer=new MutationObserver(()=>{if(panel.classList.contains("open")&&started&&!poll)poll=setInterval(()=>loadHistory().catch(()=>{}),12000);else if(!panel.classList.contains("open")&&poll){clearInterval(poll);poll=null;}});
+ observer.observe(panel,{attributes:true,attributeFilter:["class"]});
+})();
+</script>
+
 </body></html>

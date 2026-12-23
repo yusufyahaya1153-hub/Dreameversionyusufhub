@@ -138,8 +138,10 @@ publisherForm.addEventListener('submit',async function(event){
  const button=document.getElementById('pubSubmit'),result=document.getElementById('pubResult');
  button.disabled=true;button.textContent='Submitting securely…';result.textContent='Sending your application securely…';
  try{
+  const publisherSessionResult=publisherSupabase?await publisherSupabase.auth.getSession():{data:{session:null}};
+  const publisherSession=publisherSessionResult.data?.session;
   const response=await fetch('https://yibyxhikvmiqlshrlhfz.supabase.co/functions/v1/submit-publisher-interest',{
-   method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms',...( (await publisherSupabase?.auth.getSession())?.data?.session?.access_token ? {Authorization:'Bearer '+(await publisherSupabase.auth.getSession()).data.session.access_token} : {})},
+   method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms',...(publisherSession?.access_token?{Authorization:'Bearer '+publisherSession.access_token}:{})},
    body:JSON.stringify(payload)
   });
   const data=await response.json().catch(()=>({}));

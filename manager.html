@@ -103,6 +103,11 @@ footer{padding:22px;text-align:center;color:var(--muted);font-size:12px}
 </section></section>
 <section class="manager-view" id="advertiserSubmissions" hidden><section class="card"><div class="workspace-head"><div><h2>Advertiser submissions</h2><p class="subtle">Review each request and update its campaign status.</p></div></div>
 <div class="toolbar"><input class="input" id="searchInput" type="search" placeholder="Search business, contact or ID"><select class="input" id="statusFilter" aria-label="Filter by campaign status"><option value="all">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="changes_requested">Changes requested</option><option value="awaiting_payment">Awaiting payment</option><option value="paid">Paid</option><option value="published">Published</option><option value="scheduled">Scheduled</option><option value="paused">Paused</option><option value="completed">Completed</option></select></div>
+<div class="stats" style="margin:14px 0 20px">
+ <div class="stat"><b id="creativePendingCount">0</b><span>Creatives awaiting review</span></div>
+ <div class="stat"><b id="creativeApprovedCount">0</b><span>Creatives approved</span></div>
+ <div class="stat"><b id="creativeRejectedCount">0</b><span>Creatives rejected / changes</span></div>
+</div>
 <div id="submissionList"><div class="empty">Loading campaign records…</div></div></section></section>
 </section>
 </main>
@@ -137,10 +142,21 @@ function updateStats(){
  $("approvedCount").textContent=submissions.filter(x=>["approved","awaiting_payment","paid","published","scheduled","paused","completed"].includes(x.status)).length.toLocaleString();
  $("publishedCount").textContent=submissions.filter(x=>x.status==="published").length.toLocaleString();
  $("impressionsCount").textContent=impressions.toLocaleString();$("clicksCount").textContent=clicks.toLocaleString();$("ctrCount").textContent=(impressions?clicks/impressions*100:0).toFixed(2)+"%";$("queueCount").textContent=submissions.length.toLocaleString();
+ $("creativePendingCount").textContent=submissions.filter(x=>(x.creative_review_status||"pending")==="pending").length.toLocaleString();
+ $("creativeApprovedCount").textContent=submissions.filter(x=>x.creative_review_status==="approved").length.toLocaleString();
+ $("creativeRejectedCount").textContent=submissions.filter(x=>["rejected","changes_requested"].includes(x.creative_review_status)).length.toLocaleString();
 }
 function actionPanel(x){
  const id=safe(x.id),note='<label class="label">Manager note</label><textarea class="input" data-note rows="2" placeholder="Optional internal note"></textarea>';
  let h='<div class="actions"><h4>Campaign actions</h4>'+note;
+ const creativeStatus=x.creative_review_status||"pending";
+ const creativeLabel=({pending:"Awaiting review",approved:"Approved",rejected:"Rejected",changes_requested:"Changes requested"})[creativeStatus]||creativeStatus;
+ h+='<div style="margin:14px 0;padding:14px;border:1px solid #d9e5df;border-radius:12px;background:#f7fbf8"><strong>Advertising creative review: '+safe(creativeLabel)+'</strong>';
+ if(x.banner_image_url&&/^https?:\/\//i.test(String(x.banner_image_url)))h+='<p><a href="'+safe(x.banner_image_url)+'" target="_blank" rel="noopener noreferrer">Open full-size creative ↗</a></p>';
+ if(x.creative_review_note)h+='<p class="subtle"><strong>Previous creative note:</strong> '+safe(x.creative_review_note)+'</p>';
+ if(!["published","scheduled","completed"].includes(x.status))h+='<label class="label">Creative review note</label><textarea class="input" data-creative-note rows="2" maxlength="2000" placeholder="Explain approval, rejection or required changes"></textarea><div class="action-buttons"><button class="btn" data-action="creative_review" data-decision="approved" data-id="'+id+'">Approve creative</button><button class="btn danger" data-action="creative_review" data-decision="rejected" data-id="'+id+'">Reject creative</button><button class="btn secondary" data-action="creative_review" data-decision="changes_requested" data-id="'+id+'">Request creative changes</button></div>';
+ else h+='<p class="subtle">Creative review is locked because this campaign is live or completed.</p>';
+ h+='</div>';
  if(x.status==="pending")h+='<div class="action-buttons"><button class="btn" data-action="review" data-decision="approved" data-id="'+id+'">Approve</button><button class="btn danger" data-action="review" data-decision="rejected" data-id="'+id+'">Reject</button><button class="btn secondary" data-action="review" data-decision="changes_requested" data-id="'+id+'">Request changes</button></div>';
  if(x.status==="approved")h+='<div class="action-grid"><div><label class="label">Quoted price</label><input class="input" data-price type="number" min="0" step="0.01" placeholder="Amount"></div><div><label class="label">Currency</label><select class="input" data-currency><option>NGN</option><option>USD</option><option>GBP</option><option>EUR</option></select></div></div><label class="label">Payment instructions</label><textarea class="input" data-instructions rows="3" placeholder="Official payment instructions"></textarea><div class="action-buttons"><button class="btn" data-action="quote" data-id="'+id+'">Send quote & payment instructions</button></div>';
  if(x.status==="awaiting_payment")h+='<label class="label">Payment reference verified by manager</label><input class="input" data-reference placeholder="Enter verified payment reference"><div class="action-buttons"><button class="btn" data-action="verify_payment" data-id="'+id+'">Confirm payment received</button></div>';
@@ -255,10 +271,11 @@ $("submissionList").addEventListener("click",async e=>{
  const id=button.dataset.id,item=submissions.find(x=>String(x.id)===String(id));if(!item)return;
  const card=button.closest(".campaign"),payload={action:button.dataset.action,submission_id:id,manager_note:card.querySelector("[data-note]")?.value||""};
  if(payload.action==="review")payload.decision=button.dataset.decision;
+ if(payload.action==="creative_review"){payload.decision=button.dataset.decision;payload.creative_review_note=card.querySelector("[data-creative-note]")?.value||"";}
  if(payload.action==="quote"){payload.quoted_price=card.querySelector("[data-price]")?.value;payload.currency=card.querySelector("[data-currency]")?.value;payload.payment_instructions=card.querySelector("[data-instructions]")?.value;}
  if(payload.action==="verify_payment")payload.payment_reference=card.querySelector("[data-reference]")?.value||"";
  if(payload.action==="schedule"){payload.scheduled_start=card.querySelector("[data-start]")?.value;payload.scheduled_end=card.querySelector("[data-end]")?.value;}
- const labels={review:"Save this review decision",quote:"Send this quote and payment instruction",verify_payment:"Confirm this payment",publish:"Publish this campaign",schedule:"Schedule this campaign",pause:"Pause this campaign",complete:"Mark this campaign completed"};
+ const labels={review:"Save this review decision",creative_review:"Save this advertising creative review",quote:"Send this quote and payment instruction",verify_payment:"Confirm this payment",publish:"Publish this campaign",schedule:"Schedule this campaign",pause:"Pause this campaign",complete:"Mark this campaign completed"};
  if(!window.confirm((labels[payload.action]||"Continue")+"?"))return;
  button.disabled=true;message("Saving campaign update…");
  try{await managerRequest(payload);await loadQueue();message("Campaign updated successfully.","success");}

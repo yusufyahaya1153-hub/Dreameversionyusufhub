@@ -519,8 +519,7 @@ header .logo.y83-compact-wordmark .y83-wordmark small{font-size:9px!important;fo
     .y83-market-chart .y83-wick{stroke-width:1.2;opacity:.95}
     .y83-market-chart .y83-candle-up{fill:#0ecb81;stroke:#0ecb81}
     .y83-market-chart .y83-candle-down{fill:#f6465d;stroke:#f6465d}
-    .y83-market-chart #y83MarketLine{fill:none;stroke:#7dd3fc;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;opacity:.82;transition:stroke .25s ease}
-    .y83-market-chart #y83MarketLine.down{stroke:#fb7185}
+    .y83-market-chart #y83MarketLine{fill:none;stroke:#22c55e;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round;opacity:1;filter:drop-shadow(0 0 5px rgba(34,197,94,.28))}
     .y83-market-side{grid-area:side;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
     .y83-market-action-row{display:flex;align-items:flex-end;justify-content:flex-end;gap:10px}
     .y83-market-guide{display:block;width:39px;height:58px;flex:0 0 39px;transform-origin:50% 90%;animation:y83GuideBob 1.8s ease-in-out infinite}
@@ -596,15 +595,17 @@ header .logo.y83-compact-wordmark .y83-wordmark small{font-size:9px!important;fo
     const line=document.getElementById('y83MarketLine');
     if(!priceNode||!changeNode||!line)return;
 
-    // Demonstration values only: the price animates each second.
+    // Demonstration only: a fixed-width green waveform gently rises and falls in place.
     let value=1000;
     let periodStart=value;
-    let points=Array.from({length:24},(_,i)=>30+Math.sin(i*.62)*8+(Math.random()-.5)*7);
+    const pointCount=32;
+    let points=Array.from({length:pointCount},(_,i)=>26+Math.sin(i*.48)*7);
+    let targets=points.slice();
+    let phase=0;
 
     const draw=()=>{
-      const min=Math.min(...points),max=Math.max(...points),range=Math.max(1,max-min);
       const d=points.map((v,i)=>{
-        const x=i*240/(points.length-1),y=52-((v-min)/range)*42;
+        const x=i*240/(pointCount-1),y=Math.max(8,Math.min(48,v));
         return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
       }).join(' ');
       line.setAttribute('d',d);
@@ -613,8 +614,14 @@ header .logo.y83-compact-wordmark .y83-wordmark small{font-size:9px!important;fo
     const updatePrice=()=>{
       value=Math.max(850,Math.min(1150,value+(Math.random()-.5)*1.8));
       priceNode.textContent=value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-      points.push(points[points.length-1]+(Math.random()-.5)*4);
-      points.shift();
+      phase+=.42;
+      targets=Array.from({length:pointCount},(_,i)=>
+        27+Math.sin(i*.48+phase)*9+Math.sin(i*.19-phase*.7)*3+(Math.random()-.5)*1.2
+      );
+    };
+
+    const animateWave=()=>{
+      points=points.map((v,i)=>v+(targets[i]-v)*.13);
       draw();
     };
 
@@ -623,13 +630,13 @@ header .logo.y83-compact-wordmark .y83-wordmark small{font-size:9px!important;fo
       const up=delta>=0;
       changeNode.className='y83-market-change '+(up?'up':'down');
       changeNode.innerHTML=(up?'▲ +':'▼ ')+Math.abs(delta).toFixed(2)+'% <span>last 30 min · simulated</span>';
-      line.classList.toggle('down',!up);
       periodStart=value;
     };
 
     draw();
     updatePrice();
     window.setInterval(updatePrice,1000);
+    window.setInterval(animateWave,50);
     window.setInterval(updateThirtyMinuteChange,30*60*1000);
   })();
   </script>

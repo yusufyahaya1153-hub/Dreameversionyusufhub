@@ -238,7 +238,7 @@ form.addEventListener('submit',async(event)=>{
   });
   const result=await response.json().catch(()=>({}));
   if(!response.ok||!result.ok) throw new Error(result.error||'We could not submit your request. Please try again.');
-  form.reset();country.value='Nigeria';phonePicker.setCountry('ng');
+  form.reset();country.value='Nigeria';phonePicker.setCountry('ng');setTimeout(()=>window.y83RefreshAdvertiserCampaigns?.(),300);
   trackingInput.value=result.tracking_code||'';
   trackingPhoneInput.value=payload.phone_whatsapp;
   if(result.tracking_code){sessionStorage.setItem('y83_advertiser_tracking_code',result.tracking_code);sessionStorage.setItem('y83_advertiser_tracking_phone',payload.phone_whatsapp);setTimeout(()=>checkCampaign(result.tracking_code,payload.phone_whatsapp),150);}
@@ -279,6 +279,7 @@ form.addEventListener('submit',async(event)=>{
   if(!data?.length){campaigns.innerHTML='<p class="small-copy">No campaigns are linked to this account yet. When you submit a campaign while signed in, it will appear here. Guest submissions can still be checked with the private tracking code.</p>';return;}
   campaigns.innerHTML=data.map(c=>'<article class="account-campaign"><h3>'+safe(c.business_name)+'</h3><p><strong>Status:</strong> '+safe(state(c.status))+'</p><p><strong>Format / duration:</strong> '+safe(c.ad_type)+' · '+safe(c.duration)+'</p><p><strong>Submitted:</strong> '+safe(new Date(c.created_at).toLocaleString())+'</p><p><strong>Last update:</strong> '+safe(new Date(c.updated_at).toLocaleString())+'</p><p><strong>Verified impressions / clicks:</strong> '+safe(c.impressions)+' / '+safe(c.clicks)+'</p>'+(c.manager_note?'<p><strong>Manager update:</strong> '+safe(c.manager_note)+'</p>':'')+'</article>').join('');
  }
+ window.y83RefreshAdvertiserCampaigns=loadCampaigns;
  async function sync(session){
   const signed=!!session;
   email.disabled=signed;password.disabled=signed;signup.hidden=signed;login.hidden=signed;logout.hidden=!signed;

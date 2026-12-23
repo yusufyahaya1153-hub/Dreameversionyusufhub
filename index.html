@@ -456,75 +456,81 @@ header .logo.y83-compact-wordmark .y83-wordmark small{font-size:9px!important;fo
   </nav>
   <button class="menu-trigger" id="menuOpen" type="button" aria-controls="siteSideMenu" aria-expanded="false"><span class="hamb" aria-hidden="true">☰</span><span class="menu-word">Menu</span></button>
 </header>
-  <section class="y83-voluntary-ad" aria-label="YUSUF83 animated character">
-    <style>
-      .y83-voluntary-ad{max-width:980px;margin:10px auto 16px;padding:0 16px}
-      .y83-voluntary-ad-card{display:flex;align-items:center;justify-content:center;gap:18px;min-height:104px;padding:4px;background:transparent;border:0;box-shadow:none}
-      .y83-ad-cartoon{flex:0 0 92px;width:92px;height:86px;display:grid;place-items:center;overflow:hidden}
-      .y83-ad-boy{width:88px;height:84px;overflow:visible;animation:y83WalkBob .72s ease-in-out infinite}
-      .y83-boy-left-arm{transform-box:fill-box;transform-origin:85% 18%;animation:y83ArmA .72s ease-in-out infinite}
-      .y83-boy-right-arm{transform-box:fill-box;transform-origin:15% 18%;animation:y83ArmB .72s ease-in-out infinite}
-      .y83-boy-left-leg{transform-box:fill-box;transform-origin:50% 8%;animation:y83LegA .72s ease-in-out infinite}
-      .y83-boy-right-leg{transform-box:fill-box;transform-origin:50% 8%;animation:y83LegB .72s ease-in-out infinite}
-      .y83-boy-shadow{transform-origin:center;animation:y83Shadow .72s ease-in-out infinite}
-      @keyframes y83WalkBob{0%,100%{transform:translateY(1px) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
-      @keyframes y83ArmA{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
-      @keyframes y83ArmB{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
-      @keyframes y83LegA{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
-      @keyframes y83LegB{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
-      @keyframes y83Shadow{0%,100%{transform:scaleX(1);opacity:.2}50%{transform:scaleX(.72);opacity:.1}}
-      .y83-ad-copy{flex:1 1 auto;min-width:0}
-      .y83-ad-copy small{display:block;margin:0 0 3px;font-size:9px;font-weight:900;letter-spacing:1.2px;color:#176b45}
-      .y83-ad-copy h2{margin:0 0 3px;color:#173b2b;font-size:clamp(15px,2vw,19px);line-height:1.2}
-      .y83-ad-copy p{margin:0;color:#68766d;font-size:11px;line-height:1.4}
-      .y83-voluntary-ad-link{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:0 15px;border-radius:10px;background:#176b45;color:#fff!important;text-decoration:none;font-size:12px;font-weight:800;box-shadow:0 5px 13px #176b4528;white-space:nowrap}
-      .y83-voluntary-ad-link:hover,.y83-voluntary-ad-link:focus{background:#105638;color:#fff!important}
-      .y83-voluntary-ad-link:focus-visible{outline:3px solid #c49a55;outline-offset:3px}
-      @media(prefers-reduced-motion:reduce){.y83-ad-boy,.y83-boy-left-arm,.y83-boy-right-arm,.y83-boy-left-leg,.y83-boy-right-leg,.y83-boy-shadow{animation:none}}
-      @media(max-width:560px){.y83-voluntary-ad{padding:0 10px;margin:8px auto 13px}.y83-voluntary-ad-card{gap:12px;padding:8px;flex-wrap:wrap}.y83-ad-cartoon{flex-basis:65px;width:65px;height:68px}.y83-ad-boy{width:69px;height:67px}.y83-ad-copy p{font-size:10px}.y83-voluntary-ad-link{min-height:36px;padding:0 12px;font-size:11px}}
-      @media(max-width:390px){.y83-ad-cartoon{flex-basis:53px;width:53px}.y83-ad-boy{width:58px}.y83-ad-copy small{font-size:8px}.y83-ad-copy p{font-size:9px}.y83-voluntary-ad-link{padding:0 8px}}
-    </style>
-    <div class="y83-voluntary-ad-card">
-      <div class="y83-ad-cartoon" aria-hidden="true">
-        <svg class="y83-ad-boy" viewBox="0 0 100 100" role="img">
-          <defs>
-            <linearGradient id="y83Tunic" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#67b5ff"/><stop offset=".4" stop-color="#0870ed"/><stop offset="1" stop-color="#063a9e"/></linearGradient>
-            <linearGradient id="y83Cap" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#62a8ff"/><stop offset="1" stop-color="#0642b7"/></linearGradient>
-            <radialGradient id="y83Face" cx="38%" cy="30%"><stop stop-color="#ffe0bd"/><stop offset=".72" stop-color="#f3b27e"/><stop offset="1" stop-color="#c8754d"/></radialGradient>
-            <linearGradient id="y83Pants" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3989f2"/><stop offset="1" stop-color="#073b9d"/></linearGradient>
-          </defs>
-          <ellipse class="y83-boy-shadow" cx="50" cy="94" rx="24" ry="4" fill="#183e70"/>
-          <g class="y83-boy-left-leg"><path d="M39 66L35 84L33 91Q39 96 47 91L49 72Z" fill="url(#y83Pants)" stroke="#063a9e" stroke-width="1"/><path d="M31 88Q39 86 47 91L51 95Q51 98 33 97Q26 96 28 92Z" fill="#0750bd"/><path d="M32 93L47 94" stroke="#d8efff" stroke-width="2"/></g>
-          <g class="y83-boy-right-leg"><path d="M53 66L57 84L59 91Q66 96 73 90L68 68Z" fill="url(#y83Pants)" stroke="#063a9e" stroke-width="1"/><path d="M57 90Q65 87 72 90L77 95Q77 98 60 97Q54 96 55 93Z" fill="#0750bd"/><path d="M59 93L73 94" stroke="#d8efff" stroke-width="2"/></g>
-          <path d="M34 43Q49 36 65 43L69 70Q50 78 29 70Z" fill="url(#y83Tunic)" stroke="#06449e" stroke-width="1.4"/>
-          <path d="M45 43L49 51L53 43M50 52V64" fill="none" stroke="#b9ddff" stroke-width="1.5"/><circle cx="50" cy="57" r="1.5" fill="#d8efff"/>
-          <g class="y83-boy-left-arm"><path d="M35 47Q27 51 27 62L31 67" fill="none" stroke="url(#y83Tunic)" stroke-width="11" stroke-linecap="round"/><ellipse cx="31" cy="68" rx="5" ry="6" fill="#d88c5e"/></g>
-          <g class="y83-boy-right-arm"><path d="M64 47Q73 51 73 62L69 67" fill="none" stroke="url(#y83Tunic)" stroke-width="11" stroke-linecap="round"/><ellipse cx="69" cy="68" rx="5" ry="6" fill="#d88c5e"/></g>
-          <path d="M43 36L43 43L57 43L57 36" fill="url(#y83Face)"/>
-          <ellipse cx="50" cy="26" rx="18" ry="19" fill="url(#y83Face)" stroke="#bd7049" stroke-width="1"/>
-          <path d="M32 22Q29 7 49 5Q68 6 69 22L65 25Q58 17 49 17Q40 17 35 25Z" fill="url(#y83Cap)" stroke="#073b9f" stroke-width="1.4"/>
-          <path d="M35 12Q50 4 65 13" fill="none" stroke="#b4d7ff" stroke-width="1.6"/><path d="M34 22Q49 18 67 22" fill="none" stroke="#0b3b98" stroke-width="3" stroke-linecap="round"/>
-          <ellipse cx="43" cy="27" rx="4.6" ry="5.6" fill="#fff"/><ellipse cx="57" cy="27" rx="4.6" ry="5.6" fill="#fff"/><circle cx="44" cy="28" r="2.7" fill="#33251e"/><circle cx="58" cy="28" r="2.7" fill="#33251e"/><circle cx="45" cy="27" r="1" fill="#fff"/><circle cx="59" cy="27" r="1" fill="#fff"/>
-          <path d="M44 36Q50 41 57 35" fill="#fff" stroke="#a95d46" stroke-width="1.4" stroke-linecap="round"/>
-          <path d="M37 33Q32 30 33 25M63 33Q68 30 67 25" fill="none" stroke="#d88b5f" stroke-width="2"/>
-        </svg>
-      </div>
-      <div class="y83-ad-mascot-stage" aria-label="Animated cartoon characters around the optional sponsored ad link">
-        <span class="y83-ad-mascot mascot-one" aria-hidden="true">
-          <svg viewBox="0 0 64 78"><path d="M13 76Q14 55 32 54Q50 55 51 76" fill="#287a58"/><path d="M23 55L32 65L41 55" fill="none" stroke="#f4d27a" stroke-width="3"/><ellipse cx="32" cy="31" rx="17" ry="19" fill="#c98259"/><path d="M14 29Q12 8 33 8Q52 9 50 29L44 23Q31 17 19 26Z" fill="#263c31"/><circle cx="26" cy="32" r="2.4" fill="#26302a"/><circle cx="38" cy="32" r="2.4" fill="#26302a"/><path d="M26 41Q32 46 39 40" fill="none" stroke="#8b4939" stroke-width="2" stroke-linecap="round"/><path d="M16 60L5 69M48 60L59 69" stroke="#287a58" stroke-width="7" stroke-linecap="round"/></svg>
-        </span>
-        <span class="y83-ad-mascot mascot-two" aria-hidden="true">
-          <svg viewBox="0 0 64 78"><path d="M12 76Q14 54 32 54Q50 54 52 76" fill="#4268b5"/><path d="M17 25Q18 7 33 8Q49 8 49 27L44 24Q32 18 20 27Z" fill="#4a3027"/><ellipse cx="32" cy="32" rx="17" ry="19" fill="#e0a879"/><circle cx="26" cy="33" r="2.3" fill="#30251f"/><circle cx="38" cy="33" r="2.3" fill="#30251f"/><path d="M26 42Q32 47 39 41" fill="none" stroke="#9b5845" stroke-width="2" stroke-linecap="round"/><path d="M22 56L32 65L42 56" fill="none" stroke="#f4d27a" stroke-width="3"/></svg>
-        </span>
-        <span class="y83-ad-mascot mascot-three" aria-hidden="true">
-          <svg viewBox="0 0 64 78"><path d="M12 76Q14 54 32 54Q50 54 52 76" fill="#a65c43"/><path d="M13 29Q12 9 32 8Q52 8 51 29L45 23Q32 17 19 25Z" fill="#222b27"/><ellipse cx="32" cy="32" rx="17" ry="19" fill="#9d6248"/><circle cx="26" cy="33" r="2.3" fill="#242a26"/><circle cx="38" cy="33" r="2.3" fill="#242a26"/><path d="M26 42Q32 46 39 41" fill="none" stroke="#633b31" stroke-width="2" stroke-linecap="round"/><path d="M22 57L32 65L42 57" fill="none" stroke="#f0c86b" stroke-width="3"/></svg>
-        </span>
-        <a class="y83-voluntary-ad-link" href="https://uplcm.com/4/12549707" target="_blank" rel="sponsored noopener noreferrer" aria-label="Open sponsored advertisement in a new tab">
-          View Sponsored Ad <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+  <section class="y83-market-strip" aria-label="YUSUF83 simulated platform market index">
+  <style>
+    .y83-market-strip{max-width:1120px;margin:12px auto 18px;padding:0 16px;box-sizing:border-box}
+    .y83-market-panel{display:grid;grid-template-columns:minmax(210px,1.1fr) minmax(180px,.9fr) minmax(180px,.8fr) minmax(150px,.65fr);align-items:center;gap:18px;padding:17px 20px;background:#0b1220;border:1px solid #1f2b3d;border-radius:14px;color:#f4f7fb;box-shadow:0 12px 30px rgba(15,23,42,.12);overflow:hidden}
+    .y83-market-brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .y83-market-coin{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#f3ba2f,#d99b13);color:#101827;font-size:13px;font-weight:950;box-shadow:0 0 0 4px rgba(243,186,47,.12)}
+    .y83-market-kicker{display:flex;align-items:center;gap:7px;margin-bottom:5px;color:#9aa9bc;font-size:9px;font-weight:850;letter-spacing:1.05px;text-transform:uppercase}
+    .y83-market-dot{width:6px;height:6px;border-radius:50%;background:#f0b90b;box-shadow:0 0 0 4px rgba(240,185,11,.12)}
+    .y83-market-title{font-size:14px;font-weight:850;letter-spacing:.15px;color:#f8fafc}
+    .y83-market-sub{margin-top:4px;color:#8291a5;font-size:10px;line-height:1.4}
+    .y83-market-price-label{color:#8d9caf;font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+    .y83-market-price{margin-top:4px;color:#f8fafc;font-size:clamp(21px,3vw,27px);font-weight:850;letter-spacing:-.7px;font-variant-numeric:tabular-nums}
+    .y83-market-change{display:inline-flex;align-items:center;gap:5px;margin-top:5px;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+    .y83-market-change.up{color:#0ecb81}.y83-market-change.down{color:#f6465d}
+    .y83-market-chart{width:100%;height:54px;display:block;overflow:visible}
+    .y83-market-chart path{fill:none;stroke:#0ecb81;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s ease}
+    .y83-market-chart path.down{stroke:#f6465d}
+    .y83-market-side{display:flex;flex-direction:column;align-items:flex-end;gap:9px}
+    .y83-market-badge{padding:5px 8px;border:1px solid #344258;border-radius:6px;color:#d5deea;font-size:9px;font-weight:850;letter-spacing:.65px;white-space:nowrap}
+    .y83-market-cta{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border-radius:7px;background:#f0b90b;color:#111827!important;text-decoration:none;font-size:10px;font-weight:900;white-space:nowrap;transition:filter .2s ease,transform .2s ease}
+    .y83-market-cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+    .y83-market-disclaimer{max-width:1120px;margin:6px auto 0;padding:0 3px;color:#8793a4;font-size:9px;line-height:1.4}
+    @media(max-width:760px){.y83-market-panel{grid-template-columns:1fr 1fr;gap:14px;padding:15px}.y83-market-brand{grid-column:1}.y83-market-side{align-items:flex-end}.y83-market-chart{height:45px}.y83-market-disclaimer{font-size:8px}}
+    @media(max-width:420px){.y83-market-strip{padding:0 10px}.y83-market-panel{gap:11px;padding:13px;border-radius:11px}.y83-market-coin{width:36px;height:36px;flex-basis:36px;font-size:11px}.y83-market-title{font-size:12px}.y83-market-sub{font-size:9px}.y83-market-price{font-size:21px}.y83-market-badge{font-size:8px;padding:4px 6px}.y83-market-cta{min-height:31px;padding:0 9px;font-size:9px}}
+    @media(prefers-reduced-motion:reduce){.y83-market-cta{transition:none}}
+  </style>
+  <div class="y83-market-panel">
+    <div class="y83-market-brand">
+      <span class="y83-market-coin" aria-hidden="true">Y83</span>
+      <div><div class="y83-market-kicker"><span class="y83-market-dot"></span> YUSUF83 PLATFORM INDEX</div><div class="y83-market-title">YUSUF83 Market</div><div class="y83-market-sub">Platform activity visualisation</div></div>
     </div>
-  </section>
+    <div>
+      <div class="y83-market-price-label">Illustrative index value</div>
+      <div class="y83-market-price" id="y83MarketPrice">1,000.00</div>
+      <div class="y83-market-change up" id="y83MarketChange" aria-live="off">▲ +0.00% <span>simulated movement</span></div>
+    </div>
+    <div>
+      <div class="y83-market-kicker">RECENT MOVEMENT</div>
+      <svg class="y83-market-chart" viewBox="0 0 240 60" preserveAspectRatio="none" role="img" aria-label="Illustrative animated index movement chart"><path id="y83MarketLine" d="M0 42 L20 38 L40 44 L60 31 L80 35 L100 24 L120 29 L140 18 L160 25 L180 16 L200 21 L220 10 L240 14"/></svg>
+    </div>
+    <div class="y83-market-side">
+      <span class="y83-market-badge">DEMO · NOT A TRADED TOKEN</span>
+      <a class="y83-market-cta" href="https://uplcm.com/4/12549707" target="_blank" rel="sponsored noopener noreferrer">View Sponsored Ad ↗</a>
+    </div>
+  </div>
+  <p class="y83-market-disclaimer">Demonstration only: this animated index is a visual simulation, not a live market feed, cryptocurrency, investment, token price or measure of actual revenue.</p>
+  <script>
+  (() => {
+    const priceNode=document.getElementById('y83MarketPrice');
+    const changeNode=document.getElementById('y83MarketChange');
+    const line=document.getElementById('y83MarketLine');
+    if(!priceNode||!changeNode||!line)return;
+    let value=1000,points=Array.from({length:24},(_,i)=>30+Math.sin(i*.62)*8+(Math.random()-.5)*7),start=value;
+    const draw=()=>{
+      const min=Math.min(...points),max=Math.max(...points),range=Math.max(1,max-min);
+      const d=points.map((v,i)=>{const x=i*240/(points.length-1),y=52-((v-min)/range)*42;return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}).join(' ');
+      line.setAttribute('d',d);
+    };
+    draw();
+    window.setInterval(()=>{
+      const previous=value;
+      value=Math.max(850,Math.min(1150,value+(Math.random()-.49)*5.8));
+      const delta=(value-start)/start*100;
+      const up=value>=previous;
+      priceNode.textContent=value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+      changeNode.className='y83-market-change '+(delta>=0?'up':'down');
+      changeNode.innerHTML=(delta>=0?'▲ +':'▼ ')+Math.abs(delta).toFixed(2)+'% <span>simulated movement</span>';
+      points.push(points[points.length-1]+(Math.random()-.49)*8);
+      points.shift();
+      line.classList.toggle('down',!up);
+      draw();
+    },3200);
+  })();
+  </script>
+</section>
 
  <section class="welcome-stream" aria-label="Welcome message">
    <div class="welcome-stream-track">

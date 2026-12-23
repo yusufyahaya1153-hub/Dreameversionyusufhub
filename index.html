@@ -474,18 +474,25 @@ header .logo.y83-compact-wordmark .y83-wordmark small{font-size:9px!important;fo
     .y83-market-chart path{fill:none;stroke:#0ecb81;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s ease}
     .y83-market-chart path.down{stroke:#f6465d}
     .y83-market-side{display:flex;flex-direction:column;align-items:flex-end;gap:9px}
+    .y83-market-action-row{display:flex;align-items:flex-end;justify-content:flex-end;gap:8px}
+    .y83-market-guide{display:block;width:39px;height:58px;flex:0 0 39px;transform-origin:50% 90%;animation:y83GuideBob 1.8s ease-in-out infinite}
+    .y83-market-guide svg{display:block;width:100%;height:100%;overflow:visible}
+    .y83-guide-leg{transform-box:fill-box;transform-origin:50% 8%;animation:y83GuideWalk .48s ease-in-out infinite alternate}
+    .y83-guide-leg-right{animation-delay:-.48s}
+    @keyframes y83GuideWalk{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}
+    @keyframes y83GuideBob{0%,100%{transform:translateY(1px)}50%{transform:translateY(-3px)}}
     .y83-market-badge{padding:5px 8px;border:1px solid #344258;border-radius:6px;color:#d5deea;font-size:9px;font-weight:850;letter-spacing:.65px;white-space:nowrap}
     .y83-market-cta{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border-radius:7px;background:#f0b90b;color:#111827!important;text-decoration:none;font-size:10px;font-weight:900;white-space:nowrap;transition:filter .2s ease,transform .2s ease}
     .y83-market-cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
     .y83-market-disclaimer{max-width:1120px;margin:6px auto 0;padding:0 3px;color:#8793a4;font-size:9px;line-height:1.4}
     @media(max-width:760px){.y83-market-panel{grid-template-columns:1fr 1fr;gap:14px;padding:15px}.y83-market-brand{grid-column:1}.y83-market-side{align-items:flex-end}.y83-market-chart{height:45px}.y83-market-disclaimer{font-size:8px}}
     @media(max-width:420px){.y83-market-strip{padding:0 10px}.y83-market-panel{gap:11px;padding:13px;border-radius:11px}.y83-market-coin{width:36px;height:36px;flex-basis:36px;font-size:11px}.y83-market-title{font-size:12px}.y83-market-sub{font-size:9px}.y83-market-price{font-size:21px}.y83-market-badge{font-size:8px;padding:4px 6px}.y83-market-cta{min-height:31px;padding:0 9px;font-size:9px}}
-    @media(prefers-reduced-motion:reduce){.y83-market-cta{transition:none}}
+    @media(prefers-reduced-motion:reduce){.y83-market-cta{transition:none}.y83-market-guide,.y83-guide-leg{animation:none}}
   </style>
   <div class="y83-market-panel">
     <div class="y83-market-brand">
       <span class="y83-market-coin" aria-hidden="true">Y83</span>
-      <div><div class="y83-market-kicker"><span class="y83-market-dot"></span> YUSUF83 PLATFORM INDEX</div><div class="y83-market-title">YUSUF83 Market</div><div class="y83-market-sub">Platform activity visualisation</div></div>
+      <div><div class="y83-market-kicker"><span class="y83-market-dot"></span> YUSUF83 PLATFORM INDEX</div><div class="y83-market-title">YUSUF83 Market</div><div class="y83-market-sub">Platform activity visualisation · updates every 30 minutes</div></div>
     </div>
     <div>
       <div class="y83-market-price-label">Illustrative index value</div>
@@ -498,7 +505,25 @@ header .logo.y83-compact-wordmark .y83-wordmark small{font-size:9px!important;fo
     </div>
     <div class="y83-market-side">
       <span class="y83-market-badge">DEMO · NOT A TRADED TOKEN</span>
-      <a class="y83-market-cta" href="https://uplcm.com/4/12549707" target="_blank" rel="sponsored noopener noreferrer">View Sponsored Ad ↗</a>
+      <div class="y83-market-action-row">
+        <span class="y83-market-guide" aria-hidden="true">
+          <svg viewBox="0 0 72 94" role="img">
+            <ellipse cx="34" cy="89" rx="22" ry="3.5" fill="#020617" opacity=".35"/>
+            <path d="M28 56L26 75" stroke="#d49a62" stroke-width="8" stroke-linecap="round"/>
+            <path d="M43 56L44 75" stroke="#d49a62" stroke-width="8" stroke-linecap="round"/>
+            <g class="y83-guide-leg y83-guide-leg-left"><path d="M26 72L19 85" stroke="#d49a62" stroke-width="7" stroke-linecap="round"/><path d="M19 85L10 86" stroke="#172554" stroke-width="6" stroke-linecap="round"/></g>
+            <g class="y83-guide-leg y83-guide-leg-right"><path d="M44 72L51 84" stroke="#d49a62" stroke-width="7" stroke-linecap="round"/><path d="M51 84L60 85" stroke="#172554" stroke-width="6" stroke-linecap="round"/></g>
+            <path d="M18 35Q17 28 25 27H46Q54 28 53 37L49 63H21Z" fill="#17634e" stroke="#0b3b31" stroke-width="1.5"/>
+            <path d="M43 39L58 31L64 32" fill="none" stroke="#d49a62" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 40L10 51" fill="none" stroke="#d49a62" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="36" cy="19" rx="15" ry="16" fill="#c98259"/>
+            <path d="M21 17Q19 2 36 2Q53 3 51 18L46 14Q35 10 25 17Z" fill="#263c31"/>
+            <circle cx="31" cy="20" r="1.8" fill="#17221c"/><circle cx="41" cy="20" r="1.8" fill="#17221c"/>
+            <path d="M31 27Q36 31 42 26" fill="none" stroke="#8b4939" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <a class="y83-market-cta" href="https://uplcm.com/4/12549707" target="_blank" rel="sponsored noopener noreferrer">View Sponsored Ad ↗</a>
+      </div>
     </div>
   </div>
   <p class="y83-market-disclaimer">Demonstration only: this animated index is a visual simulation, not a live market feed, cryptocurrency, investment, token price or measure of actual revenue.</p>
@@ -527,7 +552,7 @@ header .logo.y83-compact-wordmark .y83-wordmark small{font-size:9px!important;fo
       points.shift();
       line.classList.toggle('down',!up);
       draw();
-    },3200);
+    },30*60*1000);
   })();
   </script>
 </section>

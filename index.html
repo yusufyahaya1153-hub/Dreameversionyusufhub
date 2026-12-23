@@ -533,26 +533,42 @@ header .logo.y83-compact-wordmark .y83-wordmark small{font-size:9px!important;fo
     const changeNode=document.getElementById('y83MarketChange');
     const line=document.getElementById('y83MarketLine');
     if(!priceNode||!changeNode||!line)return;
-    let value=1000,points=Array.from({length:24},(_,i)=>30+Math.sin(i*.62)*8+(Math.random()-.5)*7),start=value;
+
+    // Demonstration values only: the price animates each second.
+    let value=1000;
+    let periodStart=value;
+    let points=Array.from({length:24},(_,i)=>30+Math.sin(i*.62)*8+(Math.random()-.5)*7);
+
     const draw=()=>{
       const min=Math.min(...points),max=Math.max(...points),range=Math.max(1,max-min);
-      const d=points.map((v,i)=>{const x=i*240/(points.length-1),y=52-((v-min)/range)*42;return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}).join(' ');
+      const d=points.map((v,i)=>{
+        const x=i*240/(points.length-1),y=52-((v-min)/range)*42;
+        return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+      }).join(' ');
       line.setAttribute('d',d);
     };
-    draw();
-    window.setInterval(()=>{
-      const previous=value;
-      value=Math.max(850,Math.min(1150,value+(Math.random()-.49)*5.8));
-      const delta=(value-start)/start*100;
-      const up=value>=previous;
+
+    const updatePrice=()=>{
+      value=Math.max(850,Math.min(1150,value+(Math.random()-.5)*1.8));
       priceNode.textContent=value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-      changeNode.className='y83-market-change '+(delta>=0?'up':'down');
-      changeNode.innerHTML=(delta>=0?'▲ +':'▼ ')+Math.abs(delta).toFixed(2)+'% <span>simulated movement</span>';
-      points.push(points[points.length-1]+(Math.random()-.49)*8);
+      points.push(points[points.length-1]+(Math.random()-.5)*4);
       points.shift();
-      line.classList.toggle('down',!up);
       draw();
-    },30*60*1000);
+    };
+
+    const updateThirtyMinuteChange=()=>{
+      const delta=((value-periodStart)/periodStart)*100;
+      const up=delta>=0;
+      changeNode.className='y83-market-change '+(up?'up':'down');
+      changeNode.innerHTML=(up?'▲ +':'▼ ')+Math.abs(delta).toFixed(2)+'% <span>last 30 min · simulated</span>';
+      line.classList.toggle('down',!up);
+      periodStart=value;
+    };
+
+    draw();
+    updatePrice();
+    window.setInterval(updatePrice,1000);
+    window.setInterval(updateThirtyMinuteChange,30*60*1000);
   })();
   </script>
 </section>

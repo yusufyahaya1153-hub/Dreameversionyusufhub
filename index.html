@@ -490,8 +490,10 @@ header .logo.y83-compact-wordmark .y83-wordmark small{font-size:9px!important;fo
     @keyframes y83GuideWalk{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}
     @keyframes y83GuideBob{0%,100%{transform:translateY(1px)}50%{transform:translateY(-3px)}}
     .y83-market-badge{padding:6px 10px;border:1px solid rgba(148,163,184,.25);border-radius:7px;background:rgba(15,23,42,.55);color:#cbd5e1;font-size:8px;font-weight:850;letter-spacing:.8px;white-space:nowrap}
-    .y83-market-cta{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.18);border-radius:9px;background:linear-gradient(135deg,#ffdc66,#f0b90b);color:#111827!important;text-decoration:none;font-size:10px;font-weight:900;white-space:nowrap;box-shadow:0 7px 20px rgba(240,185,11,.16);transition:filter .2s ease,transform .2s ease,box-shadow .2s ease}
-    .y83-market-cta:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 10px 24px rgba(240,185,11,.22)}
+    .y83-market-cta{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.18);border-radius:9px;background:linear-gradient(135deg,#ffdc66,#f0b90b);color:#111827!important;text-decoration:none;font-size:10px;font-weight:900;white-space:nowrap;box-shadow:0 7px 20px rgba(240,185,11,.16);transition:filter .2s ease,box-shadow .2s ease;animation:y83CtaFloat 2.2s ease-in-out infinite;will-change:transform}
+    @keyframes y83CtaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+    .y83-market-cta:hover{filter:brightness(1.08);animation-play-state:paused;box-shadow:0 12px 26px rgba(240,185,11,.28)}
+
     .y83-market-pointer{display:inline-block;color:#f5c542;font-size:25px;font-weight:900;line-height:1;text-shadow:0 0 14px rgba(245,197,66,.4);animation:y83PointerNudge .85s ease-in-out infinite alternate}
     .y83-cta-arrow{display:inline-block;margin-left:3px;font-size:12px;transition:transform .2s ease}
     .y83-market-cta:hover .y83-cta-arrow{transform:translate(2px,-2px)}
@@ -499,7 +501,7 @@ header .logo.y83-compact-wordmark .y83-wordmark small{font-size:9px!important;fo
     .y83-market-disclaimer{max-width:1160px;margin:7px auto 0;padding:0 3px;color:#8291a5;font-size:9px;line-height:1.5}
     @media(max-width:760px){.y83-market-strip{margin:12px auto 18px;padding:0 12px}.y83-market-panel{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand price" "side side" "chart chart";gap:16px;padding:18px 16px}.y83-market-side{flex-direction:row;align-items:center;justify-content:space-between}.y83-market-chart{height:145px}.y83-market-panel>div:nth-child(3){padding:12px 10px 8px}}
     @media(max-width:420px){.y83-market-strip{padding:0 9px}.y83-market-panel{gap:13px;padding:15px 12px;border-radius:15px}.y83-market-coin{width:39px;height:39px;flex-basis:39px;border-radius:12px;font-size:12px}.y83-market-brand{gap:10px}.y83-market-title{font-size:14px}.y83-market-sub{font-size:9px}.y83-market-price{font-size:25px}.y83-market-price-label{font-size:8px}.y83-market-change{font-size:9px}.y83-market-chart{height:122px}.y83-market-badge{font-size:7px;padding:5px 7px}.y83-market-cta{min-height:34px;padding:0 10px;font-size:9px}.y83-market-guide{width:30px;height:45px;flex-basis:30px}}
-    @media(prefers-reduced-motion:reduce){.y83-market-cta{transition:none}.y83-market-guide,.y83-guide-leg{animation:none}}
+    @media(prefers-reduced-motion:reduce){.y83-market-cta{transition:none;animation:none;transform:none}.y83-market-guide,.y83-guide-leg{animation:none}}
   </style>
   <div class="y83-market-panel">
     <div class="y83-market-brand">

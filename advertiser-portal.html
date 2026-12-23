@@ -31,6 +31,13 @@
 .status-list{display:grid;gap:12px}.status-item{padding:14px;border:1px solid var(--line);border-radius:13px}.status-item strong{display:block;font-size:13px;color:var(--navy);margin-bottom:4px}.status-item p{font-size:12px;line-height:1.65;margin:0}.state.pending{background:#f8eee2;color:#8b5e3c}.state.approved{background:#eaf8ef;color:#16803c}.state.rejected{background:#fdecec;color:#c62828}.state.paid{background:#eaf3ec;color:#16803c}
 .rate-list{display:grid;gap:12px}.rate{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.rate:last-child{border:0}.rate strong{font-size:13px;color:var(--navy)}.rate span{font-size:13px;color:var(--blue);font-weight:800;white-space:nowrap}.small-copy{font-size:12px;color:var(--muted);line-height:1.7}
 .tracking-dashboard{margin:24px 0 28px;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,28px);background:#fff;box-shadow:0 12px 32px #1018280b}
+.account-panel{margin:24px 0 28px;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,28px);background:#fff;box-shadow:0 12px 32px #1018280b}
+.account-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);gap:18px;align-items:start}
+.account-form{display:grid;gap:12px}.account-form input{width:100%;min-height:48px;box-sizing:border-box;border:1px solid #d8deea;border-radius:10px;padding:12px 13px;font:14px 'DM Sans',sans-serif}
+.account-actions{display:flex;gap:10px;flex-wrap:wrap}.account-actions button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#176b45;color:#fff;font-weight:800;cursor:pointer}.account-actions button.secondary{background:#edf3ee;color:#245b40}.account-actions button:disabled{opacity:.6;cursor:wait}
+.account-message{margin:10px 0 0;font-size:13px;line-height:1.6}.account-list{display:grid;gap:12px;margin-top:16px}.account-campaign{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fbfcfa}.account-campaign h3{margin:0 0 7px;color:var(--navy);font-size:16px}.account-campaign p{margin:5px 0;font-size:12px;color:#526b5d}.account-disclaimer{padding:12px 14px;border-radius:11px;background:#fff8e8;border:1px solid #f0dfb9;color:#71541d;font-size:12px;line-height:1.7;margin-top:14px}
+@media(max-width:760px){.account-grid{grid-template-columns:1fr}}
+
 .tracking-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .tracking-head h2{margin:0;color:var(--navy);font:800 22px Manrope,sans-serif}
 .tracking-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
@@ -61,6 +68,30 @@
 <div class="portal-top"><h1>Your advertiser workspace</h1><span class="preview-chip">● Submission open</span></div>
 <section class="welcome"><div><span class="account-label">YUSUF83 ADS · ADVERTISER PORTAL</span><h2>Your campaign workspace starts here.</h2><p>Submit campaign details, follow review outcomes and access verified campaign information as the platform develops.</p></div><div class="account-box"><span>ACCOUNT STATUS</span><strong>Guest submission available</strong><span>No account required to send a campaign request</span></div></section>
 <section class="metrics" aria-label="Campaign metrics"><article class="metric"><span>Campaign requests</span><b>—</b><small>Available after launch</small></article><article class="metric"><span>Impressions</span><b>—</b><small>Verified reporting only</small></article><article class="metric"><span>Clicks</span><b>—</b><small>Verified reporting only</small></article></section>
+
+<section class="account-panel" id="advertiserAccount">
+ <div class="tracking-head"><div><h2>Advertiser account</h2><p class="small-copy">Create an account or sign in to see campaign requests linked to your email.</p></div><span class="preview-chip">Optional account</span></div>
+ <div class="account-grid">
+  <form class="account-form" id="advertiserAuthForm">
+   <label for="advertiserEmail"><strong>Email address</strong></label>
+   <input id="advertiserEmail" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+   <label for="advertiserPassword"><strong>Password</strong></label>
+   <input id="advertiserPassword" type="password" autocomplete="current-password" minlength="10" maxlength="72" placeholder="At least 10 characters" required>
+   <div class="account-actions">
+    <button type="button" id="advertiserSignup">Create account</button>
+    <button type="submit" class="secondary" id="advertiserLogin">Sign in</button>
+    <button type="button" class="secondary" id="advertiserLogout" hidden>Sign out</button>
+   </div>
+   <p class="account-message" id="advertiserAuthMessage" role="status" aria-live="polite">Guest campaign submissions remain available below. An account is optional.</p>
+  </form>
+  <div>
+   <div class="status-item"><strong>What your account can do</strong><p>View the campaigns you submitted while signed in, check review status and see any manager update.</p></div>
+   <div class="status-item" style="margin-top:12px"><strong>Privacy and safety</strong><p>Your campaign list is private to your signed-in account. Do not share your password or tracking code.</p></div>
+  </div>
+ </div>
+ <div class="account-disclaimer">This account is for enquiry and campaign-status access only. Any business contracts, payment arrangements, invoices or payouts must be handled by an adult authorised representative. YUSUF83 does not accept payment through this account.</div>
+ <div id="advertiserAccountCampaigns" class="account-list" aria-live="polite"><p class="small-copy">Sign in to view campaigns linked to your account.</p></div>
+</section>
 <section class="tracking-dashboard" id="advertiserDashboard">
  <div class="tracking-head"><div><h2>My campaign dashboard</h2><p class="small-copy">Duba bukatar tallan da ka aika, matsayin amincewa, farashi da bayanan biyan kuɗi.</p></div><span class="preview-chip">Private tracking</span></div>
  <form class="tracking-form" id="trackingForm">
@@ -159,7 +190,7 @@ async function checkCampaign(code,phone){
  if(isShort&&phoneValue.replace(/\D/g,'').length<7){trackingResult.replaceChildren();addText(trackingResult,'p','Enter the phone number you used when submitting the campaign.','tracking-error');return;}
  trackingButton.disabled=true;trackingButton.textContent='CHECKING…';trackingResult.replaceChildren();addText(trackingResult,'p','Ana duba bayanan kamfen ɗinka…','small-copy');
  try{
-  const response=await fetch(TRACK_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms','Authorization':'Bearer sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms'},body:JSON.stringify({tracking_code:clean,phone_whatsapp:phoneValue})});
+  const response=await fetch(TRACK_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms','Authorization':'Bearer '+((await window.y83AdvertiserClient.auth.getSession()).data.session?.access_token||'sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms')},body:JSON.stringify({tracking_code:clean,phone_whatsapp:phoneValue})});
   const result=await response.json().catch(()=>({}));
   if(!response.ok||!result.ok)throw new Error(result.error||'Unable to retrieve this campaign.');
   sessionStorage.setItem('y83_advertiser_tracking_code',clean);
@@ -221,6 +252,64 @@ form.addEventListener('submit',async(event)=>{
  }catch(error){showMessage(error.message||'Network error. Please check your connection and retry.','error');}
  finally{button.disabled=false;button.textContent='SUBMIT CAMPAIGN REQUEST →';}
 });
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
+<script>
+(function(){
+ const URL='https://yibyxhikvmiqlshrlhfz.supabase.co';
+ const KEY='sb_publishable__pBbSvFBAbShsBP7ZJv6lg_yomUPYms';
+ const client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ window.y83AdvertiserClient=client;
+ const form=document.getElementById('advertiserAuthForm');
+ const email=document.getElementById('advertiserEmail');
+ const password=document.getElementById('advertiserPassword');
+ const message=document.getElementById('advertiserAuthMessage');
+ const signup=document.getElementById('advertiserSignup');
+ const login=document.getElementById('advertiserLogin');
+ const logout=document.getElementById('advertiserLogout');
+ const campaigns=document.getElementById('advertiserAccountCampaigns');
+ function say(text,ok){message.textContent=text;message.style.color=ok?'#176b45':'#a3261d';}
+ function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function state(v){return ({pending:'Waiting for review',approved:'Approved',rejected:'Not approved',changes_requested:'Changes requested',awaiting_payment:'Review complete — adult representative follow-up required',paid:'Payment status managed offline',published:'Published',scheduled:'Scheduled',paused:'Paused',completed:'Completed'})[v]||v;}
+ async function loadCampaigns(){
+  const {data:{session}}=await client.auth.getSession();
+  if(!session){campaigns.innerHTML='<p class="small-copy">Sign in to view campaigns linked to your account.</p>';return;}
+  campaigns.innerHTML='<p class="small-copy">Loading your campaigns…</p>';
+  const {data,error}=await client.from('advertiser_submissions').select('id,business_name,ad_type,duration,budget,status,created_at,updated_at,impressions,clicks,manager_note').order('created_at',{ascending:false}).limit(50);
+  if(error){campaigns.innerHTML='<p class="tracking-error">Could not load your account campaigns. Please retry.</p>';return;}
+  if(!data?.length){campaigns.innerHTML='<p class="small-copy">No campaigns are linked to this account yet. When you submit a campaign while signed in, it will appear here. Guest submissions can still be checked with the private tracking code.</p>';return;}
+  campaigns.innerHTML=data.map(c=>'<article class="account-campaign"><h3>'+safe(c.business_name)+'</h3><p><strong>Status:</strong> '+safe(state(c.status))+'</p><p><strong>Format / duration:</strong> '+safe(c.ad_type)+' · '+safe(c.duration)+'</p><p><strong>Submitted:</strong> '+safe(new Date(c.created_at).toLocaleString())+'</p><p><strong>Last update:</strong> '+safe(new Date(c.updated_at).toLocaleString())+'</p><p><strong>Verified impressions / clicks:</strong> '+safe(c.impressions)+' / '+safe(c.clicks)+'</p>'+(c.manager_note?'<p><strong>Manager update:</strong> '+safe(c.manager_note)+'</p>':'')+'</article>').join('');
+ }
+ async function sync(session){
+  const signed=!!session;
+  email.disabled=signed;password.disabled=signed;signup.hidden=signed;login.hidden=signed;logout.hidden=!signed;
+  if(signed){say('Signed in as '+session.user.email+'. Your account campaign list is ready.',true);}
+  else say('Guest campaign submissions remain available below. An account is optional.',true);
+  await loadCampaigns();
+ }
+ signup.addEventListener('click',async()=>{
+  const address=email.value.trim(),pass=password.value;
+  if(!address||pass.length<10){say('Enter a valid email and a password of at least 10 characters.',false);return;}
+  signup.disabled=true;signup.textContent='Creating…';
+  try{
+   const {data,error}=await client.auth.signUp({email:address,password:pass,options:{emailRedirectTo:location.href.split('#')[0]}});
+   if(error)throw error;
+   if(data.session){say('Your account is ready. You are signed in.',true);await sync(data.session);}
+   else say('Check your email and confirm your address, then return here and sign in. If the email does not arrive, check spam or try again later.',true);
+  }catch(e){say(e.message||'Could not create account. Please retry.',false);}
+  finally{signup.disabled=false;signup.textContent='Create account';}
+ });
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();const address=email.value.trim(),pass=password.value;
+  if(!address||!pass){say('Enter your email and password.',false);return;}
+  login.disabled=true;login.textContent='Signing in…';
+  try{const {data,error}=await client.auth.signInWithPassword({email:address,password:pass});if(error)throw error;password.value='';await sync(data.session);}
+  catch(e){say(e.message||'Sign in failed. Check your details and try again.',false);}
+  finally{login.disabled=false;login.textContent='Sign in';}
+ });
+ logout.addEventListener('click',async()=>{logout.disabled=true;try{const {error}=await client.auth.signOut();if(error)throw error;await sync(null);say('You have signed out.',true);}catch(e){say(e.message||'Could not sign out.',false);}finally{logout.disabled=false;}});
+ client.auth.onAuthStateChange((_event,session)=>{sync(session);});
+ client.auth.getSession().then(({data})=>sync(data.session));
+})();
 </script><script src="legal.js"></script>
 
 </body></html>

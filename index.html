@@ -498,6 +498,11 @@ header .logo.y83-compact-wordmark .y83-wordmark small{font-size:9px!important;fo
 </header>
   <section class="y83-market-strip" aria-label="YUSUF83 simulated platform market index">
   <style>
+    .y83-direct-offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%;max-width:440px;margin:8px 0 0 auto}
+    .y83-direct-offer{display:flex;flex-direction:column;gap:3px;padding:8px 10px;border:1px solid #dce3ed;border-radius:8px;background:#f7f8fb;color:#28364b;box-sizing:border-box;min-width:0}
+    .y83-direct-offer b{font-size:10px;font-weight:850}
+    .y83-direct-offer small{font-size:9px;color:#69778a;line-height:1.35}
+    .y83-direct-offer.pending{opacity:.8}
     .y83-optional-ad-note{display:block;width:100%;max-width:440px;margin:9px 0 0 auto;padding:9px 12px;box-sizing:border-box;border:1px solid #d9e2ee;border-left:3px solid #18a779;border-radius:9px;background:#f7fafc;color:#334155;font-size:11px;line-height:1.55;font-weight:550;text-align:left}
     .y83-optional-ad-note strong{color:#173b2b;font-weight:850}
     .y83-market-strip{max-width:1160px;margin:18px auto 24px;padding:0 16px;box-sizing:border-box}
@@ -540,8 +545,8 @@ header .logo.y83-compact-wordmark .y83-wordmark small{font-size:9px!important;fo
     .y83-market-cta:hover .y83-cta-arrow{transform:translate(2px,-2px)}
     @keyframes y83PointerNudge{from{transform:translateX(-2px)}to{transform:translateX(5px)}}
     .y83-market-disclaimer{max-width:1160px;margin:10px auto 0;padding:10px 13px;color:#334155;font-size:12px;line-height:1.65;font-weight:600;background:linear-gradient(135deg,#f8fafc,#eaf0f7);border:1px solid #d8e1ec;border-left:3px solid #d7a916;border-radius:10px;box-shadow:0 5px 16px rgba(15,23,42,.06)}
-    @media(max-width:760px){.y83-market-strip{margin:12px auto 18px;padding:0 12px}.y83-market-panel{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand price" "side side" "chart chart";gap:16px;padding:18px 16px}.y83-market-side{flex-direction:row;align-items:center;justify-content:space-between}.y83-market-chart{height:145px}.y83-market-panel>div:nth-child(3){padding:12px 10px 8px}}
-    @media(max-width:420px){.y83-market-strip{padding:0 9px}.y83-market-panel{gap:13px;padding:15px 12px;border-radius:15px}.y83-market-coin{width:39px;height:39px;flex-basis:39px;border-radius:12px;font-size:12px}.y83-market-brand{gap:10px}.y83-market-title{font-size:14px}.y83-market-sub{font-size:9px}.y83-market-price{font-size:25px}.y83-market-price-label{font-size:8px}.y83-market-change{font-size:9px}.y83-market-chart{height:122px}.y83-market-badge{font-size:7px;padding:5px 7px}.y83-market-cta{min-height:34px;padding:0 10px;font-size:9px}.y83-market-guide{width:30px;height:45px;flex-basis:30px}}
+    @media(max-width:760px){.y83-market-strip{margin:10px auto 14px;padding:0 10px}.y83-market-panel{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand price" "chart chart" "side side";align-items:start;gap:11px;padding:14px 12px}.y83-market-side{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px}.y83-market-action-row{justify-content:flex-start}.y83-market-chart{height:96px}.y83-market-panel>div:nth-child(3){padding:9px 9px 6px}.y83-optional-ad-note{margin:7px 0 0;max-width:none;font-size:10px;padding:7px 9px}}
+    @media(max-width:420px){.y83-market-strip{padding:0 8px}.y83-market-panel{gap:9px;padding:12px 10px;border-radius:15px}.y83-market-coin{width:39px;height:39px;flex-basis:39px;border-radius:12px;font-size:12px}.y83-market-brand{gap:10px}.y83-market-title{font-size:14px}.y83-market-sub{font-size:9px}.y83-market-price{font-size:25px}.y83-market-price-label{font-size:8px}.y83-market-change{font-size:9px}.y83-market-chart{height:82px}.y83-market-badge{font-size:7px;padding:5px 7px}.y83-market-cta{min-height:34px;padding:0 10px;font-size:9px}.y83-market-guide{width:30px;height:45px;flex-basis:30px}}
     @media(prefers-reduced-motion:reduce){.y83-market-cta{transition:none;animation:none;transform:none}.y83-market-guide,.y83-guide-leg{animation:none}}
   </style>
   <div class="y83-market-panel">
@@ -585,9 +590,15 @@ header .logo.y83-compact-wordmark .y83-wordmark small{font-size:9px!important;fo
           </svg>
         </span>
         <span class="y83-market-pointer" aria-hidden="true">➜</span>
-        <a class="y83-market-cta" href="https://uplcm.com/4/12549707" target="_blank" rel="sponsored noopener noreferrer" aria-label="Optional sponsored advertisement. Opens in a new tab.">View Sponsored Ad <span class="y83-cta-arrow" aria-hidden="true">↗</span></a>
+        <span class="y83-market-cta" aria-disabled="true" style="animation:none;cursor:not-allowed;opacity:.78">Sponsored offers under review</span>
       </div>
-      <p class="y83-optional-ad-note"><strong>Optional sponsored link.</strong> You do not have to click it. You can continue browsing and using YUSUF83 Ads without opening this advertisement. If you choose to open it, it will open separately in a new tab.</p>
+      <p class="y83-optional-ad-note"><strong>Sponsored offers are optional.</strong> You never have to open an advertisement. You can continue browsing YUSUF83 Ads normally. The four offer links will become available only after an adult account manager has checked that their destinations are suitable.</p>
+      <div class="y83-direct-offer-grid" aria-label="Four sponsored offer links awaiting review">
+        <span class="y83-direct-offer pending"><b>Sponsored offer 01</b><small>Awaiting destination review</small></span>
+        <span class="y83-direct-offer pending"><b>Sponsored offer 02</b><small>Awaiting destination review</small></span>
+        <span class="y83-direct-offer pending"><b>Sponsored offer 03</b><small>Awaiting destination review</small></span>
+        <span class="y83-direct-offer pending"><b>Sponsored offer 04</b><small>Awaiting destination review</small></span>
+      </div>
     </div>
   </div>
   <p class="y83-market-disclaimer">YUSUF83 Ads is building a modern advertising platform focused on professional standards, quality experiences and meaningful partnerships. This animated chart is an illustrative interface element and does not represent live market data or actual revenue.</p>
@@ -628,16 +639,20 @@ header .logo.y83-compact-wordmark .y83-wordmark small{font-size:9px!important;fo
       draw();
     };
 
+    let thirtyMinutePhase=0;
     const updateThirtyMinuteChange=()=>{
-      const delta=((value-periodStart)/periodStart)*100;
-      const up=delta>=0;
+      // Clearly simulated display: alternate green/red at each 30-minute boundary.
+      thirtyMinutePhase++;
+      const up=thirtyMinutePhase%2===0;
+      const magnitude=(0.10+Math.random()*1.40).toFixed(2);
       changeNode.className='y83-market-change '+(up?'up':'down');
-      changeNode.innerHTML=(up?'▲ +':'▼ ')+Math.abs(delta).toFixed(2)+'% <span>last 30 min · simulated</span>';
+      changeNode.innerHTML=(up?'▲ +':'▼ -')+magnitude+'% <span>last 30 min · simulated</span>';
       periodStart=value;
     };
 
     draw();
     updatePrice();
+    updateThirtyMinuteChange();
     window.setInterval(updatePrice,1000);
     window.setInterval(animateWave,50);
     window.setInterval(updateThirtyMinuteChange,30*60*1000);

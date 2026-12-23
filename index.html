@@ -419,6 +419,22 @@ body.menu-open .side-menu{transform:translateX(0)!important}
 }
 
 </style>
+
+<style>
+/* Three lively cartoon mascots surrounding the optional sponsored link */
+.y83-ad-mascot-stage{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:12px;width:min(100%,520px);min-height:104px;margin:8px auto 2px;padding:9px 10px;box-sizing:border-box}
+.y83-ad-mascot-stage .y83-voluntary-ad-link{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:13px 20px;font-weight:850;text-decoration:none;white-space:nowrap;box-shadow:0 8px 22px rgba(80,54,154,.2);transition:transform .2s ease,box-shadow .2s ease}
+.y83-ad-mascot-stage .y83-voluntary-ad-link:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(80,54,154,.28)}
+.y83-ad-mascot-stage .y83-ad-mascot{position:relative;z-index:1;display:block;width:57px;height:75px;flex:0 1 57px;filter:drop-shadow(0 5px 4px rgba(30,45,60,.16));transform-origin:50% 85%;animation:y83MascotBounce 1.65s ease-in-out infinite}
+.y83-ad-mascot-stage .y83-ad-mascot svg{display:block;width:100%;height:100%;overflow:visible}
+.y83-ad-mascot-stage .mascot-two{animation-delay:-.55s;animation-name:y83MascotWave}
+.y83-ad-mascot-stage .mascot-three{animation-delay:-1.05s;animation-name:y83MascotBounce}
+@keyframes y83MascotBounce{0%,100%{transform:translateY(3px) rotate(-5deg)}50%{transform:translateY(-9px) rotate(5deg)}}
+@keyframes y83MascotWave{0%,100%{transform:translateY(-2px) rotate(5deg)}50%{transform:translateY(-10px) rotate(-6deg)}}
+@media(max-width:480px){.y83-ad-mascot-stage{gap:5px;min-height:88px;padding:7px 3px}.y83-ad-mascot-stage .y83-ad-mascot{width:43px;height:61px;flex-basis:43px}.y83-ad-mascot-stage .y83-voluntary-ad-link{min-height:44px;padding:11px 12px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.y83-ad-mascot-stage .y83-ad-mascot{animation:none}.y83-ad-mascot-stage .y83-voluntary-ad-link{transition:none}}
+</style>
+
 </head>
 <body>
 <div class="y83-congrats-banner" role="status" aria-label="Congratulations message"><span class="y83-congrats-spark" aria-hidden="true">✦</span><span>WELCOME TO YUSUF83 ADS — CONNECTING BRANDS WITH NEW OPPORTUNITIES.</span><span class="y83-congrats-spark" aria-hidden="true">✦</span></div>
@@ -484,9 +500,20 @@ body.menu-open .side-menu{transform:translateX(0)!important}
           <path d="M37 33Q32 30 33 25M63 33Q68 30 67 25" fill="none" stroke="#d88b5f" stroke-width="2"/>
         </svg>
       </div>
-      <a class="y83-voluntary-ad-link" href="https://uplcm.com/4/12549707" target="_blank" rel="sponsored noopener noreferrer" aria-label="Open sponsored advertisement in a new tab">
-        View Sponsored Ad <span aria-hidden="true">↗</span>
-      </a>
+      <div class="y83-ad-mascot-stage" aria-label="Animated cartoon characters around the optional sponsored ad link">
+        <span class="y83-ad-mascot mascot-one" aria-hidden="true">
+          <svg viewBox="0 0 64 78"><path d="M13 76Q14 55 32 54Q50 55 51 76" fill="#287a58"/><path d="M23 55L32 65L41 55" fill="none" stroke="#f4d27a" stroke-width="3"/><ellipse cx="32" cy="31" rx="17" ry="19" fill="#c98259"/><path d="M14 29Q12 8 33 8Q52 9 50 29L44 23Q31 17 19 26Z" fill="#263c31"/><circle cx="26" cy="32" r="2.4" fill="#26302a"/><circle cx="38" cy="32" r="2.4" fill="#26302a"/><path d="M26 41Q32 46 39 40" fill="none" stroke="#8b4939" stroke-width="2" stroke-linecap="round"/><path d="M16 60L5 69M48 60L59 69" stroke="#287a58" stroke-width="7" stroke-linecap="round"/></svg>
+        </span>
+        <span class="y83-ad-mascot mascot-two" aria-hidden="true">
+          <svg viewBox="0 0 64 78"><path d="M12 76Q14 54 32 54Q50 54 52 76" fill="#4268b5"/><path d="M17 25Q18 7 33 8Q49 8 49 27L44 24Q32 18 20 27Z" fill="#4a3027"/><ellipse cx="32" cy="32" rx="17" ry="19" fill="#e0a879"/><circle cx="26" cy="33" r="2.3" fill="#30251f"/><circle cx="38" cy="33" r="2.3" fill="#30251f"/><path d="M26 42Q32 47 39 41" fill="none" stroke="#9b5845" stroke-width="2" stroke-linecap="round"/><path d="M22 56L32 65L42 56" fill="none" stroke="#f4d27a" stroke-width="3"/></svg>
+        </span>
+        <span class="y83-ad-mascot mascot-three" aria-hidden="true">
+          <svg viewBox="0 0 64 78"><path d="M12 76Q14 54 32 54Q50 54 52 76" fill="#a65c43"/><path d="M13 29Q12 9 32 8Q52 8 51 29L45 23Q32 17 19 25Z" fill="#222b27"/><ellipse cx="32" cy="32" rx="17" ry="19" fill="#9d6248"/><circle cx="26" cy="33" r="2.3" fill="#242a26"/><circle cx="38" cy="33" r="2.3" fill="#242a26"/><path d="M26 42Q32 46 39 41" fill="none" stroke="#633b31" stroke-width="2" stroke-linecap="round"/><path d="M22 57L32 65L42 57" fill="none" stroke="#f0c86b" stroke-width="3"/></svg>
+        </span>
+        <a class="y83-voluntary-ad-link" href="https://uplcm.com/4/12549707" target="_blank" rel="sponsored noopener noreferrer" aria-label="Open sponsored advertisement in a new tab">
+          View Sponsored Ad <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
   </section>
 

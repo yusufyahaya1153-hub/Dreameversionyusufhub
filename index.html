@@ -458,41 +458,49 @@ header .logo.y83-compact-wordmark .y83-wordmark small{font-size:9px!important;fo
 </header>
   <section class="y83-market-strip" aria-label="YUSUF83 simulated platform market index">
   <style>
-    .y83-market-strip{max-width:1120px;margin:12px auto 18px;padding:0 16px;box-sizing:border-box}
-    .y83-market-panel{display:grid;grid-template-columns:minmax(210px,1.1fr) minmax(180px,.9fr) minmax(180px,.8fr) minmax(150px,.65fr);align-items:center;gap:18px;padding:17px 20px;background:#0b1220;border:1px solid #1f2b3d;border-radius:14px;color:#f4f7fb;box-shadow:0 12px 30px rgba(15,23,42,.12);overflow:hidden}
-    .y83-market-brand{display:flex;align-items:center;gap:12px;min-width:0}
-    .y83-market-coin{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#f3ba2f,#d99b13);color:#101827;font-size:13px;font-weight:950;box-shadow:0 0 0 4px rgba(243,186,47,.12)}
-    .y83-market-kicker{display:flex;align-items:center;gap:7px;margin-bottom:5px;color:#9aa9bc;font-size:9px;font-weight:850;letter-spacing:1.05px;text-transform:uppercase}
-    .y83-market-dot{width:6px;height:6px;border-radius:50%;background:#f0b90b;box-shadow:0 0 0 4px rgba(240,185,11,.12)}
-    .y83-market-title{font-size:14px;font-weight:850;letter-spacing:.15px;color:#f8fafc}
-    .y83-market-sub{margin-top:4px;color:#8291a5;font-size:10px;line-height:1.4}
-    .y83-market-price-label{color:#8d9caf;font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
-    .y83-market-price{margin-top:4px;color:#f8fafc;font-size:clamp(21px,3vw,27px);font-weight:850;letter-spacing:-.7px;font-variant-numeric:tabular-nums}
-    .y83-market-change{display:inline-flex;align-items:center;gap:5px;margin-top:5px;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+    .y83-market-strip{max-width:1160px;margin:18px auto 24px;padding:0 16px;box-sizing:border-box}
+    .y83-market-panel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.7fr) auto;grid-template-areas:"brand price side" "chart chart chart";align-items:center;gap:20px 24px;padding:24px 26px 20px;background:radial-gradient(ellipse at 12% 0%,rgba(27,83,113,.24),transparent 42%),linear-gradient(145deg,#0b1220 0%,#101a2b 58%,#0a1220 100%);border:1px solid rgba(116,145,177,.24);border-radius:20px;color:#f4f7fb;box-shadow:0 24px 60px rgba(2,8,23,.28),inset 0 1px 0 rgba(255,255,255,.055);overflow:hidden}
+    .y83-market-panel:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#f0b90b 18%,#0ecb81 55%,transparent 92%);opacity:.9}
+    .y83-market-brand{grid-area:brand;display:flex;align-items:center;gap:15px;min-width:0}
+    .y83-market-coin{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#ffe18a,#e6a900 72%);color:#101827;font-size:14px;font-weight:950;box-shadow:0 8px 24px rgba(240,185,11,.18),inset 0 1px 0 rgba(255,255,255,.65)}
+    .y83-market-kicker{display:flex;align-items:center;gap:8px;margin-bottom:7px;color:#91a3b9;font-size:9px;font-weight:850;letter-spacing:1.25px;text-transform:uppercase}
+    .y83-market-dot{width:7px;height:7px;border-radius:50%;background:#f0b90b;box-shadow:0 0 0 4px rgba(240,185,11,.12)}
+    .y83-market-title{font-size:clamp(16px,2vw,20px);font-weight:850;letter-spacing:-.3px;color:#f8fafc}
+    .y83-market-sub{margin-top:6px;color:#8293a9;font-size:10px;line-height:1.5}
+    .y83-market-panel>div:nth-child(2){grid-area:price}
+    .y83-market-price-label{color:#91a3b9;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+    .y83-market-price{margin-top:5px;color:#f8fafc;font-size:clamp(27px,4vw,36px);font-weight:900;letter-spacing:-1.2px;font-variant-numeric:tabular-nums}
+    .y83-market-change{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
     .y83-market-change.up{color:#0ecb81}.y83-market-change.down{color:#f6465d}
-    .y83-market-chart{width:100%;height:54px;display:block;overflow:visible}
-    .y83-market-chart path{fill:none;stroke:#0ecb81;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s ease}
-    .y83-market-chart path.down{stroke:#f6465d}
-    .y83-market-side{display:flex;flex-direction:column;align-items:flex-end;gap:9px}
-    .y83-market-action-row{display:flex;align-items:flex-end;justify-content:flex-end;gap:8px}
+    .y83-market-panel>div:nth-child(3){grid-area:chart;min-width:0;padding:15px 16px 10px;border:1px solid rgba(125,151,180,.14);border-radius:13px;background:rgba(3,10,21,.42)}
+    .y83-market-panel>div:nth-child(3) .y83-market-kicker{margin-bottom:9px}
+    .y83-market-chart{width:100%;height:172px;display:block;overflow:visible}
+    .y83-market-chart .y83-grid{stroke:rgba(139,160,184,.13);stroke-width:.7;stroke-dasharray:2 3}
+    .y83-market-chart .y83-wick{stroke-width:1.2;opacity:.95}
+    .y83-market-chart .y83-candle-up{fill:#0ecb81;stroke:#0ecb81}
+    .y83-market-chart .y83-candle-down{fill:#f6465d;stroke:#f6465d}
+    .y83-market-chart #y83MarketLine{fill:none;stroke:#7dd3fc;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;opacity:.82;transition:stroke .25s ease}
+    .y83-market-chart #y83MarketLine.down{stroke:#fb7185}
+    .y83-market-side{grid-area:side;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+    .y83-market-action-row{display:flex;align-items:flex-end;justify-content:flex-end;gap:10px}
     .y83-market-guide{display:block;width:39px;height:58px;flex:0 0 39px;transform-origin:50% 90%;animation:y83GuideBob 1.8s ease-in-out infinite}
     .y83-market-guide svg{display:block;width:100%;height:100%;overflow:visible}
     .y83-guide-leg{transform-box:fill-box;transform-origin:50% 8%;animation:y83GuideWalk .48s ease-in-out infinite alternate}
     .y83-guide-leg-right{animation-delay:-.48s}
     @keyframes y83GuideWalk{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}
     @keyframes y83GuideBob{0%,100%{transform:translateY(1px)}50%{transform:translateY(-3px)}}
-    .y83-market-badge{padding:5px 8px;border:1px solid #344258;border-radius:6px;color:#d5deea;font-size:9px;font-weight:850;letter-spacing:.65px;white-space:nowrap}
-    .y83-market-cta{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border-radius:7px;background:#f0b90b;color:#111827!important;text-decoration:none;font-size:10px;font-weight:900;white-space:nowrap;transition:filter .2s ease,transform .2s ease}
-    .y83-market-cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
-    .y83-market-disclaimer{max-width:1120px;margin:6px auto 0;padding:0 3px;color:#8793a4;font-size:9px;line-height:1.4}
-    @media(max-width:760px){.y83-market-panel{grid-template-columns:1fr 1fr;gap:14px;padding:15px}.y83-market-brand{grid-column:1}.y83-market-side{align-items:flex-end}.y83-market-chart{height:45px}.y83-market-disclaimer{font-size:8px}}
-    @media(max-width:420px){.y83-market-strip{padding:0 10px}.y83-market-panel{gap:11px;padding:13px;border-radius:11px}.y83-market-coin{width:36px;height:36px;flex-basis:36px;font-size:11px}.y83-market-title{font-size:12px}.y83-market-sub{font-size:9px}.y83-market-price{font-size:21px}.y83-market-badge{font-size:8px;padding:4px 6px}.y83-market-cta{min-height:31px;padding:0 9px;font-size:9px}}
+    .y83-market-badge{padding:6px 10px;border:1px solid rgba(148,163,184,.25);border-radius:7px;background:rgba(15,23,42,.55);color:#cbd5e1;font-size:8px;font-weight:850;letter-spacing:.8px;white-space:nowrap}
+    .y83-market-cta{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.18);border-radius:9px;background:linear-gradient(135deg,#ffdc66,#f0b90b);color:#111827!important;text-decoration:none;font-size:10px;font-weight:900;white-space:nowrap;box-shadow:0 7px 20px rgba(240,185,11,.16);transition:filter .2s ease,transform .2s ease,box-shadow .2s ease}
+    .y83-market-cta:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 10px 24px rgba(240,185,11,.22)}
+    .y83-market-disclaimer{max-width:1160px;margin:7px auto 0;padding:0 3px;color:#8291a5;font-size:9px;line-height:1.5}
+    @media(max-width:760px){.y83-market-strip{margin:12px auto 18px;padding:0 12px}.y83-market-panel{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand price" "side side" "chart chart";gap:16px;padding:18px 16px}.y83-market-side{flex-direction:row;align-items:center;justify-content:space-between}.y83-market-chart{height:145px}.y83-market-panel>div:nth-child(3){padding:12px 10px 8px}}
+    @media(max-width:420px){.y83-market-strip{padding:0 9px}.y83-market-panel{gap:13px;padding:15px 12px;border-radius:15px}.y83-market-coin{width:39px;height:39px;flex-basis:39px;border-radius:12px;font-size:12px}.y83-market-brand{gap:10px}.y83-market-title{font-size:14px}.y83-market-sub{font-size:9px}.y83-market-price{font-size:25px}.y83-market-price-label{font-size:8px}.y83-market-change{font-size:9px}.y83-market-chart{height:122px}.y83-market-badge{font-size:7px;padding:5px 7px}.y83-market-cta{min-height:34px;padding:0 10px;font-size:9px}.y83-market-guide{width:30px;height:45px;flex-basis:30px}}
     @media(prefers-reduced-motion:reduce){.y83-market-cta{transition:none}.y83-market-guide,.y83-guide-leg{animation:none}}
   </style>
   <div class="y83-market-panel">
     <div class="y83-market-brand">
       <span class="y83-market-coin" aria-hidden="true">Y83</span>
-      <div><div class="y83-market-kicker"><span class="y83-market-dot"></span> YUSUF83 PLATFORM INDEX</div><div class="y83-market-title">YUSUF83 Market</div><div class="y83-market-sub">Platform activity visualisation · updates every 30 minutes</div></div>
+      <div><div class="y83-market-kicker"><span class="y83-market-dot"></span> YUSUF83 PLATFORM INDEX</div><div class="y83-market-title">YUSUF83 Market</div><div class="y83-market-sub">Live-style platform simulation · price refreshes every second</div></div>
     </div>
     <div>
       <div class="y83-market-price-label">Illustrative index value</div>
@@ -501,7 +509,14 @@ header .logo.y83-compact-wordmark .y83-wordmark small{font-size:9px!important;fo
     </div>
     <div>
       <div class="y83-market-kicker">RECENT MOVEMENT</div>
-      <svg class="y83-market-chart" viewBox="0 0 240 60" preserveAspectRatio="none" role="img" aria-label="Illustrative animated index movement chart"><path id="y83MarketLine" d="M0 42 L20 38 L40 44 L60 31 L80 35 L100 24 L120 29 L140 18 L160 25 L180 16 L200 21 L220 10 L240 14"/></svg>
+      <svg class="y83-market-chart" viewBox="0 0 240 60" preserveAspectRatio="none" role="img" aria-label="Illustrative simulated candlestick market chart with green and red candles">
+        <g class="y83-grid"><path d="M0 8H240M0 22H240M0 36H240M0 50H240"/><path d="M24 0V60M72 0V60M120 0V60M168 0V60M216 0V60"/></g>
+        <g opacity=".9">
+          <path class="y83-wick y83-candle-up" d="M8 35V49M20 28V43M32 31V46M44 22V38M56 25V41M68 18V33M80 20V36M92 13V29M104 16V32M116 9V26M128 13V30M140 18V35M152 11V27M164 7V24M176 12V29M188 6V22M200 10V27M212 3V19M224 8V25M236 5V20"/>
+          <rect class="y83-candle-up" x="6" y="39" width="4" height="7" rx=".5"/><rect class="y83-candle-down" x="18" y="32" width="4" height="7" rx=".5"/><rect class="y83-candle-up" x="30" y="34" width="4" height="7" rx=".5"/><rect class="y83-candle-up" x="42" y="26" width="4" height="8" rx=".5"/><rect class="y83-candle-down" x="54" y="29" width="4" height="7" rx=".5"/><rect class="y83-candle-up" x="66" y="22" width="4" height="8" rx=".5"/><rect class="y83-candle-down" x="78" y="24" width="4" height="7" rx=".5"/><rect class="y83-candle-up" x="90" y="17" width="4" height="8" rx=".5"/><rect class="y83-candle-up" x="102" y="19" width="4" height="8" rx=".5"/><rect class="y83-candle-up" x="114" y="13" width="4" height="8" rx=".5"/><rect class="y83-candle-down" x="126" y="17" width="4" height="8" rx=".5"/><rect class="y83-candle-down" x="138" y="23" width="4" height="8" rx=".5"/><rect class="y83-candle-up" x="150" y="15" width="4" height="8" rx=".5"/><rect class="y83-candle-up" x="162" y="11" width="4" height="8" rx=".5"/><rect class="y83-candle-down" x="174" y="16" width="4" height="8" rx=".5"/><rect class="y83-candle-up" x="186" y="10" width="4" height="8" rx=".5"/><rect class="y83-candle-down" x="198" y="14" width="4" height="8" rx=".5"/><rect class="y83-candle-up" x="210" y="7" width="4" height="8" rx=".5"/><rect class="y83-candle-up" x="222" y="11" width="4" height="8" rx=".5"/><rect class="y83-candle-up" x="234" y="8" width="4" height="8" rx=".5"/>
+        </g>
+        <path id="y83MarketLine" d="M0 42 L20 38 L40 44 L60 31 L80 35 L100 24 L120 29 L140 18 L160 25 L180 16 L200 21 L220 10 L240 14"/>
+      </svg>
     </div>
     <div class="y83-market-side">
       <span class="y83-market-badge">DEMO · NOT A TRADED TOKEN</span>

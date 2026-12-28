@@ -162,3 +162,53 @@ footer small,.site-footer small{color:#cbd5e1!important;border-color:#334a66}
   .page-content{padding-left:14px!important;padding-right:14px!important}
   .manager-profile-card.executive-card{padding-left:14px!important;padding-right:14px!important}
 }
+
+
+/* YUSUF83 legacy homepage — high contrast accessibility correction */
+html,body{color:#17263b!important;background:#f3f6fa!important}
+.public-toolbar{background:#14263d!important;color:#fff!important}
+.public-toolbar *,.toolbar-brand,.toolbar-controls label{color:#f8fafc!important}
+.toolbar-controls select{background:#fff!important;color:#17263b!important;border:1px solid #b8c6d8!important}
+.toolbar-controls select option{color:#17263b!important;background:#fff!important}
+header,.site-header{background:#fff!important;color:#14263d!important}
+header .logo,header .logo i,header nav a,.menu-trigger{color:#14263d!important}
+.menu-trigger{background:#fff!important;border:1px solid #cbd5e1!important}
+.hero{background:linear-gradient(120deg,#f8fbff 0%,#edf3fb 65%,#e8f0fa 100%)!important;color:#14263d!important}
+.hero h1,.hero h2,.hero h3{color:#14263d!important}
+.hero h1 em{color:#1d4ed8!important}
+.hero p{color:#40536a!important}
+.hero small{color:#155b49!important}
+.hero .cta{background:#1d4ed8!important;color:#fff!important}
+.hero .outline{background:#fff!important;color:#173b2b!important;border:1px solid #aebed0!important}
+.stats{background:#fff!important;border-color:#d8e1eb!important}
+.stats b{color:#14263d!important}.stats span{color:#40536a!important}
+#how,.audiences{background:#f1f4f8!important;color:#17263b!important}
+#how h2,#how h3,.audiences h2,.audiences h3{color:#14263d!important}
+#how p,.audiences p,.grid article p{color:#40536a!important}
+.grid article,.audiences article{background:#fff!important;color:#17263b!important;border:1px solid #d6e0ea!important}
+.grid article>b{background:#e8f0fb!important;color:#1d4ed8!important}
+.ad-showcase{background:linear-gradient(135deg,#f1f4f8,#e4e9ef)!important;color:#17263b!important}
+.ad-showcase-head h2{color:#14263d!important}
+.ad-showcase-head span{color:#465b70!important}
+.ad-carousel{background:#10243a!important}
+.ad-caption,.ad-caption strong,.ad-caption span{color:#fff!important}
+.ad-caption small{color:#ffe08a!important}
+.manager{background:linear-gradient(115deg,#14263d,#1e4267 72%,#176b70)!important;color:#fff!important}
+.manager h2{color:#fff!important}.manager p{color:#edf4fb!important}
+footer{background:#14263d!important;color:#f8fafc!important}
+footer .logo,footer .logo i,footer div a{color:#f8fafc!important}
+footer small{color:#cbd5e1!important}
+.side-menu{background:#fff!important;color:#14263d!important}
+.side-menu-head{background:linear-gradient(120deg,#14263d,#2563eb)!important}
+.side-menu-links a{color:#18345d!important}
+.side-menu-links a:hover,.side-menu-links a:focus{background:#eaf1fb!important;color:#174ea6!important}
+.side-menu-note{background:#eef2f7!important;color:#40536a!important}
+button:focus-visible,a:focus-visible{outline:3px solid #d39b32!important;outline-offset:3px}
+@media(max-width:680px){
+ .public-toolbar{background:#14263d!important}
+ .toolbar-controls{width:100%}
+ .toolbar-controls label{color:#fff!important}
+ .ad-showcase-head h2{font-size:19px}
+ .ad-showcase-head span{color:#465b70!important}
+ .hero h1{color:#14263d!important}
+}

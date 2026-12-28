@@ -266,3 +266,32 @@ footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
  html{scroll-behavior:auto}
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+
+/* FINAL contrast correction for the legacy public homepage */
+body{background:#e9edf3!important;color:#17263b!important}
+.public-toolbar{background:#101f35!important;color:#fff!important;border-bottom:1px solid #34465f}
+.public-toolbar *,.public-toolbar .toolbar-brand,.public-toolbar .toolbar-controls label{color:#fff!important}
+.toolbar-controls select{background:#fff!important;color:#17263b!important}
+.site-header,header{background:#10243a!important;color:#fff!important;border-bottom:1px solid #34465f!important}
+.site-header a,header a,.site-header .logo,.site-header .logo i,header .logo,header .logo i{color:#fff!important}
+.menu-trigger{background:#203b59!important;color:#fff!important;border-color:#57708b!important}
+.hero{background:linear-gradient(120deg,#10243a 0%,#173f60 66%,#145c63 100%)!important;color:#fff!important}
+.hero h1,.hero h2,.hero h3{color:#fff!important}
+.hero h1 em{color:#8ee4cc!important}
+.hero p,.hero small{color:#e5edf5!important}
+.hero .cta{background:#1d4ed8!important;color:#fff!important}
+.hero .outline{background:#fff!important;color:#17324d!important;border-color:#fff!important}
+.stats{background:#dfe5ed!important;color:#17263b!important}
+.stats b{color:#10243a!important}.stats span{color:#40536a!important}
+section:not(.hero):not(.manager){background:#e9edf3!important}
+.ad-showcase{background:#e3e8ef!important}
+.ad-showcase-head h2{color:#14263d!important}.ad-showcase-head span{color:#40536a!important}
+.grid article,.audiences article{background:#fff!important;color:#17263b!important;border-color:#cbd5e1!important}
+.grid article h3,.audiences article h3{color:#14263d!important}
+.grid article p,.audiences article p{color:#40536a!important}
+.manager{background:linear-gradient(115deg,#10243a,#173f60 70%,#145c63)!important}
+.manager h2{color:#fff!important}.manager p{color:#e5edf5!important}
+footer{background:#10243a!important;color:#fff!important}
+footer a,footer .logo,footer .logo i{color:#fff!important}
+footer small{color:#d5e0eb!important}

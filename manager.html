@@ -282,7 +282,7 @@ body{background:#0b0b0e!important}
 <div class="analytics-chart-card"><h3>Countries</h3><div id="analyticsCountries" class="empty">Loading…</div></div>
 <div class="analytics-chart-card"><h3>Traffic sources</h3><div id="analyticsSources" class="empty">Loading…</div></div>
 </div>
-<div style="margin-top:22px"><h3>Recent Visitors</h3><p class="subtle">Latest 100 recorded page visits. Names appear only when a visitor has voluntarily supplied one; otherwise the visitor is shown as anonymous.</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:760px;font-size:13px"><thead><tr style="text-align:left;background:#f4f7fb"><th style="padding:11px">Visitor</th><th style="padding:11px">Country</th><th style="padding:11px">Device</th><th style="padding:11px">Browser</th><th style="padding:11px">Page</th><th style="padding:11px">Source</th><th style="padding:11px">Visit time</th></tr></thead><tbody id="analyticsVisitorRows"><tr><td colspan="7" class="empty">Loading visitor records…</td></tr></tbody></table></div></div>
+<div style="margin-top:22px"><h3>Recent Visitors</h3><p class="subtle">Latest 100 recorded page visits. Names appear only when a visitor has voluntarily supplied one; otherwise the visitor is shown as anonymous.</p><div style="overflow-x:auto"><table id="recentVisitorsTable" style="width:100%;border-collapse:collapse;min-width:760px;font-size:13px"><thead><tr style="text-align:left;background:#f4f7fb"><th style="padding:11px">Visitor</th><th style="padding:11px">Country</th><th style="padding:11px">Device</th><th style="padding:11px">Browser</th><th style="padding:11px">Page</th><th style="padding:11px">Source</th><th style="padding:11px">Visit time</th></tr></thead><tbody id="analyticsVisitorRows"><tr><td colspan="7" class="empty">Loading visitor records…</td></tr></tbody></table></div></div>
 <div style="margin-top:22px"><h3>Registered Accounts & Countries</h3><p class="subtle">Country shown here is the country the account holder supplied in their profile. It is not inferred from location.</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:520px;font-size:13px"><thead><tr style="text-align:left;background:#f4f7fb"><th style="padding:11px">Account</th><th style="padding:11px">Role</th><th style="padding:11px">Registered country</th><th style="padding:11px">Registration date</th></tr></thead><tbody id="registeredAccountRows"><tr><td colspan="4" class="empty">Loading registered accounts…</td></tr></tbody></table></div></div>
 <p class="subtle" id="analyticsUpdated" style="margin-top:12px">Analytics has not loaded yet.</p>
 </section></section>
@@ -517,4 +517,17 @@ $("year").textContent=new Date().getFullYear();
 if(supabase){supabase.auth.getSession().then(async({data})=>{if(data?.session)await showDashboard(data.session.user);}).catch(e=>message("Could not restore your manager session: "+String(e.message||e),"error"));}
 else message("Secure sign-in library is unavailable. Check your connection, then reload this page.","error");
 </script>
+
+<style>
+/* Keep only the Recent Visitors data table light for legibility */
+#recentVisitorsTable{background:#fff!important;color:#17212d!important;border:1px solid #d8dee7!important;border-radius:10px!important;overflow:hidden!important}
+#recentVisitorsTable thead tr{background:#f1f4f8!important;color:#17212d!important}
+#recentVisitorsTable thead th{background:#f1f4f8!important;color:#17212d!important;border-bottom:1px solid #d8dee7!important}
+#recentVisitorsTable tbody{background:#fff!important;color:#17212d!important}
+#recentVisitorsTable tbody tr{background:#fff!important;color:#17212d!important}
+#recentVisitorsTable tbody tr:nth-child(even){background:#f8fafc!important}
+#recentVisitorsTable tbody td{background:transparent!important;color:#263445!important;border-bottom:1px solid #e7ebf0!important}
+#recentVisitorsTable tbody td.empty{color:#667487!important}
+</style>
+
 </body></html>

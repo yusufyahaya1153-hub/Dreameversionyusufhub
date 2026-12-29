@@ -429,3 +429,52 @@ section:not(.hero):not(.manager){background:#e5e2e9!important}
  header{background:#17141b!important}
  .hero{background:linear-gradient(150deg,#100e13,#39204f 72%,#7542bd)!important}
 }
+
+
+
+/* YUSUF83 FULL DARK UI — Netlify-inspired black workspace */
+:root{color-scheme:dark;--y83-bg:#0b0b0e;--y83-panel:#15151a;--y83-panel-2:#1d1d24;--y83-border:#303039;--y83-text:#f4f2f7;--y83-muted:#aaa5b2}
+html,body{background:#0b0b0e!important;color:#f4f2f7!important}
+body{background:#0b0b0e!important}
+main,section:not(.hero):not(.manager),.trust-strip,.platform-section,.ad-showcase,.y83-app-overview,.y83-revenue-section,.y83-hub-launch,.y83-video-section{background:#0f0f13!important;color:#f4f2f7!important}
+header,.site-header,.public-toolbar,.y83-congrats-banner,footer,.site-footer{background:#09090c!important;background-image:none!important;color:#f4f2f7!important;border-color:#303039!important}
+header a,header nav a,.site-header a,.public-toolbar .toolbar-brand,.public-toolbar label,footer a,.site-footer a{color:#f4f2f7!important}
+.hero,.page-hero,.manager{background:linear-gradient(125deg,#09090c 0%,#17131d 65%,#241833 100%)!important;color:#f4f2f7!important}
+.hero h1,.hero h2,.hero h3,.page-hero h1,.manager h1,.manager h2,.manager h3{color:#fff!important}
+.hero p,.page-hero p,.manager p{color:#c8c3ce!important}
+.platform-heading h2,.section-heading h2,.ad-showcase-head h2,.y83-video-heading h2,.y83-revenue-heading h2,.y83-hub-heading h2,.y83-app-overview h2{color:#f7f5fa!important}
+.platform-heading p,.section-heading p,.ad-showcase-head span,.y83-video-heading p,.y83-revenue-heading p{color:#aaa5b2!important}
+.grid article,.audiences article,.platform-card,.panel,.auth-card,.manager-profile-card.executive-card,.y83-video-card,.y83-revenue-card,.y83-hub-card,.y83-app-tiles a,.stats>div{background:#18181e!important;color:#eeeaf3!important;border:1px solid #34313b!important;box-shadow:0 12px 30px #0005!important}
+.grid article h3,.audiences article h3,.platform-card h3,.y83-video-meta strong,.y83-revenue-card h3,.y83-hub-card h3,.manager-profile-card h3{color:#f7f4fa!important}
+.grid article p,.audiences article p,.platform-card p,.y83-video-meta,.y83-revenue-card p,.y83-hub-card p,.manager-profile-card p{color:#bcb6c5!important}
+.stats{background:#111116!important;border-color:#303039!important}
+.stats b,.stats strong{color:#fff!important}.stats span{color:#aaa5b2!important}
+.grid article>b,.platform-tag,.trust-icon,.platform-symbol,.platform-number,.tag{background:#30243e!important;color:#d6b9f7!important}
+input,select,textarea,.y83-ad-search input,.toolbar-controls select{background:#1b1b22!important;color:#f4f2f7!important;border:1px solid #3a3742!important}
+input::placeholder,textarea::placeholder{color:#918b99!important}
+.notice,.side-menu-note,.y83-ad-note{background:#1b1b22!important;color:#d5cfdd!important;border-color:#393440!important}
+.side-menu{background:#121216!important;color:#f4f2f7!important;border:1px solid #34313b!important}
+.side-menu-head{background:linear-gradient(120deg,#09090c,#30203f)!important}
+.side-menu-links a{color:#e7e2ec!important}
+.side-menu-links a:hover,.side-menu-links a:focus{background:#292131!important;color:#fff!important}
+.side-menu-links .menu-icon{background:#30243e!important;color:#d6b9f7!important}
+.side-menu-links a.menu-cta,.cta,.btn,.button-link{background:linear-gradient(115deg,#68409a,#8b61bd)!important;color:#fff!important;border-color:#9a78c4!important}
+.outline,.button-link.secondary,.btn.secondary{background:#24212a!important;color:#eee8f5!important;border:1px solid #494150!important}
+.ad-showcase{background:#101014!important}
+.ad-carousel{background:#09090c!important;border:1px solid #39313f!important}
+.y83-market-panel{background:linear-gradient(145deg,#100e13,#1a1720 58%,#30203f)!important}
+.y83-optional-ad-note,.y83-market-disclaimer{background:#e5e2e9!important;color:#211c27!important}
+.y83-direct-offer{background:#1c1a22!important;color:#f4f2f7!important;border-color:#3c3545!important}
+.y83-direct-offer small,.y83-offer-top small{color:#bdb5c8!important}
+.y83-app-overview,.y83-revenue-note{background:#17151c!important;color:#ddd7e5!important;border-color:#39313f!important}
+.y83-app-tiles a{background:#1b1921!important;color:#f4f2f7!important;border-color:#39313f!important}
+.y83-app-tiles b{color:#f4f2f7!important}
+.y83-video-card,.y83-revenue-card,.y83-hub-card{background:#17171d!important}
+footer small,.site-footer small,.footer-intro,.footer-bottom{color:#aaa5b2!important}
+.manager-menu button{background:#1a1a20!important;color:#eae5f0!important;border-color:#393540!important}
+.manager-menu button[aria-current=page]{background:linear-gradient(120deg,#292131,#68409a)!important;color:#fff!important}
+.stat,.campaign{background:#1b1b22!important;color:#f4f2f7!important;border-color:#383440!important}
+.card{background:#17171d!important;color:#f4f2f7!important;border-color:#393540!important}
+.card h2,.card h3{color:#f7f4fa!important}
+.subtle,.card .subtle{color:#aaa5b2!important}
+@media(max-width:760px){body,main,section:not(.hero):not(.manager){background:#0b0b0e!important}.hero{background:linear-gradient(150deg,#09090c,#21172c 72%,#39234e)!important}}

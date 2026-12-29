@@ -355,3 +355,77 @@ footer small{color:#c9c2d1!important}
  .hero{background:linear-gradient(150deg,#0d0c10,#39204f 72%,#7540c8)!important}
  .ad-showcase-head h2{color:#21182c!important}
 }
+
+
+
+/* FINAL BRAND OVERRIDE — YUSUF83 BLACK / ASH / PURPLE */
+:root{
+ --y83-black:#100e13;
+ --y83-black-soft:#1a1720;
+ --y83-ash:#e5e2e9;
+ --y83-ash-soft:#f0eef3;
+ --y83-purple:#7542bd;
+ --y83-purple-light:#986bd8;
+ --y83-purple-deep:#422568;
+}
+html,body{background:#e5e2e9!important;color:#211c27!important}
+body{background:linear-gradient(180deg,#e8e5eb 0%,#dedbe3 100%)!important}
+.public-toolbar{background:#100e13!important;color:#f7f4fa!important;border-bottom:1px solid #38313f!important}
+.public-toolbar .toolbar-brand,.public-toolbar .toolbar-controls label{color:#f7f4fa!important}
+.toolbar-controls select{background:#f1eef4!important;color:#211c27!important;border:1px solid #81768d!important}
+.y83-congrats-banner{background:linear-gradient(105deg,#21182e,#7542bd 55%,#21182e)!important;color:#fff!important;border-top:1px solid #a17bd1!important;border-bottom:2px solid #a17bd1!important}
+header,.site-header{background:#17141b!important;color:#fff!important;border-bottom:1px solid #3b3443!important}
+header nav a,header .logo,header .logo i,.site-header a{color:#f7f4fa!important}
+.menu-trigger{background:#292331!important;color:#e9dcff!important;border:1px solid #5b4b6b!important}
+.hero{background:linear-gradient(120deg,#100e13 0%,#211a2b 55%,#4b2b72 100%)!important;color:#fff!important}
+.hero h1,.hero h2,.hero h3{color:#fff!important}
+.hero h1 em{color:#c8a6f6!important}
+.hero p,.hero small{color:#e2dbe9!important}
+.hero:before{background:radial-gradient(circle,#7542bd44 0%,transparent 70%)!important}
+.visual{background:linear-gradient(145deg,#1a1720,#7542bd)!important;border:1px solid #8d6ab7!important}
+.cta,.hero .cta,.y83-voluntary-ad-link{background:linear-gradient(115deg,#7542bd,#986bd8)!important;color:#fff!important;border:1px solid #b89bde!important;box-shadow:0 8px 20px #42256840!important}
+.outline,.hero .outline{background:#e5e2e9!important;color:#2a2035!important;border:1px solid #c6b9d4!important}
+.stats{background:#d2ced8!important;color:#211c27!important}
+.stats>div{background:#eae7ee!important;border:1px solid #c8c1d0!important;border-left:3px solid #7542bd!important}
+.stats strong,.stats b{color:#211c27!important}
+.stats span{color:#625b69!important}
+section:not(.hero):not(.manager){background:#e5e2e9!important}
+.trust-strip,.platform-section,.ad-showcase{background:#dedbe3!important;color:#211c27!important}
+.platform-heading h2,.section-heading h2,.ad-showcase-head h2,.manager h2,.audiences h2{color:#241b2d!important}
+.platform-heading p,.section-heading p,.ad-showcase-head span{color:#655d6c!important}
+.grid article,.audiences article,.platform-card,.stats>div{background:#f7f5f9!important;color:#211c27!important;border:1px solid #cfc8d6!important;box-shadow:0 8px 22px #1b14240d!important}
+.grid article h3,.audiences article h3,.platform-card h3{color:#241b2d!important}
+.grid article p,.audiences article p,.platform-card p{color:#655d6c!important}
+.grid article>b,.platform-tag,.trust-icon,.platform-symbol,.platform-number{background:#eee6f7!important;color:#62369b!important}
+.grid article:hover,.platform-card:hover{border-color:#a88bc7!important;box-shadow:0 12px 26px #4225681c!important}
+.ad-carousel{background:#100e13!important;border:1px solid #51425f!important}
+.ad-caption small{color:#d7b9ff!important}
+.ad-dot[aria-current=true]{background:#c49bed!important}
+.manager{background:linear-gradient(115deg,#100e13,#241a30 62%,#542f7d)!important;color:#fff!important}
+.manager h2{color:#fff!important}.manager p{color:#e4ddeb!important}
+.manager-profile-card.executive-card{background:#f7f5f9!important;border:1px solid #cfc8d6!important;color:#241b2d!important}
+.executive-brand-mark{background:#7542bd!important;color:#fff!important}
+.executive-status{background:#eee6f7!important;color:#62369b!important}
+.executive-facts-four div{background:#eeeaf1!important;border-color:#d5cedc!important}
+.side-menu{background:#f7f5f9!important;border-color:#bfb5ca!important}
+.side-menu-head{background:linear-gradient(120deg,#100e13,#7542bd)!important;color:#fff!important}
+.side-menu-links a{color:#2a2230!important}
+.side-menu-links .menu-icon{background:#eee6f7!important;color:#62369b!important}
+.side-menu-links a:hover,.side-menu-links a:focus{background:#e9e0f2!important;color:#542b86!important}
+.side-menu-note{background:#e9e5ed!important;color:#5d5564!important;border:1px solid #d0c8d7!important}
+.side-menu-links a.menu-cta{background:#7542bd!important;color:#fff!important}
+.site-footer,footer{background:#100e13!important;color:#fff!important;border-top:3px solid #7542bd!important}
+.site-footer a,footer a,.footer-brand b,.footer-links a span{color:#fff!important}
+.site-footer small,.footer-intro,.footer-links a small,.footer-bottom{color:#c9c1d0!important}
+.floating-support{background:#7542bd!important;color:#fff!important;box-shadow:0 8px 22px #42256845!important}
+.support-whatsapp-icon{background:#25d366!important}
+.y83-app-overview{background:linear-gradient(130deg,#f4f1f6,#ded9e5)!important;border-color:#c9bfd2!important}
+.y83-app-overview h2,.y83-app-tiles b{color:#241b2d!important}
+.y83-app-tiles a{background:#f9f7fa!important;border-color:#d3cbd9!important}
+.y83-app-tiles a:hover{border-color:#9b7cbb!important}
+.y83-app-tiles em,.y83-tile-icon{color:#62369b!important}
+@media(max-width:760px){
+ .public-toolbar{background:#100e13!important}
+ header{background:#17141b!important}
+ .hero{background:linear-gradient(150deg,#100e13,#39204f 72%,#7542bd)!important}
+}
